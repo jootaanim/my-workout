@@ -39,9 +39,17 @@ class ScreenshotRenderTest {
     private val outDir: File
         get() {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
-            val dir = if (!env.isNullOrBlank()) File(env) else File("/workspace/downloads/workout-calendar-store-v1.0.0/screenshots-robolectric-render")
-            dir.mkdirs()
-            return dir
+            val candidates = listOfNotNull(
+                env?.takeIf { it.isNotBlank() }?.let { File(it) },
+                File("/workspace/downloads/workout-calendar-store-v1.0.0/screenshots-robolectric-render")
+                    .takeIf { File("/workspace/downloads").isDirectory },
+                // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
+                File("build/screenshots-robolectric-render"),
+            )
+            for (dir in candidates) {
+                if (dir.isDirectory || dir.mkdirs()) return dir
+            }
+            return File("build/screenshots-robolectric-render").apply { mkdirs() }
         }
 
     @Before
