@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">Calendrier de sport</string>
     <string name="month_record_title">Séances de %1$s</string>
     <string name="days_completed">%1$d jours faits</string>
-    <string name="calendar_hint">Appuyez sur une date pour ajouter un autocollant de sport et une note</string>
+    <string name="calendar_hint">Appuyez sur une date : autocollant de sport et note</string>
     <string name="count_times">%1$d fois</string>
     <string name="no_records_month">Aucune séance ce mois-ci</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Choisir une photo</string>
     <string name="share_photo_change">Changer la photo</string>
     <string name="share_photo_remove">Retirer la photo</string>
-    <string name="share_photo_hint">Sans photo, la carte garde son style Toss épuré</string>
+    <string name="share_photo_hint">Même sans photo, vous pouvez créer une carte épurée et jolie</string>
     <string name="share_ratio">Format</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Story 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Tout reste sur cet appareil et rien n\'est envoyé à un serveur</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Les publicités en bas sont diffusées par Google AdMob et votre identifiant publicitaire peut servir à la personnalisation.</string>
     <string name="alarm_notif_channel_name">Rappels de sport</string>
     <string name="alarm_notif_channel_desc">Rappels pour noter votre sport</string>
 </resources>

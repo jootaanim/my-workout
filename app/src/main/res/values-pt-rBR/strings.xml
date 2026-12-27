@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">Calendário de treinos</string>
     <string name="month_record_title">Treinos de %1$s</string>
     <string name="days_completed">%1$d dias concluídos</string>
-    <string name="calendar_hint">Toque uma data para adicionar uma figurinha de treino e uma nota</string>
+    <string name="calendar_hint">Toque uma data para adicionar figurinha e nota</string>
     <string name="count_times">%1$d vezes</string>
     <string name="no_records_month">Ainda não há treinos neste mês</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Escolher foto</string>
     <string name="share_photo_change">Trocar foto</string>
     <string name="share_photo_remove">Remover foto</string>
-    <string name="share_photo_hint">Sem foto o cartão também fica limpo, no estilo Toss</string>
+    <string name="share_photo_hint">Mesmo sem foto, dá para criar um cartão limpo e bonito</string>
     <string name="share_ratio">Proporção</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Story 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">Política de privacidade</string>
     <string name="app_version">Versão</string>
     <string name="local_only_notice">Tudo fica neste aparelho e nunca é enviado a um servidor</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Os anúncios na parte inferior são exibidos pelo Google AdMob e seu ID de publicidade pode ser usado para personalização.</string>
     <string name="alarm_notif_channel_name">Lembretes de treino</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar seu treino</string>
 </resources>

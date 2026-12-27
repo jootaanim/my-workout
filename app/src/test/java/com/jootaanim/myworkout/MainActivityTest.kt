@@ -3,6 +3,7 @@ package com.jootaanim.myworkout
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -47,6 +49,7 @@ class MainActivityTest {
     @After
     fun tearDown() {
         WorkoutClock.todayOverride = null
+        AdBannerTestOverride.reset()
         ctx.getSharedPreferences(WorkoutStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
     }
 
@@ -73,11 +76,81 @@ class MainActivityTest {
     }
 
     @Test
+    fun layout_verticalColumn_bannerSlotNeverCoversContent() {
+        // 1) 배너 없음: 슬롯 높이 0, 본문이 탭바 위에서 끝난다.
+        assertShown("calendar_screen")
+        val content = compose.onNodeWithTag("content_host").getUnclippedBoundsInRoot()
+        val slot = compose.onNodeWithTag("banner_slot").getUnclippedBoundsInRoot()
+        val bar = compose.onNodeWithTag("bottom_bar").getUnclippedBoundsInRoot()
+        assertEquals("로드 전·실패 시 배너 슬롯 높이 0", 0f, (slot.bottom - slot.top).value, 0.5f)
+        assertTrue("본문이 탭바 위에서 끝난다", content.bottom <= bar.top)
+        assertTrue("탭바는 화면 안", bar.bottom.value <= 640f + 0.5f)
+
+        // 2) 배너 로드 상태: 슬롯이 배너 높이만큼 자리를 차지하고 본문은 그만큼 줄어든다.
+        AdBannerTestOverride.forceLoaded = true
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
+        assertShown("calendar_screen")
+        val content2 = compose.onNodeWithTag("content_host").getUnclippedBoundsInRoot()
+        val slot2 = compose.onNodeWithTag("banner_slot").getUnclippedBoundsInRoot()
+        val bar2 = compose.onNodeWithTag("bottom_bar").getUnclippedBoundsInRoot()
+        val slotHeight = slot2.bottom - slot2.top
+        assertTrue("배너 슬롯이 배너 높이(60dp) + 구분선을 차지: $slotHeight", slotHeight >= 60.dp)
+        assertTrue("본문이 배너 위에서 끝난다(겹침 없음): content=${content2.bottom}, slot=${slot2.top}", content2.bottom <= slot2.top)
+        assertTrue("배너가 탭바 위에서 끝난다", slot2.bottom <= bar2.top)
+        assertEquals(
+            "배너가 차지한 높이만큼 본문이 줄어든다",
+            ((content.bottom - content.top) - (content2.bottom - content2.top)).value,
+            slotHeight.value,
+            1f,
+        )
+        assertEquals("탭바는 배너 유무와 무관하게 화면 아래 고정", bar.bottom.value, bar2.bottom.value, 0.5f)
+
+        // 3) 다른 탭에서도 배너·탭바가 본문을 가리지 않는 구조가 유지된다.
+        click("tab_graph")
+        assertTrue(compose.onNodeWithTag("content_host").getUnclippedBoundsInRoot().bottom <= compose.onNodeWithTag("banner_slot").getUnclippedBoundsInRoot().top)
+        click("tab_settings")
+        assertTrue(compose.onNodeWithTag("content_host").getUnclippedBoundsInRoot().bottom <= compose.onNodeWithTag("banner_slot").getUnclippedBoundsInRoot().top)
+        assertTrue(compose.onNodeWithTag("banner_slot").getUnclippedBoundsInRoot().bottom <= compose.onNodeWithTag("bottom_bar").getUnclippedBoundsInRoot().top)
+    }
+
+    @Test
+    fun admobIds_matchBuildVariant() {
+        val appInfo = ctx.packageManager.getApplicationInfo(ctx.packageName, android.content.pm.PackageManager.GET_META_DATA)
+        val appId = appInfo.metaData?.getString("com.google.android.gms.ads.APPLICATION_ID")
+        val bannerId = ctx.getString(R.string.admob_banner_unit_id)
+        if (BuildConfig.DEBUG) {
+            assertEquals("ca-app-pub-3940256099942544~3347511713", appId)
+            assertEquals("ca-app-pub-3940256099942544/6300978111", bannerId)
+        } else {
+            assertEquals("ca-app-pub-4656291081553950~5848528249", appId)
+            assertEquals("ca-app-pub-4656291081553950/5656956551", bannerId)
+        }
+    }
+
+    @Test
+    fun manifest_declaresAdMobPermissions() {
+        val perms = ctx.packageManager
+            .getPackageInfo(ctx.packageName, android.content.pm.PackageManager.GET_PERMISSIONS)
+            .requestedPermissions?.toList() ?: emptyList()
+        assertTrue(perms.contains("android.permission.INTERNET"))
+        assertTrue(perms.contains("android.permission.ACCESS_NETWORK_STATE"))
+        assertTrue(perms.contains("com.google.android.gms.permission.AD_ID"))
+        assertTrue(perms.contains("android.permission.POST_NOTIFICATIONS"))
+        assertTrue(perms.contains("android.permission.RECEIVE_BOOT_COMPLETED"))
+    }
+
+    @Test
     fun calendarTab_emptyState_showsMonthAndEmptySummary() {
         assertShown("calendar_screen")
         compose.onNodeWithTag("cal_month_label").assertTextContains("2026 · 12월")
         compose.onNodeWithTag("month_done_days").assertTextContains("0일 완료")
         assertShown("month_record_empty")
+        // 안내 문구는 한 줄로 유지된다(maxLines = 1 + 줄바꿈 없음)
+        assertShown("calendar_hint")
+        val hint = compose.onNodeWithTag("calendar_hint").getUnclippedBoundsInRoot()
+        assertTrue("안내 문구가 한 줄 높이: ${hint.bottom - hint.top}", (hint.bottom - hint.top) <= 36.dp)
+        compose.onNodeWithTag("calendar_hint").assertTextContains("날짜를 눌러 운동 스티커와 메모를 남겨 보세요")
         // 탭 4개 라벨
         listOf("calendar", "graph", "share", "settings").forEach {
             assertShown("tab_$it")
@@ -216,7 +289,8 @@ class MainActivityTest {
     fun settingsTab_alarmOnOff_daysAndTime_schedulesAlarm() {
         click("tab_settings")
         assertShown("settings_screen")
-        compose.onNodeWithTag("app_version").assertTextContains("v1.0.0")
+        compose.onNodeWithTag("app_version").assertTextContains("v1.0.1")
+        assertEquals("v" + BuildConfig.VERSION_NAME, ctx.getString(R.string.app_version_label))
         assertShown("local_only_notice")
         assertNull(WorkoutReminder.nextTriggerMillis(WorkoutStore(ctx).load().settings))
 

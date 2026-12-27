@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">Calendario de ejercicio</string>
     <string name="month_record_title">Entrenamientos de %1$s</string>
     <string name="days_completed">%1$d días hechos</string>
-    <string name="calendar_hint">Toca una fecha para añadir un sticker de ejercicio y una nota</string>
+    <string name="calendar_hint">Toca una fecha para añadir un sticker y una nota</string>
     <string name="count_times">%1$d veces</string>
     <string name="no_records_month">Aún no hay entrenamientos este mes</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Elegir foto</string>
     <string name="share_photo_change">Cambiar foto</string>
     <string name="share_photo_remove">Quitar foto</string>
-    <string name="share_photo_hint">Sin foto también queda una tarjeta limpia al estilo Toss</string>
+    <string name="share_photo_hint">Aunque no elijas foto, puedes crear una tarjeta limpia y bonita</string>
     <string name="share_ratio">Proporción</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Historia 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="app_version">Versión</string>
     <string name="local_only_notice">Todo se queda en este dispositivo y nunca se envía a un servidor</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Los anuncios de la parte inferior los muestra Google AdMob y tu ID de publicidad puede usarse para personalizarlos.</string>
     <string name="alarm_notif_channel_name">Recordatorios de ejercicio</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar tu entrenamiento</string>
 </resources>

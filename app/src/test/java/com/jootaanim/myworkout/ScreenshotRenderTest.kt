@@ -23,7 +23,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면 5장을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.0/screenshots-robolectric-render/
+ * 저장 위치: downloads/workout-calendar-store-v1.0.1/screenshots-robolectric-render/
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -41,7 +41,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.0/screenshots-robolectric-render")
+                File("/workspace/downloads/workout-calendar-store-v1.0.1/screenshots-robolectric-render")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -129,11 +129,19 @@ class ScreenshotRenderTest {
         compose.onNodeWithTag("graph_chart").fetchSemanticsNode()
         capture("03_graph.png")
 
-        // 04 인증샷 탭 (27일 카드 미리보기)
+        // 04 인증샷 탭 (27일 카드 미리보기 — 기본 글래스 템플릿)
         compose.onNodeWithTag("tab_share").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("share_preview").fetchSemanticsNode()
         capture("04_share_card.png")
+
+        // 04b 폴라로이드 템플릿 (장식 원이 카드 밖으로 삐져나오지 않는지 확인용)
+        compose.onNodeWithTag("template_polaroid").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_preview").fetchSemanticsNode()
+        capture("04b_share_card_polaroid.png")
+        compose.onNodeWithTag("template_glass").performScrollTo().performClick()
+        compose.waitForIdle()
 
         // 05 설정 탭
         compose.onNodeWithTag("tab_settings").performClick()

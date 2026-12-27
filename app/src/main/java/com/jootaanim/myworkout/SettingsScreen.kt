@@ -382,7 +382,7 @@ fun SettingsScreen(
                 ) {
                     Text(text = res.getString(R.string.app_version), color = TossColors.Sub, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                     Text(
-                        text = "v" + BuildConfig.VERSION_NAME,
+                        text = res.getString(R.string.app_version_label),
                         color = TossColors.Text,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
@@ -395,6 +395,13 @@ fun SettingsScreen(
                     color = TossColors.Muted,
                     fontSize = 12.sp,
                     modifier = Modifier.testTag("local_only_notice"),
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = res.getString(R.string.admob_notice),
+                    color = TossColors.Muted,
+                    fontSize = 12.sp,
+                    modifier = Modifier.testTag("admob_notice"),
                 )
             }
 

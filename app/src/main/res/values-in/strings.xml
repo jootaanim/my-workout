@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">Kalender olahraga</string>
     <string name="month_record_title">Latihan %1$s</string>
     <string name="days_completed">%1$d hari selesai</string>
-    <string name="calendar_hint">Ketuk tanggal untuk menambah stiker olahraga dan catatan</string>
+    <string name="calendar_hint">Ketuk tanggal untuk menambah stiker dan catatan</string>
     <string name="count_times">%1$d kali</string>
     <string name="no_records_month">Belum ada latihan bulan ini</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Pilih foto</string>
     <string name="share_photo_change">Ganti foto</string>
     <string name="share_photo_remove">Hapus foto</string>
-    <string name="share_photo_hint">Tanpa foto pun kartu gaya Toss tetap rapi</string>
+    <string name="share_photo_hint">Tanpa memilih foto pun, kartu rapi tetap bisa dibuat cantik</string>
     <string name="share_ratio">Rasio</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Story 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="app_version">Versi</string>
     <string name="local_only_notice">Semua tetap di perangkat ini dan tidak pernah dikirim ke server</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Iklan di bagian bawah ditayangkan oleh Google AdMob dan ID iklan Anda dapat digunakan untuk personalisasi iklan.</string>
     <string name="alarm_notif_channel_name">Pengingat olahraga</string>
     <string name="alarm_notif_channel_desc">Pengingat untuk mencatat olahraga</string>
 </resources>

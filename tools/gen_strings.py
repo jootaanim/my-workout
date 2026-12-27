@@ -17,6 +17,9 @@ DIRS = {
 
 S = {}
 
+# Google AdMob 배너 광고 단위 (초간단운동달력 · banner_main, pub-4656291081553950)
+ADMOB_BANNER_UNIT_ID = "ca-app-pub-4656291081553950/5656956551"
+
 
 def k(key, en, ko, ja, zh, es, pt, de, fr, id_, vi):
     S[key] = {
@@ -52,7 +55,7 @@ k("type_tennis", "Tennis", "테니스", "テニス", "網球", "Tenis", "Tênis"
 k("calendar_subtitle", "Workout calendar", "운동 달력", "運動カレンダー", "運動日曆", "Calendario de ejercicio", "Calendário de treinos", "Trainingskalender", "Calendrier de sport", "Kalender olahraga", "Lịch tập luyện")
 k("month_record_title", "%1$s workouts", "%1$s 운동 기록", "%1$sの運動記録", "%1$s 運動紀錄", "Entrenamientos de %1$s", "Treinos de %1$s", "Training im %1$s", "Séances de %1$s", "Latihan %1$s", "Bài tập %1$s")
 k("days_completed", "%1$d days done", "%1$d일 완료", "%1$d日 完了", "%1$d天完成", "%1$d días hechos", "%1$d dias concluídos", "%1$d Tage geschafft", "%1$d jours faits", "%1$d hari selesai", "%1$d ngày hoàn thành")
-k("calendar_hint", "Tap a date to add a workout sticker and a one-line memo", "날짜를 눌러 운동 스티커와 한 줄 메모를 붙여 보세요", "日付を押して運動ステッカーとひとことメモを残しましょう", "點選日期，貼上運動貼紙與一行備忘", "Toca una fecha para añadir un sticker de ejercicio y una nota", "Toque uma data para adicionar uma figurinha de treino e uma nota", "Tippe auf ein Datum, um einen Trainingssticker und eine Notiz hinzuzufügen", "Appuyez sur une date pour ajouter un autocollant de sport et une note", "Ketuk tanggal untuk menambah stiker olahraga dan catatan", "Chạm vào ngày để thêm nhãn tập luyện và ghi chú")
+k("calendar_hint", "Tap a date to add a workout sticker and memo", "날짜를 눌러 운동 스티커와 메모를 남겨 보세요", "日付を押して運動ステッカーとメモを残しましょう", "點選日期，貼上運動貼紙與一行備忘", "Toca una fecha para añadir un sticker y una nota", "Toque uma data para adicionar figurinha e nota", "Tippe auf ein Datum für Trainingssticker und Notiz", "Appuyez sur une date : autocollant de sport et note", "Ketuk tanggal untuk menambah stiker dan catatan", "Chạm vào ngày để thêm nhãn tập luyện và ghi chú")
 k("count_times", "%1$d times", "%1$d회", "%1$d回", "%1$d次", "%1$d veces", "%1$d vezes", "%1$d-mal", "%1$d fois", "%1$d kali", "%1$d lần")
 k("no_records_month", "No workouts yet this month", "이번 달에 기록한 운동이 없어요", "今月の運動記録はまだありません", "本月還沒有運動紀錄", "Aún no hay entrenamientos este mes", "Ainda não há treinos neste mês", "Noch kein Training in diesem Monat", "Aucune séance ce mois-ci", "Belum ada latihan bulan ini", "Chưa có bài tập nào trong tháng này")
 k("more_badge", "+%1$d", "+%1$d", "+%1$d", "+%1$d", "+%1$d", "+%1$d", "+%1$d", "+%1$d", "+%1$d", "+%1$d")
@@ -106,7 +109,7 @@ k("share_title", "Share card", "인증샷", "共有カード", "分享卡", "Tar
 k("share_photo_pick", "Choose photo", "사진 선택", "写真を選ぶ", "選擇照片", "Elegir foto", "Escolher foto", "Foto wählen", "Choisir une photo", "Pilih foto", "Chọn ảnh")
 k("share_photo_change", "Change photo", "사진 변경", "写真を変更", "更換照片", "Cambiar foto", "Trocar foto", "Foto ändern", "Changer la photo", "Ganti foto", "Đổi ảnh")
 k("share_photo_remove", "Remove photo", "사진 빼기", "写真を外す", "移除照片", "Quitar foto", "Remover foto", "Foto entfernen", "Retirer la photo", "Hapus foto", "Bỏ ảnh")
-k("share_photo_hint", "No photo needed — a clean Toss-style card works too", "사진을 고르지 않아도 토스 카드로 예쁘게 만들 수 있어요", "写真なしでもトスのようなカードで十分きれいに作れます", "不選照片也能做成乾淨好看的卡片", "Sin foto también queda una tarjeta limpia al estilo Toss", "Sem foto o cartão também fica limpo, no estilo Toss", "Auch ohne Foto sieht die Karte im Toss-Stil gut aus", "Sans photo, la carte garde son style Toss épuré", "Tanpa foto pun kartu gaya Toss tetap rapi", "Không cần ảnh, thẻ phong cách Toss vẫn đẹp gọn")
+k("share_photo_hint", "You can make a clean workout card even without a photo", "사진을 고르지 않아도 깔끔한 카드로 예쁘게 만들 수 있어요", "写真を選ばなくても、すっきりしたカードで可愛く作れます", "不選照片也能用簡潔的卡片做出好看的分享卡", "Aunque no elijas foto, puedes crear una tarjeta limpia y bonita", "Mesmo sem foto, dá para criar um cartão limpo e bonito", "Auch ohne Foto kannst du eine schöne, aufgeräumte Karte erstellen", "Même sans photo, vous pouvez créer une carte épurée et jolie", "Tanpa memilih foto pun, kartu rapi tetap bisa dibuat cantik", "Không cần chọn ảnh, bạn vẫn tạo được thẻ gọn gàng và đẹp mắt")
 k("share_ratio", "Ratio", "비율", "比率", "比例", "Proporción", "Proporção", "Format", "Format", "Rasio", "Tỷ lệ")
 k("ratio_feed", "Feed 4:5", "피드 4:5", "フィード 4:5", "貼文 4:5", "Feed 4:5", "Feed 4:5", "Feed 4:5", "Feed 4:5", "Feed 4:5", "Feed 4:5")
 k("ratio_story", "Story 9:16", "스토리 9:16", "ストーリー 9:16", "限時動態 9:16", "Historia 9:16", "Story 9:16", "Story 9:16", "Story 9:16", "Story 9:16", "Story 9:16")
@@ -173,6 +176,8 @@ k("about_title", "About", "정보", "情報", "關於", "Acerca de", "Sobre", "I
 k("privacy_policy", "Privacy policy", "개인정보처리방침", "プライバシーポリシー", "隱私權政策", "Política de privacidad", "Política de privacidade", "Datenschutz", "Politique de confidentialité", "Kebijakan privasi", "Chính sách bảo mật")
 k("app_version", "Version", "버전", "バージョン", "版本", "Versión", "Versão", "Version", "Version", "Versi", "Phiên bản")
 k("local_only_notice", "Everything stays on this device and is never sent to a server", "모든 기록은 기기 내부에만 저장되며 외부 서버로 전송하지 않아요", "すべての記録は端末内にのみ保存され、外部サーバーには送信されません", "所有紀錄只儲存在裝置內，不會傳送到伺服器", "Todo se queda en este dispositivo y nunca se envía a un servidor", "Tudo fica neste aparelho e nunca é enviado a um servidor", "Alles bleibt auf diesem Gerät und wird nie an einen Server gesendet", "Tout reste sur cet appareil et rien n'est envoyé à un serveur", "Semua tetap di perangkat ini dan tidak pernah dikirim ke server", "Mọi thứ chỉ lưu trên thiết bị này và không bao giờ gửi lên máy chủ")
+k("app_version_label", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1", "v1.0.1")
+k("admob_notice", "Ads at the bottom are served by Google AdMob, and your advertising ID may be used for ad personalization.", "하단 광고는 Google AdMob이 게재하며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다.", "画面下部の広告はGoogle AdMobが配信し、広告のパーソナライズに広告IDが使用される場合があります。", "底部廣告由 Google AdMob 刊登，廣告個人化可能會使用廣告 ID。", "Los anuncios de la parte inferior los muestra Google AdMob y tu ID de publicidad puede usarse para personalizarlos.", "Os anúncios na parte inferior são exibidos pelo Google AdMob e seu ID de publicidade pode ser usado para personalização.", "Die Anzeigen unten werden von Google AdMob geschaltet; deine Werbe-ID kann für die Personalisierung verwendet werden.", "Les publicités en bas sont diffusées par Google AdMob et votre identifiant publicitaire peut servir à la personnalisation.", "Iklan di bagian bawah ditayangkan oleh Google AdMob dan ID iklan Anda dapat digunakan untuk personalisasi iklan.", "Quảng cáo ở cuối do Google AdMob hiển thị và ID quảng cáo của bạn có thể được dùng để cá nhân hóa quảng cáo.")
 k("alarm_notif_channel_name", "Workout reminders", "운동 리마인더", "運動リマインダー", "運動提醒", "Recordatorios de ejercicio", "Lembretes de treino", "Trainingserinnerungen", "Rappels de sport", "Pengingat olahraga", "Nhắc nhở tập luyện")
 k("alarm_notif_channel_desc", "Reminders to log your workout", "운동 기록을 알려 드리는 알림", "運動記録をお知らせする通知", "提醒記錄運動的通知", "Avisos para registrar tu entrenamiento", "Avisos para registrar seu treino", "Erinnerungen zum Eintragen des Trainings", "Rappels pour noter votre sport", "Pengingat untuk mencatat olahraga", "Nhắc nhở ghi lại bài tập")
 
@@ -198,6 +203,9 @@ def main():
         lines = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
         for key, tr in S.items():
             lines.append(f'    <string name="{key}">{esc(str(tr[lang]))}</string>')
+        if lang == "en":
+            # AdMob 배너 광고 단위 ID — 릴리스 빌드 전용(디버그는 app/src/debug/res/values/strings.xml 에서 테스트 ID로 덮어쓴다).
+            lines.append(f'    <string name="admob_banner_unit_id" translatable="false">{ADMOB_BANNER_UNIT_ID}</string>')
         lines.append("</resources>")
         with open(os.path.join(d, "strings.xml"), "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")

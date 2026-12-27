@@ -1,11 +1,11 @@
 # 초간단운동달력 (Simple Workout Calendar)
 
-토스처럼 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, SNS 공유용 인증샷 카드를 만들어 갤러리에 저장하거나 공유할 수 있습니다.
+쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, SNS 공유용 인증샷 카드를 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.0` (versionCode 1)
+- 버전: `1.0.1` (versionCode 2)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
-- 광고 없음 · 계정 없음 · **인터넷 권한 없음** · 모든 데이터는 기기 내부에만 저장
+- 하단 **Google AdMob 배너 광고** · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
 - Google Play: [개인정보처리방침](https://jootaanim.github.io/my-workout/privacy-policy.html) · [소개 페이지](https://jootaanim.github.io/my-workout/)
 
@@ -25,7 +25,7 @@
 - 하단 **운동 종목별 횟수 막대 요약**(선택 기간 기준), 기록이 없으면 빈 상태 카드 + `기록하러 가기`
 
 ### 3) 인증샷 탭 (SNS 공유용 이미지 메이커)
-- Android **Photo Picker**(`ActivityResultContracts.PickVisualMedia`)로 사진 선택 — 권한 불필요, 사진 없이도 토스 블루 카드 단독 생성 가능
+- Android **Photo Picker**(`ActivityResultContracts.PickVisualMedia`)로 사진 선택 — 권한 불필요, 사진 없이도 파란 카드 단독 생성 가능
 - 비율: 피드 `4:5 (1080×1350)` / 스토리 `9:16 (1080×1920)`
 - 템플릿 3종: **글래스 오버레이** / **폴라로이드 프레임** / **미니멀 뱃지**
 - 표시 정보 토글: 날짜 · 운동 종목 · 메모 · 이번 달 운동일·연속 스트릭 · 체성분(기본 **OFF**)
@@ -36,7 +36,7 @@
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
 - **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.0`)
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.1`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -57,7 +57,8 @@ app/src/main/java/com/jootaanim/myworkout/
   WorkoutCalculator.kt     월간 집계·스트릭·기간 필터·지표 통계·다음 알람 시각
   WorkoutReminder.kt       알람 예약/수신/부팅 재예약, 알림 채널
   AppLocale.kt             로케일별 날짜·요일 포맷 (리소스 패턴)
-  Theme.kt / Ui.kt         토스 팔레트·공용 컴포넌트
+  AdBanner.kt              하단 Google AdMob 배너 슬롯 (Compose AndroidView + 생명주기 처리)
+  Theme.kt / Ui.kt         파란 팔레트·공용 컴포넌트
 app/src/main/res/
   values*/strings.xml      10개 언어 문자열 (en 기본 + ko·ja·zh-TW·es·pt-BR·de·fr·in·vi)
   xml/locales_config.xml   Android 13+ 언어 설정
@@ -95,12 +96,13 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keysto
 ```
 
 - 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
-- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.0/screenshots-robolectric-render/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `05_settings.png` (1080×1920) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.1/screenshots-robolectric-render/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `05_settings.png` (1080×1920) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
 
 ## 개인정보
 
-- 수집하는 개인정보 없음 · 인터넷 권한 없음 · 광고/분석 SDK 없음
-- 권한: `POST_NOTIFICATIONS`(Android 13+), `RECEIVE_BOOT_COMPLETED`, `WRITE_EXTERNAL_STORAGE`(Android 9 이하만, 갤러리 저장용)
+- 개발자 수집하는 개인정보 없음 · 계정 없음 · 분석 SDK 없음 · 하단 배너 광고는 **Google AdMob**이 게재(광고 ID·대략적 위치·앱 상호작용·진단 정보 처리 가능)
+- 권한: `POST_NOTIFICATIONS`(Android 13+), `RECEIVE_BOOT_COMPLETED`, `WRITE_EXTERNAL_STORAGE`(Android 9 이하만, 갤러리 저장용), `INTERNET` · `ACCESS_NETWORK_STATE` · `com.google.android.gms.permission.AD_ID`(AdMob 배너)
+- AdMob 앱 ID `ca-app-pub-4656291081553950~5848528249` · 배너 단위 `banner_main` `ca-app-pub-4656291081553950/5656956551` (디버그 빌드는 Google 공식 테스트 ID)
 - 자세한 내용: https://jootaanim.github.io/my-workout/privacy-policy.html
 
 ## 라이선스

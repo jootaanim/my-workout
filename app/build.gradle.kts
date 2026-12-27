@@ -36,8 +36,12 @@ android {
         applicationId = "com.jootaanim.myworkout"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
+        // Google AdMob 앱 ID (초간단운동달력, pub-4656291081553950).
+        // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
+        // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-4656291081553950~5848528249"
     }
 
     signingConfigs {
@@ -58,6 +62,9 @@ android {
     buildTypes {
         debug {
             if (hasUploadKey) signingConfig = signingConfigs.getByName("upload")
+            // 디버그 빌드에서는 실제 광고를 요청하지 않고 Google 공식 테스트 앱 ID를 쓴다.
+            // (테스트 배너 단위 ID는 app/src/debug/res/values/strings.xml)
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
             isMinifyEnabled = false
@@ -113,6 +120,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    // Google AdMob (하단 배너 광고) — Kotlin 2.1.21 호환 검증된 24.9.0
+    implementation("com.google.android.gms:play-services-ads:24.9.0")
 
     testImplementation(platform("androidx.compose:compose-bom:2025.06.00"))
     testImplementation("junit:junit:4.13.2")

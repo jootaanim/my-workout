@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Chọn ảnh</string>
     <string name="share_photo_change">Đổi ảnh</string>
     <string name="share_photo_remove">Bỏ ảnh</string>
-    <string name="share_photo_hint">Không cần ảnh, thẻ phong cách Toss vẫn đẹp gọn</string>
+    <string name="share_photo_hint">Không cần chọn ảnh, bạn vẫn tạo được thẻ gọn gàng và đẹp mắt</string>
     <string name="share_ratio">Tỷ lệ</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Story 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">Chính sách bảo mật</string>
     <string name="app_version">Phiên bản</string>
     <string name="local_only_notice">Mọi thứ chỉ lưu trên thiết bị này và không bao giờ gửi lên máy chủ</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Quảng cáo ở cuối do Google AdMob hiển thị và ID quảng cáo của bạn có thể được dùng để cá nhân hóa quảng cáo.</string>
     <string name="alarm_notif_channel_name">Nhắc nhở tập luyện</string>
     <string name="alarm_notif_channel_desc">Nhắc nhở ghi lại bài tập</string>
 </resources>

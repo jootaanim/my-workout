@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">Workout calendar</string>
     <string name="month_record_title">%1$s workouts</string>
     <string name="days_completed">%1$d days done</string>
-    <string name="calendar_hint">Tap a date to add a workout sticker and a one-line memo</string>
+    <string name="calendar_hint">Tap a date to add a workout sticker and memo</string>
     <string name="count_times">%1$d times</string>
     <string name="no_records_month">No workouts yet this month</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Choose photo</string>
     <string name="share_photo_change">Change photo</string>
     <string name="share_photo_remove">Remove photo</string>
-    <string name="share_photo_hint">No photo needed — a clean Toss-style card works too</string>
+    <string name="share_photo_hint">You can make a clean workout card even without a photo</string>
     <string name="share_ratio">Ratio</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Story 9:16</string>
@@ -130,6 +130,9 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Everything stays on this device and is never sent to a server</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Ads at the bottom are served by Google AdMob, and your advertising ID may be used for ad personalization.</string>
     <string name="alarm_notif_channel_name">Workout reminders</string>
     <string name="alarm_notif_channel_desc">Reminders to log your workout</string>
+    <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5656956551</string>
 </resources>

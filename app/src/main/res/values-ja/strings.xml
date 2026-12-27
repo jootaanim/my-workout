@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">運動カレンダー</string>
     <string name="month_record_title">%1$sの運動記録</string>
     <string name="days_completed">%1$d日 完了</string>
-    <string name="calendar_hint">日付を押して運動ステッカーとひとことメモを残しましょう</string>
+    <string name="calendar_hint">日付を押して運動ステッカーとメモを残しましょう</string>
     <string name="count_times">%1$d回</string>
     <string name="no_records_month">今月の運動記録はまだありません</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">写真を選ぶ</string>
     <string name="share_photo_change">写真を変更</string>
     <string name="share_photo_remove">写真を外す</string>
-    <string name="share_photo_hint">写真なしでもトスのようなカードで十分きれいに作れます</string>
+    <string name="share_photo_hint">写真を選ばなくても、すっきりしたカードで可愛く作れます</string>
     <string name="share_ratio">比率</string>
     <string name="ratio_feed">フィード 4:5</string>
     <string name="ratio_story">ストーリー 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="app_version">バージョン</string>
     <string name="local_only_notice">すべての記録は端末内にのみ保存され、外部サーバーには送信されません</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">画面下部の広告はGoogle AdMobが配信し、広告のパーソナライズに広告IDが使用される場合があります。</string>
     <string name="alarm_notif_channel_name">運動リマインダー</string>
     <string name="alarm_notif_channel_desc">運動記録をお知らせする通知</string>
 </resources>

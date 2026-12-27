@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">운동 달력</string>
     <string name="month_record_title">%1$s 운동 기록</string>
     <string name="days_completed">%1$d일 완료</string>
-    <string name="calendar_hint">날짜를 눌러 운동 스티커와 한 줄 메모를 붙여 보세요</string>
+    <string name="calendar_hint">날짜를 눌러 운동 스티커와 메모를 남겨 보세요</string>
     <string name="count_times">%1$d회</string>
     <string name="no_records_month">이번 달에 기록한 운동이 없어요</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">사진 선택</string>
     <string name="share_photo_change">사진 변경</string>
     <string name="share_photo_remove">사진 빼기</string>
-    <string name="share_photo_hint">사진을 고르지 않아도 토스 카드로 예쁘게 만들 수 있어요</string>
+    <string name="share_photo_hint">사진을 고르지 않아도 깔끔한 카드로 예쁘게 만들 수 있어요</string>
     <string name="share_ratio">비율</string>
     <string name="ratio_feed">피드 4:5</string>
     <string name="ratio_story">스토리 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="app_version">버전</string>
     <string name="local_only_notice">모든 기록은 기기 내부에만 저장되며 외부 서버로 전송하지 않아요</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">하단 광고는 Google AdMob이 게재하며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다.</string>
     <string name="alarm_notif_channel_name">운동 리마인더</string>
     <string name="alarm_notif_channel_desc">운동 기록을 알려 드리는 알림</string>
 </resources>

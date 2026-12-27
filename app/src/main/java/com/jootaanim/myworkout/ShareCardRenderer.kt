@@ -308,10 +308,6 @@ object ShareCardRenderer {
 
     private fun drawPolaroid(canvas: Canvas, w: Int, h: Int, u: Float, data: ShareCardData, options: ShareCardOptions, photo: Bitmap?) {
         canvas.drawColor(GROUND)
-        // 배경 장식 원
-        val deco = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(120, 49, 130, 246) }
-        canvas.drawCircle(w * 0.95f, h * 0.05f, 230f * u, Paint(deco).apply { color = Color.argb(34, 49, 130, 246) })
-        canvas.drawCircle(w * 0.03f, h * 0.95f, 300f * u, Paint(deco).apply { color = Color.argb(26, 49, 130, 246) })
 
         val frameWidth = 900f * u
         val frameLeft = (w - frameWidth) / 2f
@@ -324,6 +320,21 @@ object ShareCardRenderer {
         val bottomPad = 34f * u
         val frameHeight = framePad + photoSide + gapPhotoToText + contentHeight + 18f * u + watermarkSize + bottomPad
         val frameTop = (h - frameHeight) / 2f - (if (options.ratio == ShareRatio.STORY) 40f * u else 0f)
+
+        // 배경 장식 원 — 카드(폴라로이드 프레임) 안쪽으로만 그리도록 클립해
+        // 카드 바깥으로 장식이 절대 삐져나오지 않게 한다.
+        val frameClip = Path().apply {
+            addRoundRect(
+                RectF(frameLeft, frameTop, frameLeft + frameWidth, frameTop + frameHeight),
+                14f * u, 14f * u, Path.Direction.CW,
+            )
+        }
+        canvas.save()
+        canvas.clipPath(frameClip)
+        val deco = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(34, 49, 130, 246) }
+        canvas.drawCircle(w * 0.95f, h * 0.05f, 230f * u, deco)
+        canvas.drawCircle(w * 0.03f, h * 0.95f, 300f * u, Paint(deco).apply { color = Color.argb(26, 49, 130, 246) })
+        canvas.restore()
 
         // 그림자 + 프레임
         val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply {

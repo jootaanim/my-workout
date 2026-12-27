@@ -62,6 +62,21 @@ class LocaleSwitchTest {
     }
 
     @Test
+    fun noTossBranding_inAnyLocaleString() {
+        val fields = R.string::class.java.declaredFields.filter { it.type == Int::class.javaPrimitiveType }
+        for (tag in listOf("en", "ko", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")) {
+            val res = ctxFor(tag).resources
+            fields.forEach { f ->
+                val id = f.getInt(null)
+                val value = res.getString(id)
+                val hasBrand = value.contains("Toss", ignoreCase = true) ||
+                    value.contains("토스") || value.contains("トス")
+                assertFalse("브랜드 표기 남아 있음: ${f.name} [$tag] = $value", hasBrand)
+            }
+        }
+    }
+
+    @Test
     fun tabLabels_andTypeNames_areTranslated() {
         assertEquals("달력", ctxFor("ko").resources.getString(R.string.tab_calendar))
         assertEquals("Calendar", ctxFor("en").resources.getString(R.string.tab_calendar))

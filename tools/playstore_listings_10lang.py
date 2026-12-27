@@ -3,7 +3,7 @@
 import json
 import os
 
-OUT_DIR = "/workspace/downloads/workout-calendar-store-v1.0.0"
+OUT_DIR = "/workspace/downloads/workout-calendar-store-v1.0.1"
 PRIVACY = "https://jootaanim.github.io/my-workout/privacy-policy.html"
 LIMITS = {"title": 30, "short_description": 80, "full_description": 4000, "release_notes": 500}
 
@@ -19,7 +19,7 @@ def add(locale, language, title, short, full, notes):
 
 
 add("ko-KR", "ko", "초간단운동달력",
-    "날짜를 눌러 운동을 기록하고 그래프·인증샷 카드로 확인하세요. 광고 없음, 기기 내부 저장.",
+    "날짜를 눌러 운동을 기록하고 그래프·인증샷 카드로 확인하세요. 기기 내부 저장.",
     """날짜를 누르고 운동을 기록하는 가장 간단한 방법, 초간단운동달력입니다.
 
 달력에서 날짜를 누르면 그날 한 운동을 이모지로 붙이고 한 줄 메모와 몸무게·체지방률·근력량을 함께 남길 수 있어요. 기록은 그래프로 변화를 확인하고, 인증샷 카드로 예쁘게 만들어 SNS에 공유해 보세요.
@@ -50,17 +50,17 @@ add("ko-KR", "ko", "초간단운동달력",
 
 ■ 개인정보와 저장 방식
 • 모든 기록은 내 기기 안에만 저장되며 외부 서버로 전송하지 않습니다.
-• 회원가입·로그인·계정이 없고, 광고도 없습니다.
-• 앱은 인터넷 권한을 요청하지 않습니다.
+• 회원가입·로그인·계정이 없습니다.
+• 하단에는 Google AdMob 배너 광고가 표시되며, 광고 게재를 위해 인터넷 권한과 광고 ID를 사용합니다.
 • 개인정보처리방침: """ + PRIVACY + """
 
 ■ 10개 언어 지원
 • 한국어, 영어, 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어
 • 그 외 언어 기기에서는 영어로 표시됩니다.""",
-    "v1.0.0 첫 출시 — 운동 달력, 체성분 그래프, 인증샷 카드, 운동 알람, 10개 언어 지원")
+    "v1.0.1 — 하단 Google AdMob 배너 광고 추가, 인증샷 미리보기 장식 잘림 수정, 달력 안내 문구 정리")
 
 add("en-US", "en", "Simple Workout Calendar",
-    "Log workouts by tapping a date. Body trends on a graph, share cards. No ads.",
+    "Log workouts by tapping a date. Body trends on a graph, share cards.",
     """The simplest way to log your workouts — tap a date and go.
 
 Tap any date to stick workout emojis on it and add a one-line memo along with your weight, body fat, and muscle mass. Watch your body trends on a clean graph, then turn your day into a share-ready card for social media.
@@ -91,17 +91,17 @@ Tap any date to stick workout emojis on it and add a one-line memo along with yo
 
 ■ Privacy and storage
 • Everything stays on your device and is never sent to a server.
-• No sign-up, no login, no account, and no ads.
-• The app does not request internet permission.
+• No sign-up, no login, no account.
+• A Google AdMob banner is shown at the bottom; internet permission and the ad ID are used for ads.
 • Privacy policy: """ + PRIVACY + """
 
 ■ 10 languages
 • Korean, English, Japanese, Traditional Chinese, Spanish, Portuguese (Brazil), German, French, Indonesian, Vietnamese
 • Other languages fall back to English.""",
-    "First release v1.0.0 — workout calendar, body graphs, share cards, workout alarm, 10 languages")
+    "v1.0.1 — bottom Google AdMob banner, share card preview clip fix, calendar hint polish")
 
 add("ja-JP", "ja", "シンプル運動カレンダー",
-    "日付を押して運動を記録。グラフで変化を確認し、共有カードも作れる広告なしの運動カレンダー。",
+    "日付を押して運動を記録。グラフで変化を確認し、共有カードも作れる運動カレンダー。",
     """日付を押して運動を記録する、いちばんシンプルな方法。
 
 カレンダーの日付を押すと、その日の運動を絵文字で貼り付け、ひとことメモや体重・体脂肪率・筋肉量も一緒に残せます。記録はグラフで変化を確認し、共有カードにして SNS へ投稿しましょう。
@@ -132,17 +132,17 @@ add("ja-JP", "ja", "シンプル運動カレンダー",
 
 ■ プライバシーと保存
 • すべての記録は端末内にのみ保存され、外部サーバーには送信されません。
-• 会員登録・ログイン・アカウントなし、広告もありません。
-• アプリはインターネット権限を要求しません。
+• 会員登録・ログイン・アカウントなし。
+• 画面下部に Google AdMob のバナー広告を表示し、広告配信のためにインターネット権限と広告 ID を使用します。
 • プライバシーポリシー: """ + PRIVACY + """
 
 ■ 10 言語対応
 • 韓国語、英語、日本語、繁体字中国語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、インドネシア語、ベトナム語
 • その他の言語は英語で表示されます。""",
-    "v1.0.0 初回リリース — 運動カレンダー、体組成グラフ、共有カード、運動アラーム、10 言語対応")
+    "v1.0.1 — 下部に Google AdMob バナー広告を追加、共有カードの装飾はみ出し修正、案内文の調整")
 
 add("zh-TW", "zh", "簡單運動日曆",
-    "點選日期記錄運動，用圖表看變化，還能製作分享卡。無廣告、資料只存在裝置內。",
+    "點選日期記錄運動，用圖表看變化，還能製作分享卡。資料只存在裝置內。",
     """點一下日期就能記錄運動，最簡單的運動日記。
 
 在日曆上點選日期，貼上當天運動項目的表情符號，再寫一行備忘與體重、體脂率、肌肉量。用圖表確認變化，把一天的紀錄做成好看的分享卡，發到社群媒體。
@@ -173,17 +173,17 @@ add("zh-TW", "zh", "簡單運動日曆",
 
 ■ 隱私與儲存
 • 所有紀錄只儲存在您的裝置內，不會傳送到伺服器。
-• 不需註冊、登入或帳號，也沒有廣告。
-• 應用程式不會要求網際網路權限。
+• 不需註冊、登入或帳號。
+• 底部會顯示 Google AdMob 橫幅廣告，並使用網際網路權限與廣告 ID 來刊登廣告。
 • 隱私權政策: """ + PRIVACY + """
 
 ■ 支援 10 種語言
 • 韓文、英文、日文、繁體中文、西班牙文、葡萄牙文（巴西）、德文、法文、印尼文、越南文
 • 其他語言將以英文顯示。""",
-    "v1.0.0 首次推出 — 運動日曆、體組成圖表、分享卡、運動鬧鐘、10 種語言")
+    "v1.0.1 — 新增底部 Google AdMob 橫幅廣告、修正分享卡裝飾溢出、調整日曆提示文字")
 
 add("es-ES", "es", "Calendario de Ejercicio Simple",
-    "Toca una fecha, anota tu ejercicio, mira gráficas y crea tarjetas. Sin anuncios.",
+    "Toca una fecha, anota tu ejercicio, mira gráficas y crea tarjetas.",
     """La forma más sencilla de anotar tu ejercicio: toca una fecha y listo.
 
 Toca cualquier fecha del calendario para pegar los emojis del ejercicio de ese día y añadir una nota breve junto con tu peso, grasa corporal y masa muscular. Observa tu evolución en una gráfica limpia y convierte el día en una tarjeta lista para compartir en redes sociales.
@@ -214,17 +214,17 @@ Toca cualquier fecha del calendario para pegar los emojis del ejercicio de ese d
 
 ■ Privacidad y almacenamiento
 • Todo se queda en tu dispositivo y nunca se envía a un servidor.
-• Sin registro, sin inicio de sesión, sin cuenta y sin anuncios.
-• La app no solicita permiso de internet.
+• Sin registro, sin inicio de sesión, sin cuenta.
+• Abajo se muestra un banner de Google AdMob; se usan permiso de internet e ID de publicidad.
 • Política de privacidad: """ + PRIVACY + """
 
 ■ 10 idiomas
 • Coreano, inglés, japonés, chino tradicional, español, portugués (Brasil), alemán, francés, indonesio, vietnamita
 • Otros idiomas se muestran en inglés.""",
-    "Primera versión 1.0.0 — calendario de ejercicio, gráficas corporales, tarjetas, alarma y 10 idiomas")
+    "v1.0.1 — banner de Google AdMob inferior, corrección del recorte de la vista previa y del texto de ayuda")
 
 add("pt-BR", "pt", "Calendário de Treino Simples",
-    "Toque a data, registre treinos, veja gráficos e crie cartões. Sem anúncios.",
+    "Toque a data, registre treinos, veja gráficos e crie cartões.",
     """O jeito mais simples de registrar seus treinos: toque numa data e pronto.
 
 Toque em qualquer data do calendário para colar os emojis do treino do dia e adicionar uma nota curta com peso, gordura corporal e massa muscular. Acompanhe a evolução num gráfico limpo e transforme o dia num cartão pronto para compartilhar nas redes.
@@ -255,17 +255,17 @@ Toque em qualquer data do calendário para colar os emojis do treino do dia e ad
 
 ■ Privacidade e armazenamento
 • Tudo fica no seu aparelho e nunca é enviado a um servidor.
-• Sem cadastro, sem login, sem conta e sem anúncios.
-• O app não pede permissão de internet.
+• Sem cadastro, sem login, sem conta.
+• Um banner do Google AdMob aparece na parte inferior; permissão de internet e ID de publicidade são usados.
 • Política de privacidade: """ + PRIVACY + """
 
 ■ 10 idiomas
 • Coreano, inglês, japonês, chinês tradicional, espanhol, português (Brasil), alemão, francês, indonésio, vietnamita
 • Outros idiomas aparecem em inglês.""",
-    "Primeira versão 1.0.0 — calendário de treino, gráficos corporais, cartões, alarme e 10 idiomas")
+    "v1.0.1 — banner do Google AdMob na parte inferior, ajuste do recorte da prévia e do texto de ajuda")
 
 add("de-DE", "de", "Einfacher Trainingskalender",
-    "Training eintragen per Datum-Tipp, Körperkurven, Teilen-Karten. Ohne Werbung.",
+    "Training eintragen per Datum-Tipp, Körperkurven, Teilen-Karten.",
     """Der einfachste Weg, dein Training festzuhalten: Datum antippen und los.
 
 Tippe im Kalender auf ein Datum, klebe die Emojis deines Trainings hinein und ergänze eine kurze Notiz mit Gewicht, Körperfett und Muskelmasse. Sieh dir deine Entwicklung in einem klaren Diagramm an und mache daraus eine Karte für soziale Netzwerke.
@@ -296,17 +296,17 @@ Tippe im Kalender auf ein Datum, klebe die Emojis deines Trainings hinein und er
 
 ■ Datenschutz und Speicherung
 • Alles bleibt auf deinem Gerät und wird nie an einen Server gesendet.
-• Keine Anmeldung, kein Konto und keine Werbung.
-• Die App fragt keine Internetberechtigung an.
+• Keine Anmeldung und kein Konto.
+• Unten wird ein Google AdMob Banner gezeigt; dafür werden Internetberechtigung und Werbe-ID verwendet.
 • Datenschutzerklärung: """ + PRIVACY + """
 
 ■ 10 Sprachen
 • Koreanisch, Englisch, Japanisch, Traditionelles Chinesisch, Spanisch, Portugiesisch (Brasilien), Deutsch, Französisch, Indonesisch, Vietnamesisch
 • Andere Sprachen werden auf Englisch angezeigt.""",
-    "Erste Version 1.0.0 — Trainingskalender, Körperdiagramme, Teilen-Karten, Trainingsalarm, 10 Sprachen")
+    "v1.0.1 — Google AdMob Banner unten, Zuschnitt der Vorschau und Hinweistext korrigiert")
 
 add("fr-FR", "fr", "Calendrier de Sport Simple",
-    "Notez vos séances sur une date, suivez vos courbes, créez des cartes. Sans pub.",
+    "Notez vos séances sur une date, suivez vos courbes, créez des cartes.",
     """La façon la plus simple de noter vos séances : appuyez sur une date, c'est tout.
 
 Appuyez sur une date du calendrier pour coller les emojis du sport du jour et ajouter une note courte avec poids, masse grasse et masse musculaire. Suivez votre évolution sur un graphique épuré, puis transformez la journée en carte prête à partager.
@@ -337,17 +337,17 @@ Appuyez sur une date du calendrier pour coller les emojis du sport du jour et aj
 
 ■ Confidentialité et stockage
 • Tout reste sur votre appareil et n'est jamais envoyé à un serveur.
-• Ni inscription, ni connexion, ni compte, ni publicité.
-• L'app ne demande pas la permission Internet.
+• Ni inscription, ni connexion, ni compte.
+• Une bannière Google AdMob s'affiche en bas ; l'autorisation Internet et l'identifiant publicitaire sont utilisés.
 • Politique de confidentialité : """ + PRIVACY + """
 
 ■ 10 langues
 • Coréen, anglais, japonais, chinois traditionnel, espagnol, portugais (Brésil), allemand, français, indonésien, vietnamien
 • Les autres langues s'affichent en anglais.""",
-    "Première version 1.0.0 — calendrier de sport, graphiques corporels, cartes, alarme et 10 langues")
+    "v1.0.1 — bannière Google AdMob en bas, correction du recadrage de l'aperçu et du texte d'aide")
 
 add("id", "in", "Kalender Olahraga Sederhana",
-    "Ketuk tanggal untuk catat olahraga, lihat grafik tubuh, buat kartu. Tanpa iklan.",
+    "Ketuk tanggal untuk catat olahraga, lihat grafik tubuh, buat kartu.",
     """Cara paling sederhana mencatat olahraga: ketuk tanggal, selesai.
 
 Ketuk tanggal mana pun di kalender untuk menempel emoji olahraga hari itu dan menulis catatan singkat beserta berat, lemak tubuh, dan massa otot. Pantau perubahanmu di grafik yang rapi, lalu jadikan hari itu kartu siap bagikan ke media sosial.
@@ -378,17 +378,17 @@ Ketuk tanggal mana pun di kalender untuk menempel emoji olahraga hari itu dan me
 
 ■ Privasi dan penyimpanan
 • Semua data tetap di perangkatmu dan tidak pernah dikirim ke server.
-• Tanpa pendaftaran, tanpa login, tanpa akun, dan tanpa iklan.
-• Aplikasi tidak meminta izin internet.
+• Tanpa pendaftaran, tanpa login, tanpa akun.
+• Banner Google AdMob tampil di bagian bawah; izin internet dan ID iklan digunakan untuk iklan.
 • Kebijakan privasi: """ + PRIVACY + """
 
 ■ 10 bahasa
 • Korea, Inggris, Jepang, Mandarin Tradisional, Spanyol, Portugis (Brasil), Jerman, Prancis, Indonesia, Vietnam
 • Bahasa lain tampil dalam bahasa Inggris.""",
-    "Rilis pertama v1.0.0 — kalender olahraga, grafik tubuh, kartu berbagi, alarm olahraga, 10 bahasa")
+    "v1.0.1 — banner Google AdMob di bagian bawah, perbaikan potongan pratinjau dan teks petunjuk")
 
 add("vi-VN", "vi", "Lịch Tập Luyện Đơn Giản",
-    "Chạm ngày để ghi bài tập, xem biểu đồ cơ thể, tạo thẻ chia sẻ. Không quảng cáo.",
+    "Chạm ngày để ghi bài tập, xem biểu đồ cơ thể, tạo thẻ chia sẻ.",
     """Cách đơn giản nhất để ghi lại buổi tập: chạm vào một ngày là xong.
 
 Chạm vào bất kỳ ngày nào trên lịch để dán emoji bài tập hôm đó và thêm một dòng ghi chú cùng cân nặng, tỷ lệ mỡ và khối lượng cơ. Theo dõi thay đổi bằng biểu đồ gọn gàng rồi biến ngày đó thành thẻ đẹp để chia sẻ lên mạng xã hội.
@@ -419,14 +419,14 @@ Chạm vào bất kỳ ngày nào trên lịch để dán emoji bài tập hôm 
 
 ■ Quyền riêng tư và lưu trữ
 • Mọi thứ chỉ lưu trên thiết bị của bạn và không bao giờ gửi lên máy chủ.
-• Không đăng ký, không đăng nhập, không tài khoản và không quảng cáo.
-• Ứng dụng không yêu cầu quyền internet.
+• Không đăng ký, không đăng nhập, không tài khoản.
+• Google AdMob hiển thị biểu ngữ quảng cáo ở cuối; ứng dụng dùng quyền internet và ID quảng cáo.
 • Chính sách bảo mật: """ + PRIVACY + """
 
 ■ Hỗ trợ 10 ngôn ngữ
 • Hàn, Anh, Nhật, Trung phồn thể, Tây Ban Nha, Bồ Đào Nha (Brazil), Đức, Pháp, Indonesia, Việt Nam
 • Ngôn ngữ khác sẽ hiển thị bằng tiếng Anh.""",
-    "Bản phát hành đầu tiên v1.0.0 — lịch tập, biểu đồ cơ thể, thẻ chia sẻ, báo thức và 10 ngôn ngữ")
+    "v1.0.1 — thêm biểu ngữ Google AdMob ở cuối, sửa lỗi tràn trang trí thẻ chia sẻ và chỉnh lời nhắc")
 
 
 def main():
@@ -445,8 +445,8 @@ def main():
     doc = {
         "app": "초간단운동달력 (Simple Workout Calendar)",
         "package": "com.jootaanim.myworkout",
-        "version_name": "1.0.0",
-        "version_code": 1,
+        "version_name": "1.0.1",
+        "version_code": 2,
         "generated_on": "2026-12-27",
         "primary_language": "ko-KR",
         "privacy_policy_url": PRIVACY,
@@ -471,7 +471,7 @@ def main():
     lines = [
         "# 초간단운동달력 (Simple Workout Calendar) — Play Store 등록 문구 10개 언어",
         "",
-        f"- 패키지명: `com.jootaanim.myworkout` · 버전 `1.0.0` (versionCode 1)",
+        f"- 패키지명: `com.jootaanim.myworkout` · 버전 `1.0.1` (versionCode 2)",
         f"- 개인정보처리방침: {PRIVACY}",
         f"- 문의 이메일: psdus0331@gmail.com",
         f"- 글자 수 제한: 제목 ≤ 30 / 간단한 설명 ≤ 80 / 자세한 설명 ≤ 4000 / 출시 노트 ≤ 500 (모두 통과)",

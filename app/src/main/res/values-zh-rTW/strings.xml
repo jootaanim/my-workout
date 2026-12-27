@@ -65,7 +65,7 @@
     <string name="share_photo_pick">選擇照片</string>
     <string name="share_photo_change">更換照片</string>
     <string name="share_photo_remove">移除照片</string>
-    <string name="share_photo_hint">不選照片也能做成乾淨好看的卡片</string>
+    <string name="share_photo_hint">不選照片也能用簡潔的卡片做出好看的分享卡</string>
     <string name="share_ratio">比例</string>
     <string name="ratio_feed">貼文 4:5</string>
     <string name="ratio_story">限時動態 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">隱私權政策</string>
     <string name="app_version">版本</string>
     <string name="local_only_notice">所有紀錄只儲存在裝置內，不會傳送到伺服器</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">底部廣告由 Google AdMob 刊登，廣告個人化可能會使用廣告 ID。</string>
     <string name="alarm_notif_channel_name">運動提醒</string>
     <string name="alarm_notif_channel_desc">提醒記錄運動的通知</string>
 </resources>

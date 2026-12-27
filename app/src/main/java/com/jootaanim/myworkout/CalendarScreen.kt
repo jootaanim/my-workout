@@ -218,9 +218,12 @@ fun CalendarScreen(
         Text(
             text = res.getString(R.string.calendar_hint),
             color = TossColors.Muted,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp),
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).testTag("calendar_hint"),
         )
         Spacer(Modifier.height(28.dp))
     }

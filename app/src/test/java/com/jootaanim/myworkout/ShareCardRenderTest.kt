@@ -207,6 +207,30 @@ class ShareCardRenderTest {
     }
 
     @Test
+    fun polaroidDecoration_staysInsideCard_neverLeaksToBackground() {
+        val ground = Color.rgb(0xF2, 0xF4, 0xF6)
+        for (ratio in ShareRatio.entries) {
+            val bmp = ShareCardRenderer.render(data, opts(ShareTemplate.POLAROID, ratio), null)
+            val w = bmp.width
+            val h = bmp.height
+            // 카드(흰 프레임) 바깥 네 모서리·가장자리에는 연회색 배경만 있어야 한다 — 파란 장식 원이 삐져나오지 않는다.
+            val probes = listOf(
+                2 to 2, w - 3 to 2, 2 to h - 3, w - 3 to h - 3,
+                (w * 0.95f).toInt() to (h * 0.05f).toInt(),
+                (w * 0.03f).toInt() to (h * 0.95f).toInt(),
+                w / 2 to 2, w / 2 to h - 3, 2 to h / 2, w - 3 to h / 2,
+            )
+            for ((x, y) in probes) {
+                assertEquals(
+                    "폴라로이드 $ratio 배경 장식이 카드 밖으로 삐져나옴 ($x,$y)",
+                    ground,
+                    bmp.getPixel(x, y),
+                )
+            }
+        }
+    }
+
+    @Test
     fun shareIntent_isImageSendWithPermissionGrant() {
         val uri = Uri.parse("content://com.jootaanim.myworkout.fileprovider/share/workout_card.png")
         val intent = ShareExport.buildShareIntent(ctx, uri)

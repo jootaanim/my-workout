@@ -69,8 +69,16 @@ fun WorkoutApp(store: WorkoutStore) {
 
     MyWorkoutTheme {
         Box(modifier = Modifier.fillMaxSize().background(TossColors.Ground)) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                Box(modifier = Modifier.weight(1f).fillMaxWidth().statusBarsPadding()) {
+            // 세로 3단 구조 — [본문(weight 1)] / [AdMob 배너 슬롯(wrapContent)] / [하단 탭바(wrapContent)]
+            // 배너가 로드되면 그 높이만큼 본문만 줄어들고, 본문·탭바를 절대 가리지 않는다.
+            Column(modifier = Modifier.fillMaxSize().testTag("root_column")) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .testTag("content_host"),
+                ) {
                     when (tab) {
                         AppTab.CALENDAR -> CalendarScreen(
                             data = data,
@@ -101,6 +109,9 @@ fun WorkoutApp(store: WorkoutStore) {
                         )
                     }
                 }
+                // 2) AdMob 적응형 배너 슬롯 — 로드 전·실패 시 높이 0(접힘).
+                AdBannerSlot()
+                // 3) 하단 탭바 — 본문·배너 아래 전용 줄.
                 BottomBar(current = tab, onSelect = { tab = it })
             }
 
@@ -132,7 +143,7 @@ fun WorkoutApp(store: WorkoutStore) {
 @Composable
 private fun BottomBar(current: AppTab, onSelect: (AppTab) -> Unit) {
     val res = LocalContext.current.resources
-    Column(modifier = Modifier.fillMaxWidth().background(TossColors.Card)) {
+    Column(modifier = Modifier.fillMaxWidth().background(TossColors.Card).testTag("bottom_bar")) {
         Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(TossColors.Line))
         Row(
             modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(top = 8.dp, bottom = 10.dp),

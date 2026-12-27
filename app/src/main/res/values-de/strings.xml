@@ -20,7 +20,7 @@
     <string name="calendar_subtitle">Trainingskalender</string>
     <string name="month_record_title">Training im %1$s</string>
     <string name="days_completed">%1$d Tage geschafft</string>
-    <string name="calendar_hint">Tippe auf ein Datum, um einen Trainingssticker und eine Notiz hinzuzufügen</string>
+    <string name="calendar_hint">Tippe auf ein Datum für Trainingssticker und Notiz</string>
     <string name="count_times">%1$d-mal</string>
     <string name="no_records_month">Noch kein Training in diesem Monat</string>
     <string name="more_badge">+%1$d</string>
@@ -65,7 +65,7 @@
     <string name="share_photo_pick">Foto wählen</string>
     <string name="share_photo_change">Foto ändern</string>
     <string name="share_photo_remove">Foto entfernen</string>
-    <string name="share_photo_hint">Auch ohne Foto sieht die Karte im Toss-Stil gut aus</string>
+    <string name="share_photo_hint">Auch ohne Foto kannst du eine schöne, aufgeräumte Karte erstellen</string>
     <string name="share_ratio">Format</string>
     <string name="ratio_feed">Feed 4:5</string>
     <string name="ratio_story">Story 9:16</string>
@@ -130,6 +130,8 @@
     <string name="privacy_policy">Datenschutz</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Alles bleibt auf diesem Gerät und wird nie an einen Server gesendet</string>
+    <string name="app_version_label">v1.0.1</string>
+    <string name="admob_notice">Die Anzeigen unten werden von Google AdMob geschaltet; deine Werbe-ID kann für die Personalisierung verwendet werden.</string>
     <string name="alarm_notif_channel_name">Trainingserinnerungen</string>
     <string name="alarm_notif_channel_desc">Erinnerungen zum Eintragen des Trainings</string>
 </resources>
