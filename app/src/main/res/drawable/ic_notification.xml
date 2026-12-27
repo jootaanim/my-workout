@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 아령 (흰색 단색) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2.5,9.5h2v5h-2zM5.5,7h2.5v10h-2.5zM9.5,11h5v2h-5zM16,7h2.5v10h-2.5zM19.5,9.5h2v5h-2z" />
+</vector>

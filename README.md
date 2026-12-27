@@ -1,0 +1,108 @@
+# 초간단운동달력 (Simple Workout Calendar)
+
+토스처럼 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, SNS 공유용 인증샷 카드를 만들어 갤러리에 저장하거나 공유할 수 있습니다.
+
+- 패키지명: `com.jootaanim.myworkout`
+- 버전: `1.0.0` (versionCode 1)
+- minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
+- 광고 없음 · 계정 없음 · **인터넷 권한 없음** · 모든 데이터는 기기 내부에만 저장
+- 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
+- Google Play: [개인정보처리방침](https://jootaanim.github.io/my-workout/privacy-policy.html) · [소개 페이지](https://jootaanim.github.io/my-workout/)
+
+## 기능
+
+### 1) 달력 탭
+- 상단 포스터 헤더(`YYYY · 월`), `오늘` / `‹` / `›` 이동 버튼
+- 월간 달력 그리드: 날짜 셀에 그날 기록한 **운동 종목 이모지 배지**(최대 2개 + `+n`), 오늘 강조
+- 하단 **월간 운동 기록 요약 카드**: `N월 운동 기록` / `N일 완료` + 종목별 파스텔 카드(이모지·이름·`N회`)
+- 날짜 탭 → 바텀시트: 운동 종목 다중 토글, 한 줄 메모, 몸무게(`kg`/`lb`)·체지방률(`%`)·근력량(`kg`/`lb`), 저장/삭제, **이 날 인증샷 만들기**
+- 기본 운동 종목 9종: 철봉🤸 · 필라테스🧘 · 러닝🏃 · 걷기🚶 · 웨이트🏋️ · 수영🏊 · 사이클🚴 · 등산🥾 · 테니스🎾
+
+### 2) 그래프 탭
+- 지표 칩: 몸무게 / 체지방률 / 근력량
+- 기간 필터: 1개월 / 3개월 / 6개월 / 전체
+- Compose `Canvas` 꺾은선 그래프(포인트 도트, 영역 그라디언트, 시작→최근 변화량, 최저·최고·평균)
+- 하단 **운동 종목별 횟수 막대 요약**(선택 기간 기준), 기록이 없으면 빈 상태 카드 + `기록하러 가기`
+
+### 3) 인증샷 탭 (SNS 공유용 이미지 메이커)
+- Android **Photo Picker**(`ActivityResultContracts.PickVisualMedia`)로 사진 선택 — 권한 불필요, 사진 없이도 토스 블루 카드 단독 생성 가능
+- 비율: 피드 `4:5 (1080×1350)` / 스토리 `9:16 (1080×1920)`
+- 템플릿 3종: **글래스 오버레이** / **폴라로이드 프레임** / **미니멀 뱃지**
+- 표시 정보 토글: 날짜 · 운동 종목 · 메모 · 이번 달 운동일·연속 스트릭 · 체성분(기본 **OFF**)
+- `초간단운동달력` 워터마크
+- **갤러리 저장**(`MediaStore.Images`, Android 10+ 무권한 / 9 이하는 저장소 권한) · **공유**(`FileProvider` + `Intent.ACTION_SEND`)
+
+### 4) 설정 탭
+- **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
+- **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
+- **단위**: `kg` / `lb`
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.0`)
+- 모든 데이터는 기기 내부(`SharedPreferences` JSON)에만 저장 — 외부 서버 전송 0건
+
+## 프로젝트 구조
+
+```
+app/src/main/java/com/jootaanim/myworkout/
+  MainActivity.kt          진입점 (ComponentActivity + Compose)
+  WorkoutApp.kt            루트 UI, 4탭 하단 내비게이션, 바텀시트 오버레이
+  CalendarScreen.kt        달력 탭
+  DateSheet.kt             날짜 바텀시트 (종목·메모·체성분)
+  GraphScreen.kt           그래프 탭 (Canvas 꺾은선 그래프 + 종목 막대)
+  ShareScreen.kt           인증샷 탭
+  SettingsScreen.kt        설정 탭 (알람·종목·단위·데이터·정보)
+  ShareCardRenderer.kt     인증샷 비트맵 렌더러 (3 템플릿 × 2 비율, Canvas)
+  ShareExport.kt           갤러리 저장·공유 Intent·Photo Picker 로더·카드 문구
+  WorkoutModels.kt         데이터 모델 (DayRecord, WorkoutSettings, WorkoutType, Units)
+  WorkoutStore.kt          SharedPreferences + JSON 직렬화/백업 코덱
+  WorkoutCalculator.kt     월간 집계·스트릭·기간 필터·지표 통계·다음 알람 시각
+  WorkoutReminder.kt       알람 예약/수신/부팅 재예약, 알림 채널
+  AppLocale.kt             로케일별 날짜·요일 포맷 (리소스 패턴)
+  Theme.kt / Ui.kt         토스 팔레트·공용 컴포넌트
+app/src/main/res/
+  values*/strings.xml      10개 언어 문자열 (en 기본 + ko·ja·zh-TW·es·pt-BR·de·fr·in·vi)
+  xml/locales_config.xml   Android 13+ 언어 설정
+  mipmap-*, mipmap-anydpi-v26  적응형 아이콘 (foreground/monochrome/background)
+app/src/test/java/com/jootaanim/myworkout/
+  WorkoutCalculatorTest    집계·스트릭·그래프 통계·다음 알람 시각(요일 필터)·달력 그리드·단위
+  BackupCodecTest          JSON 백업/복원 라운드트립·형식 검증·SharedPreferences
+  ReminderTest             알람 예약/취소·알림 표시·권한·재부팅 재예약
+  ShareCardRenderTest      Bitmap 렌더(3 템플릿 × 2 비율), 토글·워터마크·사진, 카드 문구, 공유 Intent
+  LocaleSwitchTest         10개 언어 리소스·locales_config·날짜 포맷
+  LocaleUiTest             en/ja/ko 화면 라벨·날짜
+  MainActivityTest         4탭 UI 흐름(기록 추가/삭제/이동·그래프·인증샷·알람·종목·단위·초기화)
+  ScreenshotRenderTest     Robolectric 1080×1920 렌더 → screenshots-robolectric-render/ 5장
+tools/
+  gen_strings.py           10개 언어 strings.xml 생성기 (132키 × 10언어)
+  gen_assets.py            런처 아이콘(mipmap·adaptive·monochrome) 생성
+  gen_feature.py           Play Store 기능 그래픽(1024×500) 생성
+docs/                      GitHub Pages (index.html, privacy-policy.html)
+```
+
+## 빌드·테스트
+
+```bash
+export JAVA_HOME=/workspace/tools/jdk-17.0.21.1+2
+export ANDROID_HOME=/workspace/tools/android-sdk
+export PATH=$JAVA_HOME/bin:$ANDROID_HOME/build-tools/36.0.0:$PATH
+export GRADLE_USER_HOME=/workspace/tools/gradle-home
+
+# 테스트 (Robolectric API 35 · debug + release 변형)
+./gradlew testDebugUnitTest testReleaseUnitTest --no-daemon --max-workers=1
+
+# 서명 릴리스 빌드 (키는 저장소 밖 downloads/workout-calendar-keystore 에만 존재)
+RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keystore.properties \
+  ./gradlew assembleRelease bundleRelease --no-daemon --max-workers=1
+```
+
+- 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.0/screenshots-robolectric-render/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `05_settings.png` (1080×1920) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능)
+
+## 개인정보
+
+- 수집하는 개인정보 없음 · 인터넷 권한 없음 · 광고/분석 SDK 없음
+- 권한: `POST_NOTIFICATIONS`(Android 13+), `RECEIVE_BOOT_COMPLETED`, `WRITE_EXTERNAL_STORAGE`(Android 9 이하만, 갤러리 저장용)
+- 자세한 내용: https://jootaanim.github.io/my-workout/privacy-policy.html
+
+## 라이선스
+
+개인 프로젝트입니다. 앱 아이콘은 이 프로젝트를 위해 생성한 이미지입니다.

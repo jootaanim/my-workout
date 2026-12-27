@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단운동달력 — 토스처럼 쉽고 깔끔한 운동 기록 달력</title>
+<meta name="description" content="초간단운동달력: 날짜를 눌러 운동 종목·한 줄 메모·체성분을 기록하고, 그래프로 변화를 보고, 인증샷 카드로 공유하세요. 10개 언어를 지원하며 모든 기록은 기기 내부에만 저장됩니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --blue:#3182F6; --blue-deep:#1B64DA; --blue-soft:#E8F3FF; --green:#1E9E6A; --green-soft:#E3F4EC; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.04); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(49,130,246,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:560px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#4E5968; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.blue { background:var(--blue-soft); color:var(--blue-deep); }
+  .badge.green { background:var(--green-soft); color:#007E66; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px 22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card .emoji { font-size:24px; }
+  .card h3 { font-size:17px; margin:10px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .links a { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  .links a.alt { background:var(--card); color:var(--text); border:1px solid var(--line); }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단운동달력 아이콘"> 초간단운동달력</div>
+    <a href="privacy-policy.html">개인정보처리방침</a>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단운동달력 앱 아이콘">
+    <h1>초간단운동달력</h1>
+    <p>날짜를 누르고 운동 종목·한 줄 메모·체성분을 기록하세요. 달력에서 한눈에 보고, 그래프로 변화를 확인하고, 인증샷 카드로 공유하세요.</p>
+    <div class="badges">
+      <span class="badge blue">토스 스타일의 깔끔한 UI</span>
+      <span class="badge green">기기 내부에만 저장</span>
+      <span class="badge">10개 언어 지원</span>
+      <span class="badge">무료 · 회원가입 없음</span>
+      <span class="badge">광고 없음</span>
+      <span class="badge">Google Play 출시 준비 중</span>
+    </div>
+    <div class="links" style="justify-content:center">
+      <a href="privacy-policy.html">개인정보처리방침 보기</a>
+      <a class="alt" href="https://github.com/jootaanim/my-workout">GitHub 저장소</a>
+    </div>
+  </section>
+
+  <h2>이런 걸 할 수 있어요</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🗓️</div>
+      <h3>달력 탭 — 운동 스티커</h3>
+      <p>기본 9종 종목(철봉·필라테스·러닝·걷기·웨이트·수영·사이클·등산·테니스)을 날짜에 붙이고, 오늘과 기록한 날을 한눈에 확인하세요. 월간 기록 요약 카드가 종목별 횟수를 보여 줍니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📈</div>
+      <h3>그래프 탭 — 체성분 변화</h3>
+      <p>몸무게·체지방률·근력량을 1개월·3개월·6개월·전체 기간으로 보고, 시작 대비 변화와 최저·최고·평균을 확인하세요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📸</div>
+      <h3>인증샷 탭 — SNS 공유 카드</h3>
+      <p>사진을 고르거나 사진 없이도 4:5 피드·9:16 스토리 비율과 글래스·폴라로이드·미니멀 뱃지 3종 템플릿으로 카드를 만들고 갤러리에 저장하거나 공유하세요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">⏰</div>
+      <h3>운동 알람</h3>
+      <p>원하는 요일과 시간에 알림을 받고, 알림 제목·문구를 바꿀 수 있어요. 기기를 재부팅해도 예약이 유지됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🏋️</div>
+      <h3>나만의 운동 종목</h3>
+      <p>이모지와 색상을 골라 새 종목을 추가하거나 기본 종목을 정리하세요. kg·lb 단위도 내 마음대로 바꿀 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💾</div>
+      <h3>오프라인 백업·복원</h3>
+      <p>내 기록을 JSON 파일로 내보내고 다시 가져올 수 있어요. 파일은 내가 고른 위치에만 저장됩니다.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>개인정보</strong><br>
+    모든 기록은 내 기기 안에만 저장됩니다. 앱은 인터넷 권한을 요청하지 않으며, 회원가입·로그인·계정이 없고 광고도 없습니다.
+    <div class="links">
+      <a class="alt" href="privacy-policy.html">개인정보처리방침 자세히 보기</a>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>10개 언어 지원</strong><br>
+    한국어, 영어, 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어를 지원합니다. 그 외 언어는 영어로 표시됩니다.
+  </div>
+
+  <footer>
+    초간단운동달력 (com.jootaanim.myworkout) · <a href="privacy-policy.html">개인정보처리방침</a> · <a href="https://github.com/jootaanim/my-workout">GitHub</a>
+  </footer>
+</div>
+</body>
+</html>
