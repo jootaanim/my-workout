@@ -94,6 +94,14 @@ object WorkoutJson {
         o.put("shareShowMemo", s.shareShowMemo)
         o.put("shareShowStats", s.shareShowStats)
         o.put("shareShowBody", s.shareShowBody)
+        o.put("timelapseRange", s.timelapseRange)
+        o.put("timelapseSpeed", s.timelapseSpeed)
+        o.put("timelapseRatio", s.timelapseRatio)
+        o.put("timelapseShowDate", s.timelapseShowDate)
+        o.put("timelapseShowDay", s.timelapseShowDay)
+        o.put("timelapseShowBody", s.timelapseShowBody)
+        o.put("timelapseCustomStart", s.timelapseCustomStart)
+        o.put("timelapseCustomEnd", s.timelapseCustomEnd)
         return o
     }
 
@@ -187,6 +195,14 @@ object WorkoutJson {
             shareShowMemo = o.optBoolean("shareShowMemo", true),
             shareShowStats = o.optBoolean("shareShowStats", true),
             shareShowBody = o.optBoolean("shareShowBody", false),
+            timelapseRange = TimelapseRange.from(o.optString("timelapseRange", TimelapseRange.ALL.key)).key,
+            timelapseSpeed = TimelapseSpeed.from(o.optString("timelapseSpeed", TimelapseSpeed.NORMAL.key)).key,
+            timelapseRatio = TimelapseRatio.from(o.optString("timelapseRatio", TimelapseRatio.SQUARE.key)).key,
+            timelapseShowDate = o.optBoolean("timelapseShowDate", true),
+            timelapseShowDay = o.optBoolean("timelapseShowDay", true),
+            timelapseShowBody = o.optBoolean("timelapseShowBody", true),
+            timelapseCustomStart = o.optString("timelapseCustomStart", ""),
+            timelapseCustomEnd = o.optString("timelapseCustomEnd", ""),
         )
     }
 

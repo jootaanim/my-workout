@@ -94,6 +94,16 @@ data class WorkoutSettings(
     val shareShowMemo: Boolean = true,
     val shareShowStats: Boolean = true,
     val shareShowBody: Boolean = false,
+    // 타임랩스 옵션 (기간·속도·비율·오버레이)
+    val timelapseRange: String = TimelapseRange.ALL.key,
+    val timelapseSpeed: String = TimelapseSpeed.NORMAL.key,
+    val timelapseRatio: String = TimelapseRatio.SQUARE.key,
+    val timelapseShowDate: Boolean = true,
+    val timelapseShowDay: Boolean = true,
+    val timelapseShowBody: Boolean = true,
+    /** 직접 선택 기간 — ISO 날짜 문자열(yyyy-MM-dd), 비어 있으면 미지정. */
+    val timelapseCustomStart: String = "",
+    val timelapseCustomEnd: String = "",
 ) {
     fun copyCustomTypes(types: List<WorkoutType>, hidden: Set<String> = hiddenTypeIds): WorkoutSettings =
         copy(customTypes = types, hiddenTypeIds = hidden)

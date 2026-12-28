@@ -44,6 +44,9 @@ class MainActivityTest {
     fun setUp() {
         WorkoutClock.todayOverride = today
         ctx.getSharedPreferences(WorkoutStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        // 규칙이 먼저 Activity 를 띄우므로, 고정한 '오늘'로 다시 구성한다 (실제 날짜와 무관하게 결정적).
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
     }
 
     @After
@@ -289,7 +292,7 @@ class MainActivityTest {
     fun settingsTab_alarmOnOff_daysAndTime_schedulesAlarm() {
         click("tab_settings")
         assertShown("settings_screen")
-        compose.onNodeWithTag("app_version").assertTextContains("v1.0.1")
+        compose.onNodeWithTag("app_version").assertTextContains("v1.0.2")
         assertEquals("v" + BuildConfig.VERSION_NAME, ctx.getString(R.string.app_version_label))
         assertShown("local_only_notice")
         assertNull(WorkoutReminder.nextTriggerMillis(WorkoutStore(ctx).load().settings))

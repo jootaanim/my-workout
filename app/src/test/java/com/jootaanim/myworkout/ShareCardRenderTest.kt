@@ -244,6 +244,13 @@ class ShareCardRenderTest {
 
     @Test
     fun shareBitmap_writesCacheFileAndOpensChooser() {
+        // Robolectric 은 테스트마다 cacheDir 이 달라지는데 FileProvider 가 static 캐시를 쓰므로 비워 준다.
+        try {
+            val field = androidx.core.content.FileProvider::class.java.getDeclaredField("sCache")
+            field.isAccessible = true
+            (field.get(null) as MutableMap<*, *>).clear()
+        } catch (e: Exception) {
+        }
         val bmp = ShareCardRenderer.render(data, opts(ShareTemplate.GLASS, ShareRatio.FEED), null, scale = 0.25f)
         assertTrue(ShareExport.shareBitmap(ctx, bmp, LocalDate.of(2026, 12, 27)))
         val file = java.io.File(ctx.cacheDir, "share/workout_card_2026-12-27.png")

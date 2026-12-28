@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="shared_cards" path="share/" />
+    <cache-path name="timelapse_videos" path="timelapse/" />
+    <cache-path name="timelapse_camera" path="timelapse_camera/" />
 </paths>

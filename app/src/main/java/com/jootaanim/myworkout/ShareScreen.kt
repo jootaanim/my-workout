@@ -41,7 +41,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 
-@OptIn(ExperimentalLayoutApi::class)
+/** 인증샷 탭 안의 두 번째 서브 탭. */
+enum class ShareSubTab(val key: String) {
+    CARD("card"),
+    TIMELAPSE("timelapse"),
+}
+
 @Composable
 fun ShareScreen(
     data: WorkoutData,
@@ -49,6 +54,59 @@ fun ShareScreen(
     onShareDateChange: (LocalDate) -> Unit,
     onSettingsChange: (WorkoutSettings) -> Unit,
     onGoCalendar: () -> Unit,
+) {
+    val res = LocalContext.current.resources
+    var subTab by remember { mutableStateOf(ShareSubTab.CARD) }
+
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("share_screen"),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 22.dp)) {
+            Text(
+                text = res.getString(R.string.share_title),
+                color = TossColors.Text,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.testTag("share_title"),
+            )
+            Spacer(Modifier.height(12.dp))
+            SegmentedControl(
+                options = listOf(
+                    ShareSubTab.CARD.key to res.getString(R.string.share_subtab_card),
+                    ShareSubTab.TIMELAPSE.key to res.getString(R.string.share_subtab_timelapse),
+                ),
+                selectedKey = subTab.key,
+                onSelect = { key ->
+                    subTab = if (key == ShareSubTab.TIMELAPSE.key) ShareSubTab.TIMELAPSE else ShareSubTab.CARD
+                },
+                tagPrefix = "share_subtab",
+            )
+            Spacer(Modifier.height(2.dp))
+        }
+        when (subTab) {
+            ShareSubTab.CARD -> ShareCardSection(
+                data = data,
+                shareDate = shareDate,
+                onShareDateChange = onShareDateChange,
+                onSettingsChange = onSettingsChange,
+            )
+            ShareSubTab.TIMELAPSE -> TimelapseSection(
+                data = data,
+                shareDate = shareDate,
+                onShareDateChange = onShareDateChange,
+                onSettingsChange = onSettingsChange,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ShareCardSection(
+    data: WorkoutData,
+    shareDate: LocalDate,
+    onShareDateChange: (LocalDate) -> Unit,
+    onSettingsChange: (WorkoutSettings) -> Unit,
 ) {
     val context = LocalContext.current
     val res = context.resources
@@ -87,19 +145,8 @@ fun ShareScreen(
         ShareCardRenderer.render(cardData, options, photo, scale = 0.75f)
     }
 
-    Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("share_screen"),
-    ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 22.dp)) {
-            Text(
-                text = res.getString(R.string.share_title),
-                color = TossColors.Text,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier.testTag("share_title"),
-            )
-            Spacer(Modifier.height(12.dp))
-
+    Column(modifier = Modifier.fillMaxWidth().testTag("share_card_section")) {
+        Column(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp)) {
             // 날짜 선택
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -298,7 +345,7 @@ fun ShareScreen(
 }
 
 @Composable
-private fun SmallRoundButton(label: String, tag: String, onClick: () -> Unit) {
+internal fun SmallRoundButton(label: String, tag: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(999.dp))

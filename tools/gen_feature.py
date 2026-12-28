@@ -72,7 +72,7 @@ def chip(x, label, bg, fg, outline=None):
     return x + w + 8
 
 cx = 58
-cx = chip(cx, "토스 스타일 UI", BLUE_SOFT, BLUE_DEEP, outline=(191, 219, 254))
+cx = chip(cx, "깔끔한 UI", BLUE_SOFT, BLUE_DEEP, outline=(191, 219, 254))
 cx = chip(cx, "운동 알림", (255, 255, 255), SUB, outline=LINE)
 cx = chip(cx, "10개 언어", (255, 255, 255), SUB, outline=LINE)
 

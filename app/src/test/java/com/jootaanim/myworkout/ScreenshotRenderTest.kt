@@ -3,11 +3,17 @@ package com.jootaanim.myworkout
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Shader
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -22,8 +28,8 @@ import java.io.FileOutputStream
 import java.time.LocalDate
 
 /**
- * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면 5장을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.1/screenshots-robolectric-render/
+ * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
+ * 저장 위치: downloads/workout-calendar-store-v1.0.2/screenshots-robolectric-render/
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -41,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.1/screenshots-robolectric-render")
+                File("/workspace/downloads/workout-calendar-store-v1.0.2/screenshots-robolectric-render")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -55,9 +61,19 @@ class ScreenshotRenderTest {
     @Before
     fun setUp() {
         WorkoutClock.todayOverride = today
+        AdBannerTestOverride.reset()
+        ctx.getSharedPreferences(WorkoutStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        File(ctx.filesDir, TimelapsePhotoStore.DIR_NAME).deleteRecursively()
         seedData()
+        seedTimelapsePhotos()
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
+    }
+
+    @After
+    fun tearDown() {
+        WorkoutClock.todayOverride = null
+        File(ctx.filesDir, TimelapsePhotoStore.DIR_NAME).deleteRecursively()
     }
 
     private fun seedData() {
@@ -89,6 +105,63 @@ class ScreenshotRenderTest {
         WorkoutStore(ctx).save(WorkoutData(records = records, settings = settings))
     }
 
+    /** 타임랩스용 예시 운동 사진 4장(12/21 · 12/24 · 12/26 · 12/27)을 날짜 폴더에 저장한다. */
+    private fun seedTimelapsePhotos() {
+        val store = TimelapsePhotoStore.from(ctx)
+        val days = listOf(
+            Triple("2026-12-21", 205f, 0.80f),
+            Triple("2026-12-24", 190f, 0.88f),
+            Triple("2026-12-26", 170f, 0.95f),
+            Triple("2026-12-27", 150f, 1.02f),
+        )
+        days.forEachIndexed { i, (date, hue, scale) ->
+            val bmp = fakeWorkoutPhoto(hue, scale)
+            val saved = store.addPhoto(LocalDate.parse(date), bmp, timestamp = 1000L + i)
+            assertTrue("timelapse photo $date", saved != null)
+            bmp.recycle()
+        }
+    }
+
+    /** 사람 실루엣 + 아령이 점점 커지는 운동 인증샷 느낌의 가짜 사진(900×1200). */
+    private fun fakeWorkoutPhoto(hue: Float, scale: Float): Bitmap {
+        val w = 900
+        val h = 1200
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val top = Color.HSVToColor(floatArrayOf(hue, 0.42f, 0.96f))
+        val bottom = Color.HSVToColor(floatArrayOf(hue + 24f, 0.62f, 0.72f))
+        val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(0f, 0f, w * 0.4f, h.toFloat(), intArrayOf(top, bottom), null, Shader.TileMode.CLAMP)
+        }
+        c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), bg)
+        // 은은한 창문 빛
+        val light = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(34, 255, 255, 255) }
+        c.drawCircle(w * 0.82f, h * 0.16f, 260f, light)
+        c.drawRect(0f, h * 0.76f, w.toFloat(), h.toFloat(), Paint().apply { color = Color.argb(40, 15, 23, 42) })
+        // 바닥 그림자
+        c.drawOval(RectF(w * 0.28f, h * 0.80f, w * 0.72f, h * 0.86f), Paint().apply { color = Color.argb(46, 0, 0, 0) })
+        // 사람 실루엣 (날짜가 갈수록 커진다)
+        val cx = w / 2f
+        val s = scale
+        val body = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+        c.drawCircle(cx, h * 0.34f - (s - 0.8f) * 90f, 74f * s, body)
+        c.drawRoundRect(RectF(cx - 104f * s, h * 0.41f, cx + 104f * s, h * 0.66f), 70f * s, 70f * s, body)
+        c.drawRoundRect(RectF(cx - 158f * s, h * 0.43f, cx - 104f * s, h * 0.60f), 30f, 30f, body)
+        c.drawRoundRect(RectF(cx + 104f * s, h * 0.43f, cx + 158f * s, h * 0.60f), 30f, 30f, body)
+        c.drawRoundRect(RectF(cx - 92f * s, h * 0.64f, cx - 12f * s, h * 0.82f), 36f, 36f, body)
+        c.drawRoundRect(RectF(cx + 12f * s, h * 0.64f, cx + 92f * s, h * 0.82f), 36f, 36f, body)
+        // 아령
+        val dumbbell = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(230, 255, 255, 255) }
+        val dy = h * 0.50f
+        val half = 190f * s
+        c.drawRoundRect(RectF(cx - half, dy - 14f, cx + half, dy + 14f), 14f, 14f, dumbbell)
+        val pw = 56f * s
+        val ph = 84f * s
+        c.drawRoundRect(RectF(cx - half - pw * 0.6f, dy - ph / 2f, cx - half + pw * 0.4f, dy + ph / 2f), 18f, 18f, dumbbell)
+        c.drawRoundRect(RectF(cx + half - pw * 0.4f, dy - ph / 2f, cx + half + pw * 0.6f, dy + ph / 2f), 18f, 18f, dumbbell)
+        return bmp
+    }
+
     private fun capture(name: String): File {
         compose.waitForIdle()
         val file = File(outDir, name)
@@ -99,7 +172,7 @@ class ScreenshotRenderTest {
         val h = if (decor.height > 0) decor.height else 1920
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
-        canvas.drawColor(android.graphics.Color.rgb(242, 244, 246))
+        canvas.drawColor(Color.rgb(242, 244, 246))
         decor.draw(canvas)
         FileOutputStream(file).use { out -> bmp.compress(Bitmap.CompressFormat.PNG, 100, out) }
         assertEquals(1080, bmp.width)
@@ -148,5 +221,56 @@ class ScreenshotRenderTest {
         compose.waitForIdle()
         compose.onNodeWithTag("settings_screen").fetchSemanticsNode()
         capture("05_settings.png")
+    }
+
+    @Test
+    fun renderTimelapseScreens() {
+        compose.onNodeWithTag("tab_share").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_subtab_timelapse").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("timelapse_section").fetchSemanticsNode()
+        capture("06_timelapse_top.png")
+
+        // 타임랩스 미리보기 플레이어 카드 전체가 보이게 스크롤
+        compose.onNodeWithTag("timelapse_preview_card").performScrollTo()
+        compose.waitForIdle()
+        compose.onNodeWithTag("timelapse_preview").fetchSemanticsNode()
+        capture("06b_timelapse_preview.png")
+
+        // 날짜별 사진 목록으로 스크롤
+        compose.onNodeWithTag("timelapse_date_list").performScrollTo()
+        compose.waitForIdle()
+        capture("06d_timelapse_list.png")
+
+        // 옵션 카드
+        compose.onNodeWithTag("timelapse_options").performScrollTo()
+        compose.waitForIdle()
+        capture("06c_timelapse_options.png")
+
+        // 실제 렌더러로 만든 타임랩스 프레임 샘플 (날짜·D-day·체성분·운동 이모지 오버레이)
+        val data = WorkoutStore(ctx).load()
+        val frames = TimelapseExport.buildFrames(ctx, data, TimelapsePhotoStore.from(ctx).allPhotos(), today)
+        assertTrue("frames >= 2", frames.size >= 2)
+        val frame = frames.last()
+        assertEquals(LocalDate.parse("2026-12-27"), frame.date)
+        val photo = TimelapsePhotoStore.decodeSampled(frame.photo.file, 1280)
+        assertTrue(photo != null)
+        val labels = TimelapseExport.buildLabels(ctx, frame, data.settings.usePounds)
+        val square = TimelapseRenderer.render(photo!!, TimelapseOptions(ratio = TimelapseRatio.SQUARE), labels, scale = 1f)
+        assertEquals(720, square.width)
+        assertEquals(720, square.height)
+        val frameFile = File(outDir, "timelapse_frame.png")
+        FileOutputStream(frameFile).use { out -> square.compress(Bitmap.CompressFormat.PNG, 100, out) }
+        assertTrue(frameFile.length() > 10_000)
+        println("FRAME ${frameFile.absolutePath} ${square.width}x${square.height} ${frameFile.length()} bytes")
+
+        val story = TimelapseRenderer.render(photo, TimelapseOptions(ratio = TimelapseRatio.PORTRAIT), labels, scale = 1f)
+        assertEquals(720, story.width)
+        assertEquals(1280, story.height)
+        val storyFile = File(outDir, "timelapse_frame_story.png")
+        FileOutputStream(storyFile).use { out -> story.compress(Bitmap.CompressFormat.PNG, 100, out) }
+        assertTrue(storyFile.length() > 10_000)
+        println("FRAME ${storyFile.absolutePath} ${story.width}x${story.height} ${storyFile.length()} bytes")
     }
 }
