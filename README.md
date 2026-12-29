@@ -3,7 +3,7 @@
 쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, SNS 공유용 인증샷 카드와 날짜별 사진 타임랩스 영상(무음 MP4)을 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.2` (versionCode 3)
+- 버전: `1.0.4` (versionCode 5)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
 - 하단 **Google AdMob 배너 광고** · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
@@ -47,7 +47,8 @@
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
 - **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.2`), 광고 고지
+- **광고 제거 인앱 결제(v1.0.4)**: 설정 탭 맨 위의 **광고 제거** 카드에서 1회성 비소모성 상품 `remove_ads`(기본 표시가 ₩2,900, Play 연결 시 `formattedPrice` 실시간 사용)를 Google Play Billing(`billing-ktx:8.3.0`)으로 구매합니다. **구매 복원** 버튼과 앱 시작·복귀 시 `queryPurchasesAsync(INAPP)` 자동 복원을 지원하며, 승인되지 않은 구매는 `acknowledgePurchase`로 즉시 승인합니다. 구매가 확인되면 하단 배너 슬롯을 즉시 숨기고 여백을 되살리며 재로드를 막고(`SharedPreferences("billing_prefs")` 캐시로 오프라인·재시작 뒤에도 유지), **`광고 제거 완료 ✓`** 배지를 보여 줍니다. Play 스토어가 없는 에뮬레이터·Robolectric에서는 크래시 없이 친절한 안내 문구로 대체합니다. 결제 UI는 `res/values/bools.xml`의 `billing_enabled`(스토어용 `true`, 광고 없는 개인용 빌드는 `false`)로 분리합니다.
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.4`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON + 타임랩스 사진은 앱 내부 `files/timelapse_photos/`)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -75,10 +76,13 @@ app/src/main/java/com/jootaanim/myworkout/
   WorkoutCalculator.kt     월간 집계·스트릭·기간 필터·지표 통계·다음 알람 시각
   WorkoutReminder.kt       알람 예약/수신/부팅 재예약, 알림 채널
   AppLocale.kt             로케일별 날짜·요일 포맷 (리소스 패턴)
-  AdBanner.kt              하단 Google AdMob 배너 슬롯 (Compose AndroidView + 생명주기 처리)
+  AdBanner.kt              하단 Google AdMob 배너 슬롯 (Compose AndroidView + 생명주기 처리, 광고 제거 시 숨김·재로드 차단)
+  AdFreeStore.kt           광고 제거(remove_ads) 구매 상태 SharedPreferences 캐시
+  BillingManager.kt        Google Play Billing 8.3.0 — 구매·복원·승인·실시간 가격 (Play 미연결/테스트 크래시 0건)
   Theme.kt / Ui.kt         파란 팔레트·공용 컴포넌트
 app/src/main/res/
   values*/strings.xml      10개 언어 문자열 (en 기본 + ko·ja·zh-TW·es·pt-BR·de·fr·in·vi)
+  values/bools.xml         billing_enabled (스토어용 true / 개인용 무광고 빌드 false)
   xml/locales_config.xml   Android 13+ 언어 설정
   mipmap-*, mipmap-anydpi-v26  적응형 아이콘 (foreground/monochrome/background)
 app/src/test/java/com/jootaanim/myworkout/
@@ -91,9 +95,11 @@ app/src/test/java/com/jootaanim/myworkout/
   LocaleSwitchTest         10개 언어 리소스·locales_config·날짜 포맷
   LocaleUiTest             en/ja/ko 화면 라벨·날짜
   MainActivityTest         4탭 UI 흐름(기록 추가/삭제/이동·그래프·인증샷·알람·종목·단위·초기화)
+  BillingTest              광고 제거 인앱 결제 단위 테스트(캐시·상태 전이·실시간 가격·구매/복원/환불·Play 미연결)
+  BillingUiTest            광고 제거 카드·기본가 ₩2,900·구매 복원·구매 즉시 배너 숨김·여백 복구·완료 ✓ 배지
   ScreenshotRenderTest     Robolectric 1080×1920 렌더 → screenshots-robolectric-render/ + 타임랩스 프레임 PNG
 tools/
-  gen_strings.py           10개 언어 strings.xml 생성기 (175키 × 10언어)
+  gen_strings.py           10개 언어 strings.xml 생성기 (194키 × 10언어)
   gen_assets.py            런처 아이콘(mipmap·adaptive·monochrome) 생성
   gen_feature.py           Play Store 기능 그래픽(1024×500) 생성
 docs/                      GitHub Pages (index.html, privacy-policy.html)
@@ -116,11 +122,12 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keysto
 ```
 
 - 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
-- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.2/screenshots-robolectric-render/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06d_timelapse_list.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.4/screenshots-robolectric-render/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06d_timelapse_list.png` · `remove_ads.png` · `ad_removed.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
 
 ## 개인정보
 
 - 개발자 수집하는 개인정보 없음 · 계정 없음 · 분석 SDK 없음 · 하단 배너 광고는 **Google AdMob**이 게재(광고 ID·대략적 위치·앱 상호작용·진단 정보 처리 가능)
+- **광고 제거 인앱 결제(v1.0.4)**: 1회성 비소모성 상품 `remove_ads`(기본 표시가 ₩2,900). 결제·영수증·환불은 Google Play가 처리하며, 앱은 구매 여부·구매 토큰만 기기 내부 `SharedPreferences`에 저장합니다.
 - 권한: `POST_NOTIFICATIONS`(Android 13+), `RECEIVE_BOOT_COMPLETED`, `WRITE_EXTERNAL_STORAGE`(Android 9 이하만, 인증샷·타임랩스 영상 갤러리 저장용), `INTERNET` · `ACCESS_NETWORK_STATE` · `com.google.android.gms.permission.AD_ID`(AdMob 배너). 카메라·마이크·사진 보관함 권한은 요청하지 않습니다(사진 선택은 Photo Picker, “지금 찍기”는 시스템 카메라 앱 호출)
 - AdMob 앱 ID `ca-app-pub-4656291081553950~5848528249` · 배너 단위 `banner_main` `ca-app-pub-4656291081553950/5656956551` (디버그 빌드는 Google 공식 테스트 ID)
 - 자세한 내용: https://jootaanim.github.io/my-workout/privacy-policy.html

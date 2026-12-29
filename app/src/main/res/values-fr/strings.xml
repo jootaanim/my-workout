@@ -130,7 +130,7 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Tout reste sur cet appareil et rien n\'est envoyé à un serveur</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="admob_notice">Les publicités en bas sont diffusées par Google AdMob et votre identifiant publicitaire peut servir à la personnalisation.</string>
     <string name="alarm_notif_channel_name">Rappels de sport</string>
     <string name="alarm_notif_channel_desc">Rappels pour noter votre sport</string>
@@ -175,4 +175,23 @@
     <string name="timelapse_export_hint">Enregistré en MP4 sans son dans Movies/MyWorkout</string>
     <string name="timelapse_encoding">Création de la vidéo… %1$d / %2$d</string>
     <string name="timelapse_encode_failed">Impossible de créer la vidéo</string>
+    <string name="remove_ads_title">Supprimer les publicités</string>
+    <string name="remove_ads_sub">Un seul achat supprime définitivement les publicités pour ce compte Google. Si vous réinstallez l\'application, utilisez « Restaurer l\'achat » pour le récupérer.</string>
+    <string name="remove_ads_button">Supprimer les publicités · %1$s</string>
+    <string name="remove_ads_done_badge">Publicités supprimées ✓</string>
+    <string name="remove_ads_done_sub">Les publicités ne sont plus affichées.</string>
+    <string name="remove_ads_restore">Restaurer l\'achat</string>
+    <string name="remove_ads_play_note">Le paiement est traité par Google Play.</string>
+    <string name="remove_ads_status_connecting">Connexion à Google Play…</string>
+    <string name="remove_ads_status_connected">Connecté à Google Play.</string>
+    <string name="remove_ads_status_unavailable">Google Play n\'est pas disponible pour le moment. Réessayez dans un instant.</string>
+    <string name="remove_ads_status_product_unavailable">Impossible de charger l\'article Supprimer les publicités. Réessayez dans un instant.</string>
+    <string name="remove_ads_status_purchasing">Ouverture de l\'écran de paiement…</string>
+    <string name="remove_ads_status_pending">Le paiement est en attente de validation. Les publicités disparaîtront une fois validé.</string>
+    <string name="remove_ads_status_purchased">Publicités supprimées.</string>
+    <string name="remove_ads_status_restored">Achat restauré.</string>
+    <string name="remove_ads_status_restore_empty">Aucun achat à restaurer n\'a été trouvé.</string>
+    <string name="remove_ads_status_canceled">Achat annulé.</string>
+    <string name="remove_ads_status_failed">L\'achat n\'a pas pu être finalisé. Réessayez dans un instant.</string>
+    <string name="remove_ads_status_already_owned">Vous possédez déjà cet article. Chargement de votre achat…</string>
 </resources>

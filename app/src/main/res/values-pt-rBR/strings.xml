@@ -130,7 +130,7 @@
     <string name="privacy_policy">Política de privacidade</string>
     <string name="app_version">Versão</string>
     <string name="local_only_notice">Tudo fica neste aparelho e nunca é enviado a um servidor</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="admob_notice">Os anúncios na parte inferior são exibidos pelo Google AdMob e seu ID de publicidade pode ser usado para personalização.</string>
     <string name="alarm_notif_channel_name">Lembretes de treino</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar seu treino</string>
@@ -175,4 +175,23 @@
     <string name="timelapse_export_hint">Salvo como MP4 sem som em Movies/MyWorkout</string>
     <string name="timelapse_encoding">Criando vídeo… %1$d / %2$d</string>
     <string name="timelapse_encode_failed">Não foi possível criar o vídeo</string>
+    <string name="remove_ads_title">Remover anúncios</string>
+    <string name="remove_ads_sub">Uma única compra remove os anúncios permanentemente nesta conta do Google. Se reinstalar o app, use Restaurar compra para recuperá-la.</string>
+    <string name="remove_ads_button">Remover anúncios · %1$s</string>
+    <string name="remove_ads_done_badge">Anúncios removidos ✓</string>
+    <string name="remove_ads_done_sub">Os anúncios não são mais exibidos.</string>
+    <string name="remove_ads_restore">Restaurar compra</string>
+    <string name="remove_ads_play_note">O pagamento é processado pelo Google Play.</string>
+    <string name="remove_ads_status_connecting">Conectando ao Google Play…</string>
+    <string name="remove_ads_status_connected">Conectado ao Google Play.</string>
+    <string name="remove_ads_status_unavailable">O Google Play não está disponível no momento. Tente novamente em instantes.</string>
+    <string name="remove_ads_status_product_unavailable">Não foi possível carregar o item de remover anúncios. Tente novamente em instantes.</string>
+    <string name="remove_ads_status_purchasing">Abrindo a tela de pagamento…</string>
+    <string name="remove_ads_status_pending">O pagamento está aguardando aprovação. Os anúncios sumirão quando for aprovado.</string>
+    <string name="remove_ads_status_purchased">Anúncios removidos.</string>
+    <string name="remove_ads_status_restored">Compra restaurada.</string>
+    <string name="remove_ads_status_restore_empty">Nenhuma compra para restaurar foi encontrada.</string>
+    <string name="remove_ads_status_canceled">Compra cancelada.</string>
+    <string name="remove_ads_status_failed">Não foi possível concluir a compra. Tente novamente em instantes.</string>
+    <string name="remove_ads_status_already_owned">Você já possui este item. Carregando sua compra…</string>
 </resources>

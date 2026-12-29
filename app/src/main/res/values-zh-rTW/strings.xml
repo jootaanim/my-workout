@@ -130,7 +130,7 @@
     <string name="privacy_policy">隱私權政策</string>
     <string name="app_version">版本</string>
     <string name="local_only_notice">所有紀錄只儲存在裝置內，不會傳送到伺服器</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="admob_notice">底部廣告由 Google AdMob 刊登，廣告個人化可能會使用廣告 ID。</string>
     <string name="alarm_notif_channel_name">運動提醒</string>
     <string name="alarm_notif_channel_desc">提醒記錄運動的通知</string>
@@ -175,4 +175,23 @@
     <string name="timelapse_export_hint">以無聲MP4儲存到Movies/MyWorkout</string>
     <string name="timelapse_encoding">正在製作影片… %1$d / %2$d</string>
     <string name="timelapse_encode_failed">無法製作影片</string>
+    <string name="remove_ads_title">移除廣告</string>
+    <string name="remove_ads_sub">購買一次後，這個 Google 帳號將永久不再顯示廣告。重新安裝 App 後，也可以用「恢復購買」找回。</string>
+    <string name="remove_ads_button">移除廣告 · %1$s</string>
+    <string name="remove_ads_done_badge">已移除廣告 ✓</string>
+    <string name="remove_ads_done_sub">不再顯示廣告。</string>
+    <string name="remove_ads_restore">恢復購買</string>
+    <string name="remove_ads_play_note">付款由 Google Play 處理。</string>
+    <string name="remove_ads_status_connecting">正在連線至 Google Play…</string>
+    <string name="remove_ads_status_connected">已連線至 Google Play。</string>
+    <string name="remove_ads_status_unavailable">目前無法連線至 Google Play，請稍後再試。</string>
+    <string name="remove_ads_status_product_unavailable">目前無法載入移除廣告商品，請稍後再試。</string>
+    <string name="remove_ads_status_purchasing">正在開啟付款畫面…</string>
+    <string name="remove_ads_status_pending">正在等待付款核准，核准後廣告會自動消失。</string>
+    <string name="remove_ads_status_purchased">已移除廣告。</string>
+    <string name="remove_ads_status_restored">已恢復先前的購買。</string>
+    <string name="remove_ads_status_restore_empty">沒有可恢復的購買紀錄。</string>
+    <string name="remove_ads_status_canceled">已取消購買。</string>
+    <string name="remove_ads_status_failed">無法完成購買，請稍後再試。</string>
+    <string name="remove_ads_status_already_owned">您已經購買此商品，正在載入購買紀錄…</string>
 </resources>

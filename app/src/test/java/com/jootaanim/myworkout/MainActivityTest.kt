@@ -292,7 +292,7 @@ class MainActivityTest {
     fun settingsTab_alarmOnOff_daysAndTime_schedulesAlarm() {
         click("tab_settings")
         assertShown("settings_screen")
-        compose.onNodeWithTag("app_version").assertTextContains("v1.0.2")
+        compose.onNodeWithTag("app_version").assertTextContains("v1.0.4")
         assertEquals("v" + BuildConfig.VERSION_NAME, ctx.getString(R.string.app_version_label))
         assertShown("local_only_notice")
         assertNull(WorkoutReminder.nextTriggerMillis(WorkoutStore(ctx).load().settings))

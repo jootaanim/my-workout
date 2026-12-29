@@ -77,6 +77,55 @@ class LocaleSwitchTest {
     }
 
     @Test
+    fun noPickleBranding_inAnyLocaleString() {
+        val fields = R.string::class.java.declaredFields.filter { it.type == Int::class.javaPrimitiveType }
+        for (tag in listOf("en", "ko", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")) {
+            val res = ctxFor(tag).resources
+            fields.forEach { f ->
+                val id = f.getInt(null)
+                val value = res.getString(id)
+                val hasBrand = value.contains("Pickle", ignoreCase = true) ||
+                    value.contains("피클") || value.contains("ピクル")
+                assertFalse("피클 표기 남아 있음: ${f.name} [$tag] = $value", hasBrand)
+            }
+        }
+    }
+
+    @Test
+    fun removeAdsStrings_areLocalizedForAllTenLanguages() {
+        val expectedTitles = mapOf(
+            "en" to "Remove ads", "ko" to "광고 제거", "ja" to "広告を削除", "zh-TW" to "移除廣告",
+            "es" to "Quitar anuncios", "pt-BR" to "Remover anúncios", "de" to "Werbung entfernen",
+            "fr" to "Supprimer les publicités", "id" to "Hapus iklan", "vi" to "Xóa quảng cáo",
+        )
+        for ((tag, expected) in expectedTitles) {
+            val res = ctxFor(tag).resources
+            assertEquals("remove_ads_title [$tag]", expected, res.getString(R.string.remove_ads_title))
+            assertTrue("remove_ads_button 가격 자리표시자 [$tag]", res.getString(R.string.remove_ads_button).contains("%1\$s"))
+            assertTrue("완료 배지 [$tag]", res.getString(R.string.remove_ads_done_badge).isNotBlank())
+            assertTrue("구매 복원 [$tag]", res.getString(R.string.remove_ads_restore).isNotBlank())
+            for (id in listOf(
+                R.string.remove_ads_sub,
+                R.string.remove_ads_play_note,
+                R.string.remove_ads_status_connecting,
+                R.string.remove_ads_status_connected,
+                R.string.remove_ads_status_unavailable,
+                R.string.remove_ads_status_product_unavailable,
+                R.string.remove_ads_status_purchasing,
+                R.string.remove_ads_status_pending,
+                R.string.remove_ads_status_purchased,
+                R.string.remove_ads_status_restored,
+                R.string.remove_ads_status_restore_empty,
+                R.string.remove_ads_status_canceled,
+                R.string.remove_ads_status_failed,
+                R.string.remove_ads_status_already_owned,
+            )) {
+                assertTrue("광고 제거 문구 [$tag] ${res.getResourceEntryName(id)}", res.getString(id).isNotBlank())
+            }
+        }
+    }
+
+    @Test
     fun tabLabels_andTypeNames_areTranslated() {
         assertEquals("달력", ctxFor("ko").resources.getString(R.string.tab_calendar))
         assertEquals("Calendar", ctxFor("en").resources.getString(R.string.tab_calendar))

@@ -130,7 +130,7 @@
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="app_version">Versi</string>
     <string name="local_only_notice">Semua tetap di perangkat ini dan tidak pernah dikirim ke server</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="admob_notice">Iklan di bagian bawah ditayangkan oleh Google AdMob dan ID iklan Anda dapat digunakan untuk personalisasi iklan.</string>
     <string name="alarm_notif_channel_name">Pengingat olahraga</string>
     <string name="alarm_notif_channel_desc">Pengingat untuk mencatat olahraga</string>
@@ -175,4 +175,23 @@
     <string name="timelapse_export_hint">Disimpan sebagai MP4 tanpa suara di Movies/MyWorkout</string>
     <string name="timelapse_encoding">Membuat video… %1$d / %2$d</string>
     <string name="timelapse_encode_failed">Gagal membuat video</string>
+    <string name="remove_ads_title">Hapus iklan</string>
+    <string name="remove_ads_sub">Sekali beli, iklan hilang permanen untuk akun Google ini. Jika memasang ulang aplikasi, gunakan Pulihkan pembelian untuk mengembalikannya.</string>
+    <string name="remove_ads_button">Hapus iklan · %1$s</string>
+    <string name="remove_ads_done_badge">Iklan dihapus ✓</string>
+    <string name="remove_ads_done_sub">Iklan tidak lagi ditampilkan.</string>
+    <string name="remove_ads_restore">Pulihkan pembelian</string>
+    <string name="remove_ads_play_note">Pembayaran diproses melalui Google Play.</string>
+    <string name="remove_ads_status_connecting">Menghubungkan ke Google Play…</string>
+    <string name="remove_ads_status_connected">Terhubung ke Google Play.</string>
+    <string name="remove_ads_status_unavailable">Google Play tidak tersedia saat ini. Coba lagi sebentar lagi.</string>
+    <string name="remove_ads_status_product_unavailable">Item hapus iklan tidak dapat dimuat. Coba lagi sebentar lagi.</string>
+    <string name="remove_ads_status_purchasing">Membuka layar pembayaran…</string>
+    <string name="remove_ads_status_pending">Pembayaran menunggu persetujuan. Iklan akan hilang setelah disetujui.</string>
+    <string name="remove_ads_status_purchased">Iklan dihapus.</string>
+    <string name="remove_ads_status_restored">Pembelian dipulihkan.</string>
+    <string name="remove_ads_status_restore_empty">Tidak ada pembelian untuk dipulihkan.</string>
+    <string name="remove_ads_status_canceled">Pembelian dibatalkan.</string>
+    <string name="remove_ads_status_failed">Pembelian tidak dapat diselesaikan. Coba lagi sebentar lagi.</string>
+    <string name="remove_ads_status_already_owned">Anda sudah memiliki item ini. Memuat pembelian…</string>
 </resources>

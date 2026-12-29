@@ -1,5 +1,6 @@
 package com.jootaanim.myworkout
 
+import android.app.Activity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +40,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -52,6 +57,8 @@ enum class AppTab(val key: String, val labelRes: Int) {
 fun WorkoutApp(store: WorkoutStore) {
     val context = LocalContext.current
     val res = context.resources
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val billingEnabled = res.getBoolean(R.bool.billing_enabled)
     var data by remember { mutableStateOf(store.load()) }
     var tab by remember { mutableStateOf(AppTab.CALENDAR) }
     var calendarMonth by remember { mutableStateOf(YearMonth.from(WorkoutClock.today())) }
@@ -60,6 +67,37 @@ fun WorkoutApp(store: WorkoutStore) {
     var metric by remember { mutableStateOf(Metric.WEIGHT) }
     var range by remember { mutableStateOf(GraphRange.M1) }
     var settingsMessage by remember { mutableStateOf<String?>(null) }
+
+    // 인앱 결제: 광고 제거 (remove_ads, 1회성 영구 · v1.0.4)
+    val billingState = remember {
+        mutableStateOf(
+            BillingManager.State(
+                adFree = AdFreeStore.isAdFree(context),
+                priceText = AdFreeStore.DEFAULT_PRICE,
+            )
+        )
+    }
+    val billing = remember {
+        BillingManager(context.applicationContext, object : BillingManager.Listener {
+            override fun onBillingStateChanged(state: BillingManager.State) {
+                billingState.value = state
+            }
+        })
+    }
+    val adsRemoved = billingState.value.adFree
+
+    DisposableEffect(Unit) {
+        if (billingEnabled) billing.start()
+        onDispose { billing.destroy() }
+    }
+    // 앱으로 돌아올 때마다 Play 구매 내역을 다시 확인해 기기 변경·재설치 구매를 자동 복원한다.
+    DisposableEffect(lifecycleOwner, billingEnabled) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME && billingEnabled) billing.onResume()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     fun updateData(new: WorkoutData) {
         data = new
@@ -106,11 +144,15 @@ fun WorkoutApp(store: WorkoutStore) {
                             onDataChange = { updateData(it) },
                             onMessage = { settingsMessage = it },
                             message = settingsMessage,
+                            billingState = billingState.value,
+                            billingEnabled = billingEnabled,
+                            onBuy = { (context as? Activity)?.let { billing.buy(it) } },
+                            onRestore = { billing.restore() },
                         )
                     }
                 }
-                // 2) AdMob 적응형 배너 슬롯 — 로드 전·실패 시 높이 0(접힘).
-                AdBannerSlot()
+                // 2) AdMob 적응형 배너 슬롯 — 로드 전·실패 시 높이 0(접힘). 광고 제거 구매 시 숨김·재로드 차단.
+                AdBannerSlot(adFree = adsRemoved)
                 // 3) 하단 탭바 — 본문·배너 아래 전용 줄.
                 BottomBar(current = tab, onSelect = { tab = it })
             }

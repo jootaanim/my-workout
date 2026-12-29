@@ -29,7 +29,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.2/screenshots-robolectric-render/
+ * 저장 위치: downloads/workout-calendar-store-v1.0.4/screenshots-robolectric-render/
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -47,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.2/screenshots-robolectric-render")
+                File("/workspace/downloads/workout-calendar-store-v1.0.4/screenshots-robolectric-render")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -62,7 +62,9 @@ class ScreenshotRenderTest {
     fun setUp() {
         WorkoutClock.todayOverride = today
         AdBannerTestOverride.reset()
+        BillingManager.latestForTest?.destroy()
         ctx.getSharedPreferences(WorkoutStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         File(ctx.filesDir, TimelapsePhotoStore.DIR_NAME).deleteRecursively()
         seedData()
         seedTimelapsePhotos()
@@ -221,6 +223,28 @@ class ScreenshotRenderTest {
         compose.waitForIdle()
         compose.onNodeWithTag("settings_screen").fetchSemanticsNode()
         capture("05_settings.png")
+    }
+
+    @Test
+    fun renderRemoveAdsScreens() {
+        // 광고 제거 카드 (구매 전 — ₩2,900 실시간 가격 + 구매 복원 버튼)
+        BillingManager.latestForTest?.simulateConnectedForTest("₩2,900")
+        compose.onNodeWithTag("tab_settings").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("remove_ads_card").performScrollTo()
+        compose.waitForIdle()
+        capture("remove_ads.png")
+
+        // 구매 완료 — '광고 제거 완료 ✓' 배지 + 배너 숨김(여백 복구)
+        AdBannerTestOverride.forceLoaded = true
+        BillingManager.latestForTest?.simulatePurchasesUpdatedForTest(
+            billingResult(),
+            listOf(testPurchase(token = "tok-screenshot")),
+        )
+        compose.waitForIdle()
+        compose.onNodeWithTag("remove_ads_card").performScrollTo()
+        compose.waitForIdle()
+        capture("ad_removed.png")
     }
 
     @Test

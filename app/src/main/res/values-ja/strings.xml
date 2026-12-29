@@ -130,7 +130,7 @@
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="app_version">バージョン</string>
     <string name="local_only_notice">すべての記録は端末内にのみ保存され、外部サーバーには送信されません</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="admob_notice">画面下部の広告はGoogle AdMobが配信し、広告のパーソナライズに広告IDが使用される場合があります。</string>
     <string name="alarm_notif_channel_name">運動リマインダー</string>
     <string name="alarm_notif_channel_desc">運動記録をお知らせする通知</string>
@@ -175,4 +175,23 @@
     <string name="timelapse_export_hint">無音のMP4としてMovies/MyWorkoutに保存されます</string>
     <string name="timelapse_encoding">動画を作成中… %1$d / %2$d</string>
     <string name="timelapse_encode_failed">動画を作成できませんでした</string>
+    <string name="remove_ads_title">広告を削除</string>
+    <string name="remove_ads_sub">1回の購入で、この Google アカウントの広告が永久に表示されなくなります。アプリを再インストールしても「購入を復元」で戻せます。</string>
+    <string name="remove_ads_button">広告を削除 · %1$s</string>
+    <string name="remove_ads_done_badge">広告削除済み ✓</string>
+    <string name="remove_ads_done_sub">広告は表示されなくなりました。</string>
+    <string name="remove_ads_restore">購入を復元</string>
+    <string name="remove_ads_play_note">お支払いは Google Play で処理されます。</string>
+    <string name="remove_ads_status_connecting">Google Play に接続中…</string>
+    <string name="remove_ads_status_connected">Google Play に接続しました。</string>
+    <string name="remove_ads_status_unavailable">現在 Google Play に接続できません。しばらくしてからもう一度お試しください。</string>
+    <string name="remove_ads_status_product_unavailable">現在、広告削除アイテムを読み込めません。しばらくしてからもう一度お試しください。</string>
+    <string name="remove_ads_status_purchasing">お支払い画面を開いています…</string>
+    <string name="remove_ads_status_pending">購入を承認中です。承認されると広告が自動で消えます。</string>
+    <string name="remove_ads_status_purchased">広告の削除が完了しました。</string>
+    <string name="remove_ads_status_restored">以前の購入を復元しました。</string>
+    <string name="remove_ads_status_restore_empty">復元できる購入履歴がありません。</string>
+    <string name="remove_ads_status_canceled">購入がキャンセルされました。</string>
+    <string name="remove_ads_status_failed">購入を完了できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="remove_ads_status_already_owned">すでに購入済みの商品です。購入履歴を読み込んでいます…</string>
 </resources>

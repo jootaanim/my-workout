@@ -130,7 +130,7 @@
     <string name="privacy_policy">Datenschutz</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Alles bleibt auf diesem Gerät und wird nie an einen Server gesendet</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="admob_notice">Die Anzeigen unten werden von Google AdMob geschaltet; deine Werbe-ID kann für die Personalisierung verwendet werden.</string>
     <string name="alarm_notif_channel_name">Trainingserinnerungen</string>
     <string name="alarm_notif_channel_desc">Erinnerungen zum Eintragen des Trainings</string>
@@ -175,4 +175,23 @@
     <string name="timelapse_export_hint">Wird als stummer MP4 in Movies/MyWorkout gespeichert</string>
     <string name="timelapse_encoding">Video wird erstellt… %1$d / %2$d</string>
     <string name="timelapse_encode_failed">Video konnte nicht erstellt werden</string>
+    <string name="remove_ads_title">Werbung entfernen</string>
+    <string name="remove_ads_sub">Ein einmaliger Kauf entfernt die Werbung für dieses Google-Konto dauerhaft. Nach einer Neuinstallation kannst du sie mit „Kauf wiederherstellen“ zurückholen.</string>
+    <string name="remove_ads_button">Werbung entfernen · %1$s</string>
+    <string name="remove_ads_done_badge">Werbung entfernt ✓</string>
+    <string name="remove_ads_done_sub">Es wird keine Werbung mehr angezeigt.</string>
+    <string name="remove_ads_restore">Kauf wiederherstellen</string>
+    <string name="remove_ads_play_note">Die Zahlung wird über Google Play abgewickelt.</string>
+    <string name="remove_ads_status_connecting">Verbindung zu Google Play wird hergestellt…</string>
+    <string name="remove_ads_status_connected">Mit Google Play verbunden.</string>
+    <string name="remove_ads_status_unavailable">Google Play ist gerade nicht verfügbar. Bitte versuche es in Kürze erneut.</string>
+    <string name="remove_ads_status_product_unavailable">Das Werbung-entfernen-Produkt konnte nicht geladen werden. Bitte versuche es in Kürze erneut.</string>
+    <string name="remove_ads_status_purchasing">Zahlungsbildschirm wird geöffnet…</string>
+    <string name="remove_ads_status_pending">Deine Zahlung wartet auf die Freigabe. Sobald sie freigegeben ist, verschwindet die Werbung.</string>
+    <string name="remove_ads_status_purchased">Werbung entfernt.</string>
+    <string name="remove_ads_status_restored">Kauf wiederhergestellt.</string>
+    <string name="remove_ads_status_restore_empty">Kein Kauf zum Wiederherstellen gefunden.</string>
+    <string name="remove_ads_status_canceled">Kauf abgebrochen.</string>
+    <string name="remove_ads_status_failed">Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es in Kürze erneut.</string>
+    <string name="remove_ads_status_already_owned">Du besitzt diesen Artikel bereits. Dein Kauf wird geladen…</string>
 </resources>

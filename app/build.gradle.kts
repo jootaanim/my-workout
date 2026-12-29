@@ -36,8 +36,8 @@ android {
         applicationId = "com.jootaanim.myworkout"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 5
+        versionName = "1.0.4"
         // Google AdMob 앱 ID (초간단운동달력, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
@@ -122,6 +122,10 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     // Google AdMob (하단 배너 광고) — Kotlin 2.1.21 호환 검증된 24.9.0
     implementation("com.google.android.gms:play-services-ads:24.9.0")
+    // Google Play Billing — 1회성 비소모성 '광고 제거'(remove_ads, 2,900원) 인앱 결제 (v1.0.4).
+    // Play Console 업로드 시 7.1.1 은 "최신 수익 창출 기능을 사용하려면 8.0.0 이상으로 업데이트" 오류로 거부된다.
+    // 8.3.0 은 Kotlin 2.1.21 과 호환 검증됨(유튜브로 알람 v1.0.19 와 동일).
+    implementation("com.android.billingclient:billing-ktx:8.3.0")
 
     testImplementation(platform("androidx.compose:compose-bom:2025.06.00"))
     testImplementation("junit:junit:4.13.2")
