@@ -121,6 +121,36 @@ class BackupCodecTest {
     }
 
     @Test
+    fun goals_roundTripAndSurviveBackup() {
+        val settings = WorkoutSettings(
+            goals = mapOf(
+                GoalUnit.MONTH to mapOf("running" to 12, "pilates" to 8, "c_1" to 4),
+                GoalUnit.QUARTER to mapOf("running" to 36),
+                GoalUnit.YEAR to mapOf("running" to 150, "weights" to 120),
+            ),
+        )
+        val data = WorkoutData(settings = settings)
+        val json = WorkoutJson.encode(data)
+        val back = WorkoutJson.decode(json)
+        assertEquals(mapOf("running" to 12, "pilates" to 8, "c_1" to 4), back.settings.goals[GoalUnit.MONTH])
+        assertEquals(mapOf("running" to 36), back.settings.goals[GoalUnit.QUARTER])
+        assertEquals(mapOf("running" to 150, "weights" to 120), back.settings.goals[GoalUnit.YEAR])
+
+        // 백업 파일로 내보냈다가 되살려도 그대로
+        val fromBackup = WorkoutJson.decodeBackup(WorkoutJson.encodeBackup(data, 1700000000000))
+        assertEquals(settings.goals, fromBackup.settings.goals)
+
+        // 목표가 없으면 goals 키를 쓰지 않는다(예전 백업과 같은 형식)
+        val plain = WorkoutJson.encode(WorkoutData())
+        assertTrue(!plain.contains("\"goals\""))
+        // 이상한 값(0·음수·상한 초과·모르는 단위)은 정리해서 읽는다
+        val odd = WorkoutJson.decode("{\"settings\":{\"goals\":{\"month\":{\"running\":0,\"pilates\":-3,\"walking\":5000,\"\":4},\"week\":{\"running\":3},\"year\":{\"tennis\":2}}}}")
+        assertEquals(mapOf("walking" to MAX_GOAL_COUNT), odd.settings.goals[GoalUnit.MONTH])
+        assertEquals(mapOf("tennis" to 2), odd.settings.goals[GoalUnit.YEAR])
+        assertTrue(!odd.settings.goals.containsKey(GoalUnit.QUARTER))
+    }
+
+    @Test
     fun storeRoundTrip_viaSharedPreferences() {
         val store = WorkoutStore(ctx)
         store.clear()

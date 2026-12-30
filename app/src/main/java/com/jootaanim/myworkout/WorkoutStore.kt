@@ -102,6 +102,16 @@ object WorkoutJson {
         o.put("timelapseShowBody", s.timelapseShowBody)
         o.put("timelapseCustomStart", s.timelapseCustomStart)
         o.put("timelapseCustomEnd", s.timelapseCustomEnd)
+        val goalsObj = JSONObject()
+        GoalUnit.entries.forEach { unit ->
+            val unitGoals = s.goals[unit].orEmpty().filterValues { it > 0 }
+            if (unitGoals.isNotEmpty()) {
+                val g = JSONObject()
+                unitGoals.forEach { (typeId, count) -> g.put(typeId, count) }
+                goalsObj.put(unit.key, g)
+            }
+        }
+        if (goalsObj.length() > 0) o.put("goals", goalsObj)
         return o
     }
 
@@ -203,7 +213,25 @@ object WorkoutJson {
             timelapseShowBody = o.optBoolean("timelapseShowBody", true),
             timelapseCustomStart = o.optString("timelapseCustomStart", ""),
             timelapseCustomEnd = o.optString("timelapseCustomEnd", ""),
+            goals = decodeGoals(o.optJSONObject("goals")),
         )
+    }
+
+    private fun decodeGoals(obj: JSONObject?): Map<GoalUnit, Map<String, Int>> {
+        if (obj == null) return emptyMap()
+        val out = LinkedHashMap<GoalUnit, Map<String, Int>>()
+        GoalUnit.entries.forEach { unit ->
+            val g = obj.optJSONObject(unit.key) ?: return@forEach
+            val map = LinkedHashMap<String, Int>()
+            val keys = g.keys()
+            while (keys.hasNext()) {
+                val typeId = keys.next()
+                val count = g.optInt(typeId, 0)
+                if (typeId.isNotBlank() && count > 0) map[typeId] = count.coerceAtMost(MAX_GOAL_COUNT)
+            }
+            if (map.isNotEmpty()) out[unit] = map
+        }
+        return out
     }
 
     private fun optDouble(o: JSONObject, key: String): Double? {

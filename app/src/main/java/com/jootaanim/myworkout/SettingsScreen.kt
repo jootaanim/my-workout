@@ -57,10 +57,6 @@ fun SettingsScreen(
     onDataChange: (WorkoutData) -> Unit,
     onMessage: (String?) -> Unit,
     message: String?,
-    billingState: BillingManager.State? = null,
-    billingEnabled: Boolean = false,
-    onBuy: () -> Unit = {},
-    onRestore: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val res = context.resources
@@ -124,17 +120,6 @@ fun SettingsScreen(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // ── 광고 제거 (인앱 결제 · 1회성 ₩2,900 · v1.0.4) ──
-            if (billingEnabled) {
-                RemoveAdsCard(
-                    adFree = billingState?.adFree == true,
-                    priceText = billingState?.priceText?.takeIf { it.isNotBlank() } ?: AdFreeStore.DEFAULT_PRICE,
-                    status = billingState?.status ?: BillingManager.Status.IDLE,
-                    onBuy = onBuy,
-                    onRestore = onRestore,
-                )
-            }
-
             // ── 운동 알람 ──
             TossCard(corner = 26.dp, padding = 20.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -487,111 +472,6 @@ fun SettingsScreen(
             }
         }
     }
-}
-
-@Composable
-private fun RemoveAdsCard(
-    adFree: Boolean,
-    priceText: String,
-    status: BillingManager.Status,
-    onBuy: () -> Unit,
-    onRestore: () -> Unit,
-) {
-    val res = LocalContext.current.resources
-    TossCard(corner = 26.dp, padding = 20.dp, modifier = Modifier.testTag("remove_ads_card")) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = res.getString(R.string.remove_ads_title),
-                color = TossColors.Text,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-            )
-            if (adFree) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(TossColors.BlueSoft)
-                        .testTag("remove_ads_badge")
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = res.getString(R.string.remove_ads_done_badge),
-                        color = TossColors.Blue,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-            }
-        }
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = res.getString(if (adFree) R.string.remove_ads_done_sub else R.string.remove_ads_sub),
-            color = TossColors.Sub,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
-        )
-        if (!adFree) {
-            Spacer(Modifier.height(14.dp))
-            TossButton(
-                text = res.getString(R.string.remove_ads_button, priceText),
-                onClick = onBuy,
-                enabled = status != BillingManager.Status.PURCHASING,
-                modifier = Modifier.fillMaxWidth().testTag("btn_remove_ads_buy"),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        TossButton(
-            text = res.getString(R.string.remove_ads_restore),
-            onClick = onRestore,
-            style = ButtonStyle.SECONDARY,
-            enabled = status != BillingManager.Status.PURCHASING && status != BillingManager.Status.CONNECTING,
-            modifier = Modifier.fillMaxWidth().testTag("btn_remove_ads_restore"),
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = res.getString(R.string.remove_ads_play_note),
-            color = TossColors.Muted,
-            fontSize = 11.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        removeAdsStatusText(res, status)?.let { msg ->
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = msg,
-                color = when (status) {
-                    BillingManager.Status.PURCHASED,
-                    BillingManager.Status.RESTORED,
-                    BillingManager.Status.CONNECTED -> TossColors.Blue
-                    BillingManager.Status.CANCELED,
-                    BillingManager.Status.RESTORE_EMPTY -> TossColors.Sub
-                    else -> TossColors.Muted
-                },
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().testTag("remove_ads_status"),
-            )
-        }
-    }
-}
-
-private fun removeAdsStatusText(res: android.content.res.Resources, status: BillingManager.Status): String? = when (status) {
-    BillingManager.Status.IDLE -> null
-    BillingManager.Status.CONNECTING -> res.getString(R.string.remove_ads_status_connecting)
-    BillingManager.Status.CONNECTED -> res.getString(R.string.remove_ads_status_connected)
-    BillingManager.Status.UNAVAILABLE -> res.getString(R.string.remove_ads_status_unavailable)
-    BillingManager.Status.PRODUCT_UNAVAILABLE -> res.getString(R.string.remove_ads_status_product_unavailable)
-    BillingManager.Status.PURCHASING -> res.getString(R.string.remove_ads_status_purchasing)
-    BillingManager.Status.PENDING -> res.getString(R.string.remove_ads_status_pending)
-    BillingManager.Status.PURCHASED -> res.getString(R.string.remove_ads_status_purchased)
-    BillingManager.Status.RESTORED -> res.getString(R.string.remove_ads_status_restored)
-    BillingManager.Status.RESTORE_EMPTY -> res.getString(R.string.remove_ads_status_restore_empty)
-    BillingManager.Status.CANCELED -> res.getString(R.string.remove_ads_status_canceled)
-    BillingManager.Status.FAILED -> res.getString(R.string.remove_ads_status_failed)
-    BillingManager.Status.ALREADY_OWNED -> res.getString(R.string.remove_ads_status_already_owned)
 }
 
 @Composable

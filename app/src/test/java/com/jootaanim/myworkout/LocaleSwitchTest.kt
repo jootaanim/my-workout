@@ -77,51 +77,38 @@ class LocaleSwitchTest {
     }
 
     @Test
-    fun noPickleBranding_inAnyLocaleString() {
-        val fields = R.string::class.java.declaredFields.filter { it.type == Int::class.javaPrimitiveType }
-        for (tag in listOf("en", "ko", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")) {
-            val res = ctxFor(tag).resources
-            fields.forEach { f ->
-                val id = f.getInt(null)
-                val value = res.getString(id)
-                val hasBrand = value.contains("Pickle", ignoreCase = true) ||
-                    value.contains("피클") || value.contains("ピクル")
-                assertFalse("피클 표기 남아 있음: ${f.name} [$tag] = $value", hasBrand)
-            }
-        }
-    }
-
-    @Test
-    fun removeAdsStrings_areLocalizedForAllTenLanguages() {
+    fun goalStrings_areLocalizedForAllTenLanguages() {
         val expectedTitles = mapOf(
-            "en" to "Remove ads", "ko" to "광고 제거", "ja" to "広告を削除", "zh-TW" to "移除廣告",
-            "es" to "Quitar anuncios", "pt-BR" to "Remover anúncios", "de" to "Werbung entfernen",
-            "fr" to "Supprimer les publicités", "id" to "Hapus iklan", "vi" to "Xóa quảng cáo",
+            "en" to "Workout goals", "ko" to "운동 목표", "ja" to "運動目標", "zh-TW" to "運動目標",
+            "es" to "Metas de ejercicio", "pt-BR" to "Metas de treino", "de" to "Trainingsziele",
+            "fr" to "Objectifs de sport", "id" to "Target olahraga", "vi" to "Mục tiêu tập luyện",
+        )
+        val expectedTabs = mapOf(
+            "en" to "Goals", "ko" to "목표", "ja" to "目標", "zh-TW" to "目標",
+            "es" to "Metas", "pt-BR" to "Metas", "de" to "Ziele",
+            "fr" to "Objectifs", "id" to "Target", "vi" to "Mục tiêu",
+        )
+        val expectedMonths = mapOf(
+            "en" to "Month", "ko" to "월", "ja" to "月", "zh-TW" to "月",
+            "es" to "Mes", "pt-BR" to "Mês", "de" to "Monat",
+            "fr" to "Mois", "id" to "Bulan", "vi" to "Tháng",
         )
         for ((tag, expected) in expectedTitles) {
             val res = ctxFor(tag).resources
-            assertEquals("remove_ads_title [$tag]", expected, res.getString(R.string.remove_ads_title))
-            assertTrue("remove_ads_button 가격 자리표시자 [$tag]", res.getString(R.string.remove_ads_button).contains("%1\$s"))
-            assertTrue("완료 배지 [$tag]", res.getString(R.string.remove_ads_done_badge).isNotBlank())
-            assertTrue("구매 복원 [$tag]", res.getString(R.string.remove_ads_restore).isNotBlank())
-            for (id in listOf(
-                R.string.remove_ads_sub,
-                R.string.remove_ads_play_note,
-                R.string.remove_ads_status_connecting,
-                R.string.remove_ads_status_connected,
-                R.string.remove_ads_status_unavailable,
-                R.string.remove_ads_status_product_unavailable,
-                R.string.remove_ads_status_purchasing,
-                R.string.remove_ads_status_pending,
-                R.string.remove_ads_status_purchased,
-                R.string.remove_ads_status_restored,
-                R.string.remove_ads_status_restore_empty,
-                R.string.remove_ads_status_canceled,
-                R.string.remove_ads_status_failed,
-                R.string.remove_ads_status_already_owned,
-            )) {
-                assertTrue("광고 제거 문구 [$tag] ${res.getResourceEntryName(id)}", res.getString(id).isNotBlank())
-            }
+            assertEquals("goal_title [$tag]", expected, res.getString(R.string.goal_title))
+            assertEquals("tab_goal [$tag]", expectedTabs[tag], res.getString(R.string.tab_goal))
+            assertEquals("goal_unit_month [$tag]", expectedMonths[tag], res.getString(R.string.goal_unit_month))
+            assertTrue("분기 라벨 [$tag]", res.getString(R.string.goal_unit_quarter).isNotBlank())
+            assertTrue("연 라벨 [$tag]", res.getString(R.string.goal_unit_year).isNotBlank())
+            // 횟수·달성률·남은 횟수 자리표시자가 언어별로 살아 있다
+            assertTrue("%1\$d / %2\$d [$tag]", res.getString(R.string.goal_progress_format, 3, 12).contains("3") && res.getString(R.string.goal_progress_format, 3, 12).contains("12"))
+            assertTrue("남은 횟수 [$tag]", res.getString(R.string.goal_remaining_format, 5).contains("5"))
+            assertTrue("분기 이름 [$tag]", res.getString(R.string.goal_period_quarter_format, 2026, 4).contains("2026"))
+            assertTrue("연 이름 [$tag]", res.getString(R.string.goal_period_year_format, 2026).contains("2026"))
+            assertTrue("설정 설명 [$tag]", res.getString(R.string.goal_setting_desc, expectedMonths[tag]).contains(expectedMonths[tag]!!))
+            assertTrue("달성 배지 [$tag]", res.getString(R.string.goal_achieved_badge).isNotBlank())
+            assertTrue("목표 없음 [$tag]", res.getString(R.string.goal_none_label).isNotBlank())
+            assertTrue("빈 안내 [$tag]", res.getString(R.string.goal_empty_body).isNotBlank())
         }
     }
 

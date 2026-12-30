@@ -29,7 +29,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.4/screenshots-robolectric-render/
+ * 저장 위치: downloads/my-workout-store-goals/ (v1.0.5 목표 탭 포함 전체 화면)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -47,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.4/screenshots-robolectric-render")
+                File("/workspace/downloads/my-workout-store-goals")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -62,9 +62,7 @@ class ScreenshotRenderTest {
     fun setUp() {
         WorkoutClock.todayOverride = today
         AdBannerTestOverride.reset()
-        BillingManager.latestForTest?.destroy()
         ctx.getSharedPreferences(WorkoutStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         File(ctx.filesDir, TimelapsePhotoStore.DIR_NAME).deleteRecursively()
         seedData()
         seedTimelapsePhotos()
@@ -83,6 +81,10 @@ class ScreenshotRenderTest {
             DayRecord(LocalDate.parse(d), types, memo, w, bf, m)
 
         val records = listOf(
+            rec("2026-02-14", listOf("running", "swimming"), "", null, null, null),
+            rec("2026-10-15", listOf("running"), "", null, null, null),
+            rec("2026-11-10", listOf("pilates"), "", null, null, null),
+            rec("2026-11-20", listOf("cycling"), "", null, null, null),
             rec("2026-11-28", listOf("running"), "", 74.8, 19.4, 32.0),
             rec("2026-12-01", listOf("pilates"), "", 74.5, 19.2, 32.1),
             rec("2026-12-02", listOf("pilates", "walking"), "", 74.3, 19.1, 32.2),
@@ -103,6 +105,15 @@ class ScreenshotRenderTest {
             alarmMinute = 0,
             alarmDays = setOf(1, 2, 3, 4, 5),
             customTypes = listOf(WorkoutType("c_1", "클라이밍", "🧗", 4, builtIn = false)),
+            // 목표 탭(월/분기/연) 시연용 목표 — 종목별로 다른 달성률이 보이게
+            goals = mapOf(
+                GoalUnit.MONTH to mapOf("running" to 12, "pilates" to 8, "walking" to 3, "weights" to 8, "hiking" to 2, "c_1" to 4),
+                GoalUnit.QUARTER to mapOf("running" to 8, "pilates" to 10, "walking" to 9, "weights" to 12, "hiking" to 3, "cycling" to 4),
+                GoalUnit.YEAR to mapOf(
+                    "running" to 100, "pilates" to 80, "walking" to 60, "weights" to 60, "hiking" to 24,
+                    "cycling" to 20, "swimming" to 12, "tennis" to 12, "pullup" to 24, "c_1" to 30,
+                ),
+            ),
         )
         WorkoutStore(ctx).save(WorkoutData(records = records, settings = settings))
     }
@@ -226,25 +237,33 @@ class ScreenshotRenderTest {
     }
 
     @Test
-    fun renderRemoveAdsScreens() {
-        // 광고 제거 카드 (구매 전 — ₩2,900 실시간 가격 + 구매 복원 버튼)
-        BillingManager.latestForTest?.simulateConnectedForTest("₩2,900")
-        compose.onNodeWithTag("tab_settings").performClick()
+    fun renderGoalScreens() {
+        // 07 목표 탭 — 월 (현재 달), 스크롤 맨 위
+        compose.onNodeWithTag("tab_goal").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("remove_ads_card").performScrollTo()
-        compose.waitForIdle()
-        capture("remove_ads.png")
+        compose.onNodeWithTag("goal_screen").fetchSemanticsNode()
+        capture("07_goal_month.png")
 
-        // 구매 완료 — '광고 제거 완료 ✓' 배지 + 배너 숨김(여백 복구)
-        AdBannerTestOverride.forceLoaded = true
-        BillingManager.latestForTest?.simulatePurchasesUpdatedForTest(
-            billingResult(),
-            listOf(testPurchase(token = "tok-screenshot")),
-        )
+        // 08 목표 탭 — 분기 (2026 Q4)
+        compose.onNodeWithTag("goal_unit_quarter").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("remove_ads_card").performScrollTo()
+        capture("08_goal_quarter.png")
+
+        // 09 목표 탭 — 연 (2026)
+        compose.onNodeWithTag("goal_unit_year").performClick()
         compose.waitForIdle()
-        capture("ad_removed.png")
+        capture("09_goal_year.png")
+
+        // 다시 월로 돌아와 아래쪽(운동별 목표 목록 + 목표 설정 버튼)을 보고, 설정 시트를 연다
+        compose.onNodeWithTag("goal_unit_month").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("btn_goal_set").performScrollTo()
+        compose.waitForIdle()
+        capture("07b_goal_month_list.png")
+        compose.onNodeWithTag("btn_goal_set").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("goal_setting_dialog").fetchSemanticsNode()
+        capture("10_goal_setting.png")
     }
 
     @Test

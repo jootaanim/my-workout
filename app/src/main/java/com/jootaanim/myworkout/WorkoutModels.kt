@@ -60,6 +60,15 @@ fun defaultTypes(res: Resources): List<WorkoutType> = DEFAULT_TYPE_IDS.mapIndexe
     )
 }
 
+/** 목표 기간 단위 — 월 / 분기 / 연. 단위마다 운동별 목표 횟수를 따로 저장한다. */
+enum class GoalUnit(val key: String) {
+    MONTH("month"), QUARTER("quarter"), YEAR("year");
+
+    companion object {
+        fun from(key: String?): GoalUnit = entries.firstOrNull { it.key == key } ?: MONTH
+    }
+}
+
 /** 하루 기록. 몸무게·근력량은 항상 kg 단위로 저장한다. */
 data class DayRecord(
     val date: LocalDate,
@@ -104,6 +113,8 @@ data class WorkoutSettings(
     /** 직접 선택 기간 — ISO 날짜 문자열(yyyy-MM-dd), 비어 있으면 미지정. */
     val timelapseCustomStart: String = "",
     val timelapseCustomEnd: String = "",
+    /** 기간 단위별 운동 종목 목표 횟수(종목 id → 목표 횟수). 0 이거나 없는 종목은 목표 없음. */
+    val goals: Map<GoalUnit, Map<String, Int>> = emptyMap(),
 ) {
     fun copyCustomTypes(types: List<WorkoutType>, hidden: Set<String> = hiddenTypeIds): WorkoutSettings =
         copy(customTypes = types, hiddenTypeIds = hidden)

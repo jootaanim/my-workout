@@ -34,7 +34,7 @@
   <div class="card">
     <div class="pill">개인정보처리방침</div>
     <h1>초간단운동달력 개인정보처리방침</h1>
-    <div class="meta">앱 이름: 초간단운동달력 (Simple Workout Calendar) · 패키지명: com.jootaanim.myworkout · 시행일: 2026년 12월 28일 · 인앱 결제 고지: 2026년 12월 29일 · 버전 1.0.4</div>
+    <div class="meta">앱 이름: 초간단운동달력 (Simple Workout Calendar) · 패키지명: com.jootaanim.myworkout · 시행일: 2026년 12월 31일 · 버전 1.0.5</div>
 
     <p>초간단운동달력(이하 “앱”)은 운동 기록·체성분 기록·운동 사진·타임랩스 영상을 <strong>이용자의 기기 내부에만 저장</strong>하고, 개발자의 서버로 전송하거나 수집하지 않습니다. 회원가입·로그인·계정이 없으며, 앱은 광고 게재를 위해 Google AdMob을 사용합니다. 이 방침은 앱이 어떤 정보를 저장하고 광고 서비스가 어떤 정보를 처리할 수 있는지 설명합니다.</p>
 
@@ -50,10 +50,9 @@
     <table>
       <tr><th>운동 기록</th><td>날짜, 운동 종목, 한 줄 메모, 몸무게(kg), 체지방률(%), 근력량(kg)</td></tr>
       <tr><th>타임랩스 사진</th><td>날짜별로 추가·교체한 운동 사진 — 앱 전용 저장 공간(기기 내부, <code>files/timelapse_photos/날짜/</code>)에만 보관됩니다.</td></tr>
-      <tr><th>설정</th><td>운동 알람(켜기/끄기, 시각, 요일, 알림 제목·문구), 사용자 정의 운동 종목, 표시 단위(kg/lb), 인증샷 비율·템플릿·표시 항목, 타임랩스 기간·속도·비율·오버레이 설정</td></tr>
+      <tr><th>설정</th><td>운동 알람(켜기/끄기, 시각, 요일, 알림 제목·문구), 사용자 정의 운동 종목, 표시 단위(kg/lb), 월·분기·연 운동별 목표 횟수, 인증샷 비율·템플릿·표시 항목, 타임랩스 기간·속도·비율·오버레이 설정</td></tr>
       <tr><th>저장 위치</th><td>앱 전용 저장 공간(기기 내부, SharedPreferences JSON 및 앱 내부 사진 폴더). 외부 서버나 클라우드에 자동으로 올라가지 않습니다.</td></tr>
       <tr><th>갤러리 저장</th><td>이용자가 “갤러리에 저장”을 누를 때만 인증샷 이미지는 사진 보관함에, 타임랩스 영상(무음 MP4)은 갤러리의 <code>Movies/MyWorkout</code> 폴더에 저장합니다. 타임랩스 영상은 기기 안에서 직접 만들며 외부 서버나 외부 API를 사용하지 않습니다.</td></tr>
-      <tr><th>광고 제거 인앱 결제 정보</th><td>광고 제거 구매 여부와 구매 토큰 — 광고 제거 구매 확인·자동 복원과 오프라인에서도 광고 숨김 유지에 사용합니다. 결제·영수증은 Google Play가 처리하며, 앱은 구매 여부와 구매 토큰만 기기 내부 저장소(SharedPreferences)에 저장합니다. 개발자의 서버로 보내지 않습니다.</td></tr>
     </table>
     <div class="note">앱을 삭제하면 기기 안의 기록과 설정도 함께 삭제됩니다. 앱의 “전체 기록 초기화”로 언제든 직접 지울 수 있습니다.</div>
 
@@ -83,7 +82,6 @@
       <li>AdMob 개인정보 보호 안내: <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">https://support.google.com/admob/answer/6128543</a></li>
     </ul>
     <div class="note">이용자는 기기의 <strong>설정 → Google → 광고</strong>에서 광고 ID를 재설정하거나 맞춤 광고를 선택 해제할 수 있습니다. (제조사·Android 버전에 따라 메뉴 경로가 다를 수 있습니다.)</div>
-    <p>설정 탭의 <strong>광고 제거</strong>(버전 1.0.4부터, 1회성 비소모성 인앱 상품 <code>remove_ads</code>)를 구매하면 배너 광고가 더 이상 표시되지 않습니다. 결제·영수증·환불 처리는 Google Play(Google LLC)가 담당하며, 개발자는 결제 수단 정보를 받지 않습니다.</p>
 
     <h2>5. 백업 파일</h2>
     <p>“백업 내보내기”를 누르면 기록과 설정을 담은 JSON 파일이 <strong>이용자가 직접 고른 저장 위치</strong>에 만들어집니다. 이 파일은 이용자의 것이며 개발자는 접근할 수 없습니다. “백업 가져오기”는 이용자가 고른 파일을 읽어 앱에 복원합니다.</p>
@@ -100,7 +98,6 @@
       <li>내보낸 백업 파일은 이용자가 파일 관리자에서 직접 삭제할 수 있습니다.</li>
       <li>앱을 삭제하면 기기 내부의 모든 기록이 삭제됩니다.</li>
       <li>광고 ID에 대한 선택은 위 4항의 기기 설정에서 변경할 수 있습니다.</li>
-      <li>광고 제거 인앱 결제의 환불은 Google Play의 환불 정책에 따릅니다.</li>
     </ul>
 
     <h2>9. 방침의 변경</h2>
@@ -111,7 +108,7 @@
 
     <hr>
     <h2>English summary</h2>
-    <p>Simple Workout Calendar (com.jootaanim.myworkout) stores all workout records, body measurements, settings, timelapse photos, generated share cards, and timelapse videos <strong>only on your device</strong>. The developer does not collect, transmit, or share any personal data and does not operate any server or account system. The app shows banner ads through Google AdMob, which may collect an advertising ID, device/app information, approximate location derived from IP, ad interactions, and diagnostics for ad serving, measurement, and fraud prevention under Google’s privacy policy. Since version 1.0.4 the app also offers a one-time non-consumable in-app purchase <code>remove_ads</code> (Remove ads) in Settings; payment, receipts and refunds are processed by Google Play and the app stores only the purchase status and purchase token in private storage on the device. The app asks for notification permission (Android 13+) and boot-completed permission to schedule workout reminders, storage write permission only on Android 9 and below to save share cards and timelapse videos, and the INTERNET, ACCESS_NETWORK_STATE, and AD_ID permissions used for the AdMob banner ad. Photos are read only through the system Photo Picker when you choose one, and the system camera app is opened only when you tap “Take photo” for a timelapse photo (the app does not request the CAMERA permission). Timelapse videos are encoded on-device (MediaCodec/MediaMuxer) with no server or external API and are saved to the gallery folder Movies/MyWorkout only when you tap “Save to gallery”. Backup files are written only to the location you pick. You can reset or opt out of personalized ads in your device’s Google Ads settings. Deleting the app or using “Reset all records” removes all data. Contact: psdus0331@gmail.com.</p>
+    <p>Simple Workout Calendar (com.jootaanim.myworkout) stores all workout records, body measurements, settings, timelapse photos, generated share cards, and timelapse videos <strong>only on your device</strong>. The developer does not collect, transmit, or share any personal data and does not operate any server or account system. The app shows banner ads through Google AdMob, which may collect an advertising ID, device/app information, approximate location derived from IP, ad interactions, and diagnostics for ad serving, measurement, and fraud prevention under Google’s privacy policy. The app asks for notification permission (Android 13+) and boot-completed permission to schedule workout reminders, storage write permission only on Android 9 and below to save share cards and timelapse videos, and the INTERNET, ACCESS_NETWORK_STATE, and AD_ID permissions used for the AdMob banner ad. Photos are read only through the system Photo Picker when you choose one, and the system camera app is opened only when you tap “Take photo” for a timelapse photo (the app does not request the CAMERA permission). Timelapse videos are encoded on-device (MediaCodec/MediaMuxer) with no server or external API and are saved to the gallery folder Movies/MyWorkout only when you tap “Save to gallery”. Backup files are written only to the location you pick. You can reset or opt out of personalized ads in your device’s Google Ads settings. Deleting the app or using “Reset all records” removes all data. Contact: psdus0331@gmail.com.</p>
   </div>
   <footer>© 2026 초간단운동달력 · <a href="./">홈으로</a></footer>
 </div>

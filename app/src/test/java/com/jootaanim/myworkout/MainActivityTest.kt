@@ -154,8 +154,8 @@ class MainActivityTest {
         val hint = compose.onNodeWithTag("calendar_hint").getUnclippedBoundsInRoot()
         assertTrue("안내 문구가 한 줄 높이: ${hint.bottom - hint.top}", (hint.bottom - hint.top) <= 36.dp)
         compose.onNodeWithTag("calendar_hint").assertTextContains("날짜를 눌러 운동 스티커와 메모를 남겨 보세요")
-        // 탭 4개 라벨
-        listOf("calendar", "graph", "share", "settings").forEach {
+        // 탭 5개 라벨
+        listOf("calendar", "graph", "goal", "share", "settings").forEach {
             assertShown("tab_$it")
         }
     }
@@ -292,7 +292,7 @@ class MainActivityTest {
     fun settingsTab_alarmOnOff_daysAndTime_schedulesAlarm() {
         click("tab_settings")
         assertShown("settings_screen")
-        compose.onNodeWithTag("app_version").assertTextContains("v1.0.4")
+        compose.onNodeWithTag("app_version").assertTextContains("v1.0.5")
         assertEquals("v" + BuildConfig.VERSION_NAME, ctx.getString(R.string.app_version_label))
         assertShown("local_only_notice")
         assertNull(WorkoutReminder.nextTriggerMillis(WorkoutStore(ctx).load().settings))

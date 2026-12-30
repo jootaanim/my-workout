@@ -1,10 +1,10 @@
 package com.jootaanim.myworkout
 
-import android.app.Activity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,18 +36,18 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.time.LocalDate
 import java.time.YearMonth
 
 enum class AppTab(val key: String, val labelRes: Int) {
     CALENDAR("calendar", R.string.tab_calendar),
     GRAPH("graph", R.string.tab_graph),
+    GOAL("goal", R.string.tab_goal),
     SHARE("share", R.string.tab_share),
     SETTINGS("settings", R.string.tab_settings),
 }
@@ -57,8 +56,6 @@ enum class AppTab(val key: String, val labelRes: Int) {
 fun WorkoutApp(store: WorkoutStore) {
     val context = LocalContext.current
     val res = context.resources
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val billingEnabled = res.getBoolean(R.bool.billing_enabled)
     var data by remember { mutableStateOf(store.load()) }
     var tab by remember { mutableStateOf(AppTab.CALENDAR) }
     var calendarMonth by remember { mutableStateOf(YearMonth.from(WorkoutClock.today())) }
@@ -67,37 +64,10 @@ fun WorkoutApp(store: WorkoutStore) {
     var metric by remember { mutableStateOf(Metric.WEIGHT) }
     var range by remember { mutableStateOf(GraphRange.M1) }
     var settingsMessage by remember { mutableStateOf<String?>(null) }
-
-    // 인앱 결제: 광고 제거 (remove_ads, 1회성 영구 · v1.0.4)
-    val billingState = remember {
-        mutableStateOf(
-            BillingManager.State(
-                adFree = AdFreeStore.isAdFree(context),
-                priceText = AdFreeStore.DEFAULT_PRICE,
-            )
-        )
-    }
-    val billing = remember {
-        BillingManager(context.applicationContext, object : BillingManager.Listener {
-            override fun onBillingStateChanged(state: BillingManager.State) {
-                billingState.value = state
-            }
-        })
-    }
-    val adsRemoved = billingState.value.adFree
-
-    DisposableEffect(Unit) {
-        if (billingEnabled) billing.start()
-        onDispose { billing.destroy() }
-    }
-    // 앱으로 돌아올 때마다 Play 구매 내역을 다시 확인해 기기 변경·재설치 구매를 자동 복원한다.
-    DisposableEffect(lifecycleOwner, billingEnabled) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME && billingEnabled) billing.onResume()
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
+    // 목표 탭 상태 — 기간 단위(월/분기/연)와 그 단위 안에서 보고 있는 날짜
+    var goalUnit by remember { mutableStateOf(GoalUnit.MONTH) }
+    var goalAnchor by remember { mutableStateOf(WorkoutClock.today()) }
+    var showGoalSettings by remember { mutableStateOf(false) }
 
     fun updateData(new: WorkoutData) {
         data = new
@@ -132,6 +102,18 @@ fun WorkoutApp(store: WorkoutStore) {
                             onRangeChange = { range = it },
                             onGoCalendar = { tab = AppTab.CALENDAR },
                         )
+                        AppTab.GOAL -> GoalScreen(
+                            data = data,
+                            unit = goalUnit,
+                            anchor = goalAnchor,
+                            onUnitChange = {
+                                goalUnit = it
+                                // 단위를 바꿔도 지금 기간(이번 달/분기/연도)에서 시작한다
+                                goalAnchor = WorkoutClock.today()
+                            },
+                            onAnchorChange = { goalAnchor = it },
+                            onEditGoals = { showGoalSettings = true },
+                        )
                         AppTab.SHARE -> ShareScreen(
                             data = data,
                             shareDate = shareDate,
@@ -144,15 +126,11 @@ fun WorkoutApp(store: WorkoutStore) {
                             onDataChange = { updateData(it) },
                             onMessage = { settingsMessage = it },
                             message = settingsMessage,
-                            billingState = billingState.value,
-                            billingEnabled = billingEnabled,
-                            onBuy = { (context as? Activity)?.let { billing.buy(it) } },
-                            onRestore = { billing.restore() },
                         )
                     }
                 }
-                // 2) AdMob 적응형 배너 슬롯 — 로드 전·실패 시 높이 0(접힘). 광고 제거 구매 시 숨김·재로드 차단.
-                AdBannerSlot(adFree = adsRemoved)
+                // 2) AdMob 적응형 배너 슬롯 — 로드 전·실패 시 높이 0(접힘).
+                AdBannerSlot()
                 // 3) 하단 탭바 — 본문·배너 아래 전용 줄.
                 BottomBar(current = tab, onSelect = { tab = it })
             }
@@ -175,6 +153,24 @@ fun WorkoutApp(store: WorkoutStore) {
                         shareDate = date
                         tab = AppTab.SHARE
                         sheetDate = null
+                    },
+                )
+            }
+
+            // 목표 설정 바텀시트 (모달 오버레이) — 지금 고른 단위의 운동별 목표 횟수
+            if (showGoalSettings) {
+                GoalSettingOverlay(
+                    unit = goalUnit,
+                    types = visibleTypes(res, data.settings),
+                    goals = data.settings.goals[goalUnit].orEmpty(),
+                    onDismiss = { showGoalSettings = false },
+                    onSave = { saved ->
+                        updateData(
+                            data.copy(
+                                settings = GoalCalculator.withGoals(data.settings, goalUnit, saved),
+                            ),
+                        )
+                        showGoalSettings = false
                     },
                 )
             }
@@ -203,15 +199,43 @@ private fun BottomBar(current: AppTab, onSelect: (AppTab) -> Unit) {
                 ) {
                     TabIcon(tab = t, tint = tint)
                     Spacer(Modifier.height(3.dp))
-                    Text(
+                    TabLabel(
                         text = res.getString(t.labelRes),
                         color = tint,
-                        fontSize = 11.sp,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        selected = selected,
                     )
                 }
             }
         }
+    }
+}
+
+/** 하단 탭 라벨 — 탭이 5개가 되면서 긴 현지어(예: Configurações)는 칸 너비에 맞춰 글씨를 줄인다. */
+@Composable
+private fun TabLabel(text: String, color: Color, selected: Boolean) {
+    val measurer = rememberTextMeasurer()
+    val baseSize = 11.sp
+    val weight = if (selected) FontWeight.Bold else FontWeight.Medium
+    BoxWithConstraints(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        val maxWidthPx = constraints.maxWidth
+        val baseStyle = TextStyle(fontSize = baseSize, fontWeight = weight)
+        val measured = measurer.measure(text = text, style = baseStyle, maxLines = 1, softWrap = false)
+        val fitted = if (maxWidthPx > 0 && measured.size.width > maxWidthPx) {
+            (baseSize.value * maxWidthPx / measured.size.width).coerceAtLeast(8f).sp
+        } else {
+            baseSize
+        }
+        Text(
+            text = text,
+            color = color,
+            fontSize = fitted,
+            fontWeight = weight,
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }
 
@@ -256,6 +280,12 @@ private fun TabIcon(tab: AppTab, tint: Color) {
                     drawPath(p, tint, style = stroke)
                     drawCircle(tint, radius = 2f * s, center = Offset(21f * s, 6f * s))
                     drawLine(tint, Offset(3f * s, 21f * s), Offset(21f * s, 21f * s), strokeWidth = 2f * s, cap = StrokeCap.Round)
+                }
+                AppTab.GOAL -> {
+                    // 과녁(목표) 아이콘
+                    drawCircle(tint, radius = 8.5f * s, center = Offset(12f * s, 12f * s), style = Stroke(width = 2f * s))
+                    drawCircle(tint, radius = 4.5f * s, center = Offset(12f * s, 12f * s), style = Stroke(width = 2f * s))
+                    drawCircle(tint, radius = 1.9f * s, center = Offset(12f * s, 12f * s))
                 }
                 AppTab.SHARE -> {
                     drawRoundRect(
