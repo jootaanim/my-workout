@@ -3,7 +3,7 @@
 쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, **월/분기/연 운동별 목표 횟수와 달성률**을 챙기고, SNS 공유용 인증샷 카드와 날짜별 사진 타임랩스 영상(무음 MP4)을 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.5` (versionCode 6)
+- 버전: `1.0.6` (versionCode 7)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
 - **무료 + 하단 Google AdMob 배너 광고 전용** (인앱 결제 없음) · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
@@ -24,9 +24,10 @@
 - Compose `Canvas` 꺾은선 그래프(포인트 도트, 영역 그라디언트, 시작→최근 변화량, 최저·최고·평균)
 - 하단 **운동 종목별 횟수 막대 요약**(선택 기간 기준), 기록이 없으면 빈 상태 카드 + `기록하러 가기`
 
-### 3) 목표 탭 (v1.0.5 — 월 / 분기 / 연 운동 목표)
+### 3) 목표 탭 (v1.0.5~v1.0.6 — 월 / 분기 / 연 운동 목표)
 - 하단 5탭: **달력 · 그래프 · 목표 · 인증샷 · 설정** (목표 탭 아이콘은 과녁)
 - **기간 단위 세그먼트**: `월` | `분기` | `연` — 지금 보고 있는 달 / 분기(Q1~Q4) / 연도를 자동 계산하고, `‹` `›` 화살표와 `이번 기간` 버튼으로 이전·다음 기간을 오갑니다.
+- **목표 설정 버튼(v1.0.6)**: 목표 탭 상단(기간 이동 줄 바로 아래, 전체 요약 카드 바로 위)에 있어 스크롤하지 않고 바로 목표 설정 바텀시트를 엽니다.
 - **전체 요약 카드**: 이번 기간 전체 달성률(`%`)과 진행률 바, `총 수행 N회` · `총 목표 M회` · `달성 K개`(목표를 설정한 운동 기준 합계). 모두 달성하면 `모두 달성 ✓` 배지.
 - **운동별 목표 카드**: 앱에 등록된 운동 종류(기본 9종 + 사용자가 추가한 종목, 숨긴 종목 제외)마다 `현재 / 목표 회`, 진행률 바, 달성률 `%`, 남은 횟수(`N회 남음`) 또는 달성 시 `달성 ✓` 배지. 목표가 없는 운동은 `목표 없음`과 수행 횟수만 표시.
 - **목표 설정 바텀시트**: 운동마다 `−` / 숫자 직접 입력 / `+` 로 목표 횟수(`0~999`)를 정해 저장. `0` 이면 목표 없음. **월·분기·연 단위별로 각각 독립 저장**되어 `월 러닝 12회` · `분기 러닝 36회` · `연 러닝 150회`처럼 따로 쓸 수 있습니다.
@@ -56,7 +57,7 @@
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
 - **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.5`), 광고 고지
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.6`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON + 타임랩스 사진은 앱 내부 `files/timelapse_photos/`)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -95,7 +96,7 @@ app/src/main/res/
 app/src/test/java/com/jootaanim/myworkout/
   WorkoutCalculatorTest    집계·스트릭·그래프 통계·다음 알람 시각(요일 필터)·달력 그리드·단위
   GoalCalculatorTest       목표 기간 경계(월·분기·연)·기간별 집계·달성률(0 목표·100% 상한)·단위별 저장·요약 합계
-  GoalUiTest               목표 탭 5번째 탭·월/분기/연 화면·기간 이동·목표 설정(±·직접 입력·0 삭제·999 상한)·커스텀 종목·재시작 유지
+  GoalUiTest               목표 탭 5번째 탭·월/분기/연 화면·기간 이동·목표 설정 버튼 상단 배치(스크롤 없이 첫 화면)·목표 설정(±·직접 입력·0 삭제·999 상한)·커스텀 종목·재시작 유지
   BackupCodecTest          JSON 백업/복원 라운드트립·형식 검증·SharedPreferences
   ReminderTest             알람 예약/취소·알림 표시·권한·재부팅 재예약
   ShareCardRenderTest      Bitmap 렌더(3 템플릿 × 2 비율), 토글·워터마크·사진, 카드 문구, 공유 Intent
@@ -129,7 +130,7 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keysto
 ```
 
 - 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
-- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/my-workout-store-goals/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06d_timelapse_list.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.6/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06d_timelapse_list.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
 
 ## 개인정보
 

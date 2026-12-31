@@ -115,6 +115,14 @@ fun GoalScreen(
                     onAnchorChange(GoalCalculator.shift(unit, anchor, 1))
                 }
             }
+            Spacer(Modifier.height(14.dp))
+
+            // 목표 설정 — 스크롤하지 않고 바로 누를 수 있게 목표 탭 상단(요약 카드 바로 위)에 둔다.
+            TossButton(
+                text = res.getString(R.string.goal_set_button),
+                onClick = onEditGoals,
+                modifier = Modifier.fillMaxWidth().testTag("btn_goal_set"),
+            )
         }
         Spacer(Modifier.height(14.dp))
 
@@ -214,12 +222,6 @@ fun GoalScreen(
                     Spacer(Modifier.height(12.dp))
                 }
             }
-            Spacer(Modifier.height(18.dp))
-            TossButton(
-                text = res.getString(R.string.goal_set_button),
-                onClick = onEditGoals,
-                modifier = Modifier.fillMaxWidth().testTag("btn_goal_set"),
-            )
         }
         Spacer(Modifier.height(28.dp))
     }

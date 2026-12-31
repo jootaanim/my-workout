@@ -131,7 +131,7 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="app_version">Versión</string>
     <string name="local_only_notice">Todo se queda en este dispositivo y nunca se envía a un servidor</string>
-    <string name="app_version_label">v1.0.5</string>
+    <string name="app_version_label">v1.0.6</string>
     <string name="admob_notice">Los anuncios de la parte inferior los muestra Google AdMob y tu ID de publicidad puede usarse para personalizarlos.</string>
     <string name="alarm_notif_channel_name">Recordatorios de ejercicio</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar tu entrenamiento</string>

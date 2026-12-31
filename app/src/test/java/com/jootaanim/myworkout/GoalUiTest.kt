@@ -122,6 +122,35 @@ class GoalUiTest {
     }
 
     @Test
+    fun goalSetButton_sitsAtTop_withoutScrolling() {
+        seed(WorkoutData(records = sampleRecords(), settings = sampleSettings()))
+        click("tab_goal")
+        // 화면을 스크롤하지 않은 첫 화면에서 바로 보인다
+        compose.onNodeWithTag("btn_goal_set").assertIsDisplayed()
+        compose.onNodeWithTag("btn_goal_set").assertTextContains("목표 설정")
+        val btn = compose.onNodeWithTag("btn_goal_set").fetchSemanticsNode()
+        val btnTop = btn.positionInRoot.y
+        val btnBottom = btnTop + btn.size.height
+        val unit = compose.onNodeWithTag("goal_unit_month").fetchSemanticsNode()
+        val period = compose.onNodeWithTag("goal_period_label").fetchSemanticsNode()
+        val summaryPercent = compose.onNodeWithTag("goal_overall_percent").fetchSemanticsNode()
+        val summaryTile = compose.onNodeWithTag("goal_total_done").fetchSemanticsNode()
+        val firstRow = compose.onNodeWithTag("goal_row_running").fetchSemanticsNode()
+        // 기간 선택(월/분기/연)과 기간 이동 줄 아래, 전체 요약 카드 바로 위
+        assertTrue("button below unit selector", btnTop >= unit.positionInRoot.y + unit.size.height)
+        assertTrue("button below period row", btnTop >= period.positionInRoot.y + period.size.height)
+        assertTrue("button above summary percent", btnBottom <= summaryPercent.positionInRoot.y)
+        assertTrue("button above summary tiles", btnBottom <= summaryTile.positionInRoot.y)
+        // 운동별 목록 카드(화면 아래쪽)가 아니라 상단에 있다
+        assertTrue("button above by-type list", btnBottom <= firstRow.positionInRoot.y)
+        assertTrue("button in first viewport", btnBottom <= compose.onNodeWithTag("content_host").fetchSemanticsNode().size.height)
+        // 상단 버튼으로 바로 목표 설정 바텀시트를 연다
+        compose.onNodeWithTag("btn_goal_set").performClick()
+        compose.waitForIdle()
+        assertShown("goal_setting_dialog")
+    }
+
+    @Test
     fun goalTab_monthShowsPerTypeProgressAndOverallSummary() {
         seed(WorkoutData(records = sampleRecords(), settings = sampleSettings()))
         click("tab_goal")

@@ -29,7 +29,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/my-workout-store-goals/ (v1.0.5 목표 탭 포함 전체 화면)
+ * 저장 위치: downloads/workout-calendar-store-v1.0.6/ (v1.0.6 목표 탭 포함 전체 화면)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -47,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/my-workout-store-goals")
+                File("/workspace/downloads/workout-calendar-store-v1.0.6")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -254,12 +254,15 @@ class ScreenshotRenderTest {
         compose.waitForIdle()
         capture("09_goal_year.png")
 
-        // 다시 월로 돌아와 아래쪽(운동별 목표 목록 + 목표 설정 버튼)을 보고, 설정 시트를 연다
+        // 다시 월로 돌아와 목록을 보고(운동별 목표 목록), 상단의 목표 설정 버튼으로 설정 시트를 연다
         compose.onNodeWithTag("goal_unit_month").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("btn_goal_set").performScrollTo()
+        compose.onNodeWithTag("goal_row_running").performScrollTo()
         compose.waitForIdle()
         capture("07b_goal_month_list.png")
+        // 상단으로 돌아가 목표 설정 버튼을 눌러 바텀시트를 연다
+        compose.onNodeWithTag("btn_goal_set").performScrollTo()
+        compose.waitForIdle()
         compose.onNodeWithTag("btn_goal_set").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("goal_setting_dialog").fetchSemanticsNode()

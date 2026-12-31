@@ -131,7 +131,7 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Everything stays on this device and is never sent to a server</string>
-    <string name="app_version_label">v1.0.5</string>
+    <string name="app_version_label">v1.0.6</string>
     <string name="admob_notice">Ads at the bottom are served by Google AdMob, and your advertising ID may be used for ad personalization.</string>
     <string name="alarm_notif_channel_name">Workout reminders</string>
     <string name="alarm_notif_channel_desc">Reminders to log your workout</string>

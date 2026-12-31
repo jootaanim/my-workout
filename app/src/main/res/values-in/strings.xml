@@ -131,7 +131,7 @@
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="app_version">Versi</string>
     <string name="local_only_notice">Semua tetap di perangkat ini dan tidak pernah dikirim ke server</string>
-    <string name="app_version_label">v1.0.5</string>
+    <string name="app_version_label">v1.0.6</string>
     <string name="admob_notice">Iklan di bagian bawah ditayangkan oleh Google AdMob dan ID iklan Anda dapat digunakan untuk personalisasi iklan.</string>
     <string name="alarm_notif_channel_name">Pengingat olahraga</string>
     <string name="alarm_notif_channel_desc">Pengingat untuk mencatat olahraga</string>
