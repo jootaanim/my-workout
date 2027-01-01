@@ -148,7 +148,7 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Tout reste sur cet appareil et rien n\'est envoyé à un serveur</string>
-    <string name="app_version_label">v1.0.7</string>
+    <string name="app_version_label">v1.0.8</string>
     <string name="admob_notice">Les publicités en bas sont diffusées par Google AdMob et votre identifiant publicitaire peut servir à la personnalisation.</string>
     <string name="alarm_notif_channel_name">Rappels de sport</string>
     <string name="alarm_notif_channel_desc">Rappels pour noter votre sport</string>
@@ -217,4 +217,8 @@
     <string name="goal_remaining_format">Encore %1$d</string>
     <string name="goal_setting_title">Objectif par sport</string>
     <string name="goal_setting_desc">Objectif %1$s · Indiquez le nombre de fois par sport (0–999)</string>
+    <string name="btn_share_app">Partager l\'application</string>
+    <string name="btn_developer_apps">Voir les autres applications du développeur</string>
+    <string name="share_app_tagline">Un calendrier de sport simple et soigné</string>
+    <string name="share_app_message">%1$s — %2$s\n%3$s</string>
 </resources>

@@ -3,7 +3,7 @@
 쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, **월/분기/연 운동별 목표 횟수와 달성률**을 챙기고, SNS 공유용 인증샷 카드와 날짜별 사진 타임랩스 영상(무음 MP4)을 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.7` (versionCode 8)
+- 버전: `1.0.8` (versionCode 9)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
 - **무료 + 하단 Google AdMob 배너 광고 전용** (인앱 결제 없음) · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
@@ -57,10 +57,11 @@
 - **갤러리 저장**(`MediaStore.Video`, `Movies/MyWorkout`, Android 10+ 무권한 / 9 이하는 저장소 권한) · **공유**(`FileProvider` + `Intent.ACTION_SEND`, `video/mp4`)
 
 ### 5) 설정 탭
+- **앱 공유하기 · 개발자의 다른 앱 보기 (v1.0.8, 설정 탭 최상단 카드)**: `앱 공유하기` — 앱 이름·간단 소개·Play 스토어 링크(`https://play.google.com/store/apps/details?id=com.jootaanim.myworkout`)를 `Intent.ACTION_SEND`(`text/plain`) 시스템 공유 시트로 공유. `개발자의 다른 앱 보기` — `Intent.ACTION_VIEW`로 개발자 페이지(`https://jootaanim.github.io/`) 열기. 두 버튼 모두 처리할 앱이 없을 때(`ActivityNotFoundException`) 안전 처리, 10개 언어 지원
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
 - **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.7`), 광고 고지
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.8`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON + 타임랩스 사진은 앱 내부 `files/timelapse_photos/`)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -76,7 +77,8 @@ app/src/main/java/com/jootaanim/myworkout/
   GoalCalculator.kt        목표 계산 (월/분기/연 기간 경계·기간별 종목 횟수·달성률·목표 저장)
   ShareScreen.kt           인증샷 탭 (인증샷 카드 / 타임랩스 서브 탭)
   TimelapseSection.kt      타임랩스 UI (날짜별 사진·미리보기 플레이어·날짜별 목록·옵션·저장/공유)
-  SettingsScreen.kt        설정 탭 (알람·종목·단위·데이터·정보)
+  SettingsScreen.kt        설정 탭 (앱 공유·개발자 앱 보기·알람·종목·단위·데이터·정보)
+  AppShare.kt              앱 공유(ACTION_SEND)·개발자의 다른 앱 보기(ACTION_VIEW) 인텐트 도우미
   ShareCardRenderer.kt     인증샷 비트맵 렌더러 (10 템플릿 × 2 비율 × 3 색감, Canvas)
   ShareExport.kt           갤러리 저장·공유 Intent·Photo Picker 로더·카드 문구
   TimelapseModels.kt       타임랩스 모델 (기간·속도·비율·옵션·프레임·오버레이 문구)
@@ -111,6 +113,7 @@ app/src/test/java/com/jootaanim/myworkout/
   LocaleSwitchTest         10개 언어 리소스·locales_config·날짜 포맷
   LocaleUiTest             en/ja/ko 화면 라벨·날짜
   MainActivityTest         5탭 UI 흐름(기록 추가/삭제/이동·그래프·인증샷·알람·종목·단위·초기화)
+  AppShareRule14Test       가이드 14번 — 설정 최상단 앱 공유하기·개발자의 다른 앱 보기 버튼 위치·ACTION_SEND/ACTION_VIEW 인텐트·Play 스토어/개발자 페이지 URL·ActivityNotFoundException 안전 처리·10개 언어 문자열
   ScreenshotRenderTest     Robolectric 1080×1920 렌더 → screenshots-robolectric-render/ + 타임랩스 프레임 PNG
 tools/
   gen_strings.py           10개 언어 strings.xml 생성기 (200키 × 10언어)

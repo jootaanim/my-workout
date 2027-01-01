@@ -148,7 +148,7 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="app_version">Versión</string>
     <string name="local_only_notice">Todo se queda en este dispositivo y nunca se envía a un servidor</string>
-    <string name="app_version_label">v1.0.7</string>
+    <string name="app_version_label">v1.0.8</string>
     <string name="admob_notice">Los anuncios de la parte inferior los muestra Google AdMob y tu ID de publicidad puede usarse para personalizarlos.</string>
     <string name="alarm_notif_channel_name">Recordatorios de ejercicio</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar tu entrenamiento</string>
@@ -217,4 +217,8 @@
     <string name="goal_remaining_format">Faltan %1$d</string>
     <string name="goal_setting_title">Meta por ejercicio</string>
     <string name="goal_setting_desc">Meta de %1$s · Define cuántas veces por ejercicio (0–999)</string>
+    <string name="btn_share_app">Compartir app</string>
+    <string name="btn_developer_apps">Ver otras apps del desarrollador</string>
+    <string name="share_app_tagline">Un calendario de ejercicio simple y limpio</string>
+    <string name="share_app_message">%1$s — %2$s\n%3$s</string>
 </resources>

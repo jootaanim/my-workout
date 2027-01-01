@@ -120,6 +120,31 @@ fun SettingsScreen(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // ── 앱 공유 · 개발자의 다른 앱 보기 (설정 탭 최상단) ──
+            TossCard(corner = 26.dp, padding = 20.dp) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(TossColors.Chip)
+                        .testTag("btn_share_app")
+                        .clickable { AppShare.shareApp(context) }
+                        .padding(horizontal = 14.dp, vertical = 13.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(text = res.getString(R.string.btn_share_app), color = TossColors.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Text(text = "›", color = TossColors.Muted, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(TossColors.Chip)
+                        .testTag("btn_developer_apps")
+                        .clickable { AppShare.openDeveloperApps(context) }
+                        .padding(horizontal = 14.dp, vertical = 13.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(text = res.getString(R.string.btn_developer_apps), color = TossColors.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Text(text = "›", color = TossColors.Muted, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+
             // ── 운동 알람 ──
             TossCard(corner = 26.dp, padding = 20.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

@@ -148,7 +148,7 @@
     <string name="privacy_policy">Política de privacidade</string>
     <string name="app_version">Versão</string>
     <string name="local_only_notice">Tudo fica neste aparelho e nunca é enviado a um servidor</string>
-    <string name="app_version_label">v1.0.7</string>
+    <string name="app_version_label">v1.0.8</string>
     <string name="admob_notice">Os anúncios na parte inferior são exibidos pelo Google AdMob e seu ID de publicidade pode ser usado para personalização.</string>
     <string name="alarm_notif_channel_name">Lembretes de treino</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar seu treino</string>
@@ -217,4 +217,8 @@
     <string name="goal_remaining_format">Faltam %1$d</string>
     <string name="goal_setting_title">Meta por treino</string>
     <string name="goal_setting_desc">Meta de %1$s · Defina quantas vezes por treino (0–999)</string>
+    <string name="btn_share_app">Compartilhar app</string>
+    <string name="btn_developer_apps">Ver outros apps do desenvolvedor</string>
+    <string name="share_app_tagline">Um calendário de treinos simples e caprichado</string>
+    <string name="share_app_message">%1$s — %2$s\n%3$s</string>
 </resources>

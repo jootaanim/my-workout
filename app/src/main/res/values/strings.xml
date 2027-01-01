@@ -148,7 +148,7 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Everything stays on this device and is never sent to a server</string>
-    <string name="app_version_label">v1.0.7</string>
+    <string name="app_version_label">v1.0.8</string>
     <string name="admob_notice">Ads at the bottom are served by Google AdMob, and your advertising ID may be used for ad personalization.</string>
     <string name="alarm_notif_channel_name">Workout reminders</string>
     <string name="alarm_notif_channel_desc">Reminders to log your workout</string>
@@ -218,4 +218,8 @@
     <string name="goal_setting_title">Goal per workout</string>
     <string name="goal_setting_desc">%1$s goal · Set how many times for each workout (0–999)</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5656956551</string>
+    <string name="btn_share_app">Share this app</string>
+    <string name="btn_developer_apps">More apps by the developer</string>
+    <string name="share_app_tagline">A simple and clean workout calendar</string>
+    <string name="share_app_message">%1$s — %2$s\n%3$s</string>
 </resources>
