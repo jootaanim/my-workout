@@ -98,6 +98,8 @@ data class WorkoutSettings(
     val hiddenTypeIds: Set<String> = emptySet(),
     val shareRatio: String = ShareRatio.FEED.key,
     val shareTemplate: String = ShareTemplate.GLASS.key,
+    /** 인증샷 색감(톤) — original / cinematic / mono */
+    val shareTone: String = ShareTone.ORIGINAL.key,
     val shareShowDate: Boolean = true,
     val shareShowTypes: Boolean = true,
     val shareShowMemo: Boolean = true,

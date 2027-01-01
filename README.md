@@ -3,7 +3,7 @@
 쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, **월/분기/연 운동별 목표 횟수와 달성률**을 챙기고, SNS 공유용 인증샷 카드와 날짜별 사진 타임랩스 영상(무음 MP4)을 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.6` (versionCode 7)
+- 버전: `1.0.7` (versionCode 8)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
 - **무료 + 하단 Google AdMob 배너 광고 전용** (인앱 결제 없음) · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
@@ -40,7 +40,10 @@
 **인증샷 카드**
 - Android **Photo Picker**(`ActivityResultContracts.PickVisualMedia`)로 사진 선택 — 권한 불필요, 사진 없이도 파란 카드 단독 생성 가능
 - 비율: 피드 `4:5 (1080×1350)` / 스토리 `9:16 (1080×1920)`
-- 템플릿 3종: **글래스 오버레이** / **폴라로이드 프레임** / **미니멀 뱃지**
+- **템플릿 10종 (v1.0.7)**: 기본 3종 **글래스 오버레이** / **폴라로이드 프레임** / **미니멀 뱃지** + 감성·시네마틱·디자이너급 7종 **시네마틱 레터박스** · **아날로그 필름** · **에디토리얼 매거진** · **프로스트 글래스** · **스위스 그리드** · **소프트 무드 페이드** · **골든 아워**
+- **템플릿 선택 UI (v1.0.7)**: 실제 렌더링한 **가로 스크롤 썸네일 카드**(신규 7종은 `NEW` 배지)를 한눈에 비교하고 탭 한 번으로 전환 · 마지막 선택은 `WorkoutSettings.shareTemplate`(SharedPreferences)에 저장되어 다음 인증샷에도 유지
+- **색감(톤) 토글 (v1.0.7)**: `원본` / `시네마틱` / `흑백` — 사진·배경(사진 없는 카드 포함)에 ColorMatrix 색보정 적용, `WorkoutSettings.shareTone`에 저장
+- 템플릿별 고유 연출: 시네마틱 레터박스(2.39:1 풍 상하 검은 바·필름 그레인·비네팅·트래킹 자막·좌하단 씬/요일 마커) · 아날로그 필름(따뜻한 필름 톤·라이트 릭·프레임 라인·앰버 도트 날짜 스탬프 `'26 12 27`) · 에디토리얼 매거진(세리프 마스트헤드·`ISSUE`·우측 세로 인덱스 바·헤어라인·3열 스탯 그리드) · 프로스트 글래스(반투명 유리 카드·얇은 화이트 보더·큰 숫자 타이포·운동 칩) · 스위스 그리드(십자·그리드 가이드라인·크롭 마크·고대비 숫자 지표·포인트 컬러) · 소프트 무드 페이드(상하 딥차콜/슬레이트 그라데이션·중앙 정렬 타이포·디바이더) · 골든 아워(햇살 플레어·웜 골드 색보정·좌하단 세리프 타이포)
 - 표시 정보 토글: 날짜 · 운동 종목 · 메모 · 이번 달 운동일·연속 스트릭 · 체성분(기본 **OFF**)
 - `초간단운동달력` 워터마크
 - **갤러리 저장**(`MediaStore.Images`, Android 10+ 무권한 / 9 이하는 저장소 권한) · **공유**(`FileProvider` + `Intent.ACTION_SEND`)
@@ -49,7 +52,7 @@
 - **날짜별 사진 보관**: 앱 내부 저장소(`files/timelapse_photos/yyyy-MM-dd/`)에 날짜별로 보관. 사진 **추가**(Photo Picker) · **지금 찍기**(시스템 카메라 `TakePicture`, CAMERA 권한 불필요) · 같은 날짜 여러 장 · 선택 후 **교체/삭제**. 선택한 날짜의 몸무게·체지방률·근력량·운동 이모지 기록을 함께 표시
 - **날짜별 사진 목록**: 날짜 오름차순, 날짜마다 썸네일·사진 수·그날의 체성분·운동 이모지 요약
 - **미리보기 플레이어**: 재생/일시정지, 진행 슬라이더, 현재 프레임의 날짜·`DAY n` 표시 (사진 2장 이상 필요, 0~1장이면 친절한 빈 상태)
-- **옵션**: 기간 **전체 / 최근 30일 / 최근 90일 / 직접 선택(시작일~종료일)** · 전환 속도 **느리게 1초 / 보통 0.5초 / 빠르게 0.25초** · 비율 **1:1 (720×720) / 9:16 (720×1280)** · 오버레이 토글 **날짜(`2026.12.28`) · D-day(`DAY 1`…) · 체성분·운동 이모지**
+- **옵션**: 기간 **전체 / 최근 30일 / 최근 90일 / 직접 선택(시작일~종료일)** · 전환 속도 **느리게 1초 / 보통 0.5초 / 빠르게 0.25초** (v1.0.7: 기간 칩 4개와 전환 속도 3개를 같은 폭의 컴팩트 한 줄 컨트롤로 정리해 좁은 화면·긴 번역에서도 줄바꿈 없음) · 비율 **1:1 (720×720) / 9:16 (720×1280)** · 오버레이 토글 **날짜(`2026.12.28`) · D-day(`DAY 1`…) · 체성분·운동 이모지**
 - **MP4 내보내기 (기기 안에서 생성, 서버·외부 API 없음)**: Android 표준 `MediaCodec`(H.264/AVC) + `MediaMuxer` + EGL 로 **무음 `.mp4`** 생성. 프레임 렌더(`TimelapseRenderer`)·인코딩 루프(`TimelapseEncoder`)·코덱 백엔드(`TimelapseCodecBackend`)를 분리해 테스트 가능
 - **갤러리 저장**(`MediaStore.Video`, `Movies/MyWorkout`, Android 10+ 무권한 / 9 이하는 저장소 권한) · **공유**(`FileProvider` + `Intent.ACTION_SEND`, `video/mp4`)
 
@@ -57,7 +60,7 @@
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
 - **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.6`), 광고 고지
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.7`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON + 타임랩스 사진은 앱 내부 `files/timelapse_photos/`)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -74,7 +77,7 @@ app/src/main/java/com/jootaanim/myworkout/
   ShareScreen.kt           인증샷 탭 (인증샷 카드 / 타임랩스 서브 탭)
   TimelapseSection.kt      타임랩스 UI (날짜별 사진·미리보기 플레이어·날짜별 목록·옵션·저장/공유)
   SettingsScreen.kt        설정 탭 (알람·종목·단위·데이터·정보)
-  ShareCardRenderer.kt     인증샷 비트맵 렌더러 (3 템플릿 × 2 비율, Canvas)
+  ShareCardRenderer.kt     인증샷 비트맵 렌더러 (10 템플릿 × 2 비율 × 3 색감, Canvas)
   ShareExport.kt           갤러리 저장·공유 Intent·Photo Picker 로더·카드 문구
   TimelapseModels.kt       타임랩스 모델 (기간·속도·비율·옵션·프레임·오버레이 문구)
   TimelapseStore.kt        날짜별 사진 보관소 (filesDir/timelapse_photos/yyyy-MM-dd/)
@@ -99,7 +102,10 @@ app/src/test/java/com/jootaanim/myworkout/
   GoalUiTest               목표 탭 5번째 탭·월/분기/연 화면·기간 이동·목표 설정 버튼 상단 배치(스크롤 없이 첫 화면)·목표 설정(±·직접 입력·0 삭제·999 상한)·커스텀 종목·재시작 유지
   BackupCodecTest          JSON 백업/복원 라운드트립·형식 검증·SharedPreferences
   ReminderTest             알람 예약/취소·알림 표시·권한·재부팅 재예약
-  ShareCardRenderTest      Bitmap 렌더(3 템플릿 × 2 비율), 토글·워터마크·사진, 카드 문구, 공유 Intent
+  ShareCardRenderTest      Bitmap 렌더(전체 템플릿 × 2 비율), 토글·워터마크·사진, 카드 문구, 공유 Intent
+  ShareTemplateDesignTest  v1.0.7 신규 7종 템플릿 렌더 품질·서로 구분·토글/워터마크·색감(원본/시네마틱/흑백)·빈 데이터/긴 운동명 안전 렌더·선택/톤 영속 저장·샘플 합성 이미지 저장
+  ShareTemplateUiTest      템플릿 가로 썸네일 카드 10종·NEW 배지·신규 템플릿 선택/저장/재시작 유지·색감 토글
+  TimelapseLayoutTest      타임랩스 기간·전환 속도 한 줄 레이아웃(ko/en/de, 360dp·412dp) 검증
   TimelapseTest            타임랩스 사진 보관소·기간 필터·프레임/오버레이 렌더·인코딩 계획/루프·저장/공유·설정
   TimelapseUiTest          타임랩스 서브 탭 UI 흐름(빈 상태·사진 선택/삭제·날짜 이동·옵션 저장·슬라이더)
   LocaleSwitchTest         10개 언어 리소스·locales_config·날짜 포맷
@@ -130,7 +136,7 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keysto
 ```
 
 - 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
-- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.6/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06d_timelapse_list.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280) 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.7/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `04c_share_templates.png` · `04d_share_card_golden.png` · `04e_share_card_cinematic_mono.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06d_timelapse_list.png` · `06e_timelapse_ratio_overlay.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280), 그리고 `samples/` 에 신규 템플릿 합성 샘플 PNG 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
 
 ## 개인정보
 

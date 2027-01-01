@@ -54,6 +54,16 @@ object ShareExport {
             bodyLabels = bodyLabels,
             watermark = res.getString(R.string.app_name),
             emptyDayLabel = res.getString(R.string.share_empty_day),
+            isoDate = date.toString(),
+            monthDays = monthDays,
+            streakDays = streak,
+            monthName = DateLabels.monthName(res, date.monthValue),
+            weekdayLabel = DateLabels.weekdayShort(res, date.dayOfWeek.value % 7),
+            journalLabel = res.getString(R.string.share_journal_label),
+            editorialTitle = res.getString(R.string.share_editorial_title),
+            editorialIssue = res.getString(R.string.share_issue_format, date.monthValue, date.year),
+            monthStatLabel = res.getString(R.string.share_stat_month_label),
+            streakStatLabel = res.getString(R.string.share_stat_streak_label),
         )
     }
 
@@ -65,6 +75,7 @@ object ShareExport {
         showMemo = settings.shareShowMemo,
         showStats = settings.shareShowStats,
         showBody = settings.shareShowBody,
+        tone = ShareTone.from(settings.shareTone),
     )
 
     /** 갤러리(Pictures/SimpleWorkoutCalendar)에 PNG 로 저장. Android 10+ 무권한, 9 이하는 WRITE_EXTERNAL_STORAGE 필요. */

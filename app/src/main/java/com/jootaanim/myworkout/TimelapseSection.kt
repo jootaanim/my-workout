@@ -628,7 +628,11 @@ fun TimelapseSection(
         TossCard(corner = 22.dp, padding = 18.dp, modifier = Modifier.testTag("timelapse_options")) {
             SectionLabel(res.getString(R.string.timelapse_range))
             Spacer(Modifier.height(8.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // 기간 칩 4개는 같은 폭으로 나눠 한 줄에 — 좁은 화면·긴 번역에서도 다음 줄로 넘어가지 않는다.
+            Row(
+                modifier = Modifier.fillMaxWidth().testTag("tl_range_row"),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 TimelapseRange.entries.forEach { r ->
                     val label = when (r) {
                         TimelapseRange.ALL -> R.string.timelapse_range_all
@@ -636,7 +640,7 @@ fun TimelapseSection(
                         TimelapseRange.DAYS_90 -> R.string.timelapse_range_90
                         TimelapseRange.CUSTOM -> R.string.timelapse_range_custom
                     }
-                    PillChip(
+                    CompactPill(
                         text = res.getString(label),
                         selected = options.range == r,
                         onClick = {
@@ -650,7 +654,7 @@ fun TimelapseSection(
                             }
                             onSettingsChange(next)
                         },
-                        modifier = Modifier.testTag("tl_range_${r.key}"),
+                        modifier = Modifier.weight(1f).testTag("tl_range_${r.key}"),
                     )
                 }
             }
@@ -681,7 +685,8 @@ fun TimelapseSection(
             Spacer(Modifier.height(16.dp))
             SectionLabel(res.getString(R.string.timelapse_speed))
             Spacer(Modifier.height(8.dp))
-            SegmentedControl(
+            // 전환 속도 3개도 같은 폭으로 한 줄에 맞춘다 (긴 번역은 말줄임 대신 폭에 맞춰 축소).
+            CompactSegmentedControl(
                 options = listOf(
                     TimelapseSpeed.SLOW.key to res.getString(R.string.timelapse_speed_slow),
                     TimelapseSpeed.NORMAL.key to res.getString(R.string.timelapse_speed_normal),
@@ -728,6 +733,75 @@ fun TimelapseSection(
             }
         }
         Spacer(Modifier.height(18.dp))
+    }
+}
+
+/** 같은 폭으로 나뉘는 한 줄짜리 알약 칩 — 글자가 길면 한 줄 안에서 말줄임. */
+@Composable
+private fun CompactPill(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .height(38.dp)
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (selected) TossColors.Blue else TossColors.Chip)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 3.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            color = if (selected) Color.White else TossColors.Sub,
+            fontSize = 12.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** 세그먼트 컨트롤의 컴팩트 버전 — 글자 12sp·한 줄 고정으로 좁은 폭에서도 줄바꿈이 없다. */
+@Composable
+private fun CompactSegmentedControl(
+    options: List<Pair<String, String>>,
+    selectedKey: String,
+    onSelect: (String) -> Unit,
+    tagPrefix: String,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(TossColors.Chip).padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        options.forEach { (key, label) ->
+            val selected = key == selectedKey
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(if (selected) TossColors.Card else Color.Transparent)
+                    .testTag("${tagPrefix}_$key")
+                    .clickable { onSelect(key) }
+                    .padding(vertical = 8.dp, horizontal = 2.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = label,
+                    color = if (selected) TossColors.Text else TossColors.Muted,
+                    fontSize = 12.sp,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
     }
 }
 

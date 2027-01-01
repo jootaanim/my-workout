@@ -89,6 +89,7 @@ object WorkoutJson {
         o.put("hiddenTypeIds", JSONArray(s.hiddenTypeIds.sorted()))
         o.put("shareRatio", s.shareRatio)
         o.put("shareTemplate", s.shareTemplate)
+        o.put("shareTone", s.shareTone)
         o.put("shareShowDate", s.shareShowDate)
         o.put("shareShowTypes", s.shareShowTypes)
         o.put("shareShowMemo", s.shareShowMemo)
@@ -200,6 +201,7 @@ object WorkoutJson {
             hiddenTypeIds = hidden,
             shareRatio = o.optString("shareRatio", ShareRatio.FEED.key),
             shareTemplate = o.optString("shareTemplate", ShareTemplate.GLASS.key),
+            shareTone = ShareTone.from(o.optString("shareTone", ShareTone.ORIGINAL.key)).key,
             shareShowDate = o.optBoolean("shareShowDate", true),
             shareShowTypes = o.optBoolean("shareShowTypes", true),
             shareShowMemo = o.optBoolean("shareShowMemo", true),

@@ -184,6 +184,112 @@ class LocaleSwitchTest {
     }
 
     @Test
+    fun templateAndToneStrings_areLocalizedForAllTenLanguages() {
+        val expectedKo = mapOf(
+            R.string.template_cinematic to "시네마틱 레터박스",
+            R.string.template_film to "아날로그 필름",
+            R.string.template_editorial to "에디토리얼 매거진",
+            R.string.template_frost to "프로스트 글래스",
+            R.string.template_swiss to "스위스 그리드",
+            R.string.template_mood to "소프트 무드",
+            R.string.template_golden to "골든 아워",
+            R.string.share_tone to "색감",
+            R.string.tone_original to "원본",
+            R.string.tone_cinematic to "시네마틱",
+            R.string.tone_mono to "흑백",
+            R.string.share_journal_label to "운동 기록",
+            R.string.share_editorial_title to "운동 일지",
+            R.string.share_stat_month_label to "이번 달",
+            R.string.share_stat_streak_label to "연속",
+        )
+        val ko = ctxFor("ko").resources
+        expectedKo.forEach { (id, expected) -> assertEquals(expected, ko.getString(id)) }
+        val koIssue = ko.getString(R.string.share_issue_format, 12, 2027)
+        assertTrue("ko issue=$koIssue", koIssue.contains("12") && koIssue.contains("2027"))
+
+        val expectedEn = mapOf(
+            R.string.template_cinematic to "Cinematic",
+            R.string.template_film to "Analog film",
+            R.string.template_editorial to "Editorial",
+            R.string.template_frost to "Frosted glass",
+            R.string.template_swiss to "Swiss grid",
+            R.string.template_mood to "Soft mood",
+            R.string.template_golden to "Golden hour",
+            R.string.share_tone to "Color tone",
+            R.string.tone_original to "Original",
+            R.string.tone_cinematic to "Cinematic",
+            R.string.tone_mono to "Black & white",
+            R.string.share_journal_label to "WORKOUT LOG",
+            R.string.share_editorial_title to "WORKOUT JOURNAL",
+            R.string.share_stat_month_label to "This month",
+            R.string.share_stat_streak_label to "Streak",
+        )
+        val en = ctxFor("en").resources
+        expectedEn.forEach { (id, expected) -> assertEquals(expected, en.getString(id)) }
+        assertTrue(en.getString(R.string.share_issue_format, 12, 2027).contains("12") && en.getString(R.string.share_issue_format, 12, 2027).contains("2027"))
+
+        // 10개 언어 모두: 새 템플릿 이름·톤·구조화 라벨이 비어 있지 않고, 새 템플릿 7종 이름이 서로 겹치지 않는다
+        val nameIds = listOf(
+            R.string.template_glass, R.string.template_polaroid, R.string.template_badge,
+            R.string.template_cinematic, R.string.template_film, R.string.template_editorial,
+            R.string.template_frost, R.string.template_swiss, R.string.template_mood, R.string.template_golden,
+        )
+        val newIds = nameIds.drop(3)
+        for (tag in listOf("en", "ko", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")) {
+            val res = ctxFor(tag).resources
+            val names = nameIds.map { res.getString(it) }
+            assertTrue("$tag 템플릿 이름 10개 모두 비어 있지 않음", names.all { it.isNotBlank() })
+            assertEquals("$tag 템플릿 이름 중복 없음", names.size, names.toSet().size)
+            val newNames = newIds.map { res.getString(it) }
+            assertEquals("$tag 신규 7종 이름 중복 없음", 7, newNames.toSet().size)
+            for (id in listOf(R.string.share_tone, R.string.tone_original, R.string.tone_cinematic, R.string.tone_mono,
+                R.string.share_journal_label, R.string.share_editorial_title, R.string.share_stat_month_label,
+                R.string.share_stat_streak_label, R.string.template_new)) {
+                assertTrue("$tag ${res.getResourceEntryName(id)} 비어 있음", res.getString(id).isNotBlank())
+            }
+            val issue = res.getString(R.string.share_issue_format, 12, 2027)
+            assertTrue("$tag issue=$issue", issue.contains("12") && issue.contains("2027"))
+            // 영어가 아닌 언어는 신규 템플릿 이름이 영어와 달라야 한다 (번역 확인)
+            if (tag != "en") {
+                assertTrue("$tag 번역 확인: ${newNames.take(3)} vs ${expectedEn.values.take(7)}", newNames != expectedEn.values.take(7))
+            }
+        }
+        // 10개 언어에서 모두 렌더러에 넘길 구조화 라벨이 번역되어 들어간다
+        assertTrue(ko.getString(R.string.share_journal_label) != en.getString(R.string.share_journal_label))
+        assertTrue(ko.getString(R.string.share_stat_month_label) != en.getString(R.string.share_stat_month_label))
+    }
+
+    @Test
+    fun forbiddenTerms_zeroInAllLocaleStrings() {
+        val forbidden = listOf("토스", "Toss", "トス", "피클", "Pickle", "remove_ads", "주환진", "박나연", "hjdandy3", "010-2532")
+        val fields = R.string::class.java.declaredFields.filter { it.type == Int::class.javaPrimitiveType }
+        for (tag in listOf("en", "ko", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")) {
+            val res = ctxFor(tag).resources
+            fields.forEach { f ->
+                val value = res.getString(f.getInt(null))
+                for (word in forbidden) {
+                    assertFalse("금지어 '$word' 발견: ${f.name} [$tag] = $value", value.contains(word, ignoreCase = true))
+                }
+            }
+        }
+    }
+
+    @Test
+    fun noInAppBilling_inManifestOrBuildConfig() {
+        val manifest = java.io.File("src/main/AndroidManifest.xml")
+        assertTrue("AndroidManifest.xml 경로 확인: ${manifest.absolutePath}", manifest.isFile)
+        val manifestText = manifest.readText()
+        assertFalse("매니페스트에 BILLING 없음", manifestText.contains("BILLING", ignoreCase = true))
+        assertFalse("매니페스트에 vending 없음", manifestText.contains("com.android.vending"))
+        assertFalse("매니페스트에 remove_ads 없음", manifestText.contains("remove_ads"))
+        val gradle = java.io.File("build.gradle.kts")
+        assertTrue("app/build.gradle.kts 경로 확인: ${gradle.absolutePath}", gradle.isFile)
+        val gradleText = gradle.readText()
+        assertFalse("billing 의존성 없음", gradleText.contains("billing", ignoreCase = true))
+        assertFalse("remove_ads 없음", gradleText.contains("remove_ads"))
+    }
+
+    @Test
     fun localesConfig_listsTenSupportedLocales() {
         val parser = app.resources.getXml(R.xml.locales_config)
         val names = ArrayList<String>()

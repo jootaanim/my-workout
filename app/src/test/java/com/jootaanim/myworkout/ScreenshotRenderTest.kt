@@ -29,7 +29,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.6/ (v1.0.6 목표 탭 포함 전체 화면)
+ * 저장 위치: downloads/workout-calendar-store-v1.0.7/ (v1.0.7 감성·시네마틱 템플릿 포함 전체 화면)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -47,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.6")
+                File("/workspace/downloads/workout-calendar-store-v1.0.7")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -221,11 +221,44 @@ class ScreenshotRenderTest {
         compose.onNodeWithTag("share_preview").fetchSemanticsNode()
         capture("04_share_card.png")
 
+        // 04c 템플릿 선택 — 가로 스크롤 실시간 썸네일 목록 + 색감 토글
+        compose.onNodeWithTag("share_style_card").performScrollTo()
+        compose.waitForIdle()
+        capture("04c_share_templates.png")
+
+        // 04d 신규 템플릿(골든 아워) 적용 큰 미리보기
+        compose.onNodeWithTag("template_golden").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_preview").performScrollTo()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_preview").fetchSemanticsNode()
+        capture("04d_share_card_golden.png")
+
+        // 04e 신규 템플릿(시네마틱) + 흑백 톤
+        compose.onNodeWithTag("template_row").performScrollTo()
+        compose.waitForIdle()
+        compose.onNodeWithTag("template_cinematic").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("tone_mono").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_preview").performScrollTo()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_preview").fetchSemanticsNode()
+        capture("04e_share_card_cinematic_mono.png")
+        compose.onNodeWithTag("tone_original").performScrollTo().performClick()
+        compose.waitForIdle()
+
         // 04b 폴라로이드 템플릿 (장식 원이 카드 밖으로 삐져나오지 않는지 확인용)
+        compose.onNodeWithTag("template_row").performScrollTo()
+        compose.waitForIdle()
         compose.onNodeWithTag("template_polaroid").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("share_preview").performScrollTo()
         compose.waitForIdle()
         compose.onNodeWithTag("share_preview").fetchSemanticsNode()
         capture("04b_share_card_polaroid.png")
+        compose.onNodeWithTag("template_row").performScrollTo()
+        compose.waitForIdle()
         compose.onNodeWithTag("template_glass").performScrollTo().performClick()
         compose.waitForIdle()
 
@@ -289,10 +322,20 @@ class ScreenshotRenderTest {
         compose.waitForIdle()
         capture("06d_timelapse_list.png")
 
-        // 옵션 카드
+        // 옵션 카드 — 기간·전환 속도가 한 줄에 나란히 보이는지 (v1.0.7 레이아웃 수정)
         compose.onNodeWithTag("timelapse_options").performScrollTo()
         compose.waitForIdle()
         capture("06c_timelapse_options.png")
+
+        // 기간 칩 한 줄 전체
+        compose.onNodeWithTag("tl_range_row").performScrollTo()
+        compose.waitForIdle()
+        capture("06c2_timelapse_range.png")
+
+        // 비율·오버레이 옵션
+        compose.onNodeWithTag("tlratio_square").performScrollTo()
+        compose.waitForIdle()
+        capture("06e_timelapse_ratio_overlay.png")
 
         // 실제 렌더러로 만든 타임랩스 프레임 샘플 (날짜·D-day·체성분·운동 이모지 오버레이)
         val data = WorkoutStore(ctx).load()

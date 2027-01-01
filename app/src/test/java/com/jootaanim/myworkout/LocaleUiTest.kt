@@ -31,6 +31,9 @@ class LocaleUiTest {
     fun setUp() {
         WorkoutClock.todayOverride = LocalDate.of(2026, 12, 27)
         ctx.getSharedPreferences(WorkoutStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        // 규칙이 먼저 Activity 를 띄우므로 고정한 '오늘'(2026-12-27)로 다시 구성한다
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
     }
 
     @After

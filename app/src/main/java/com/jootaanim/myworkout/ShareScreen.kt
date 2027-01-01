@@ -6,7 +6,9 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
@@ -144,6 +148,15 @@ private fun ShareCardSection(
     val preview = remember(cardData, options, photo) {
         ShareCardRenderer.render(cardData, options, photo, scale = 0.75f)
     }
+    // 가로 스크롤 템플릿 미리보기 썸네일 — 템플릿 선택만 바뀔 때는 다시 그리지 않는다.
+    val thumbOptions = remember(options.ratio, options.tone, options.showDate, options.showTypes, options.showMemo, options.showStats, options.showBody) {
+        options.copy(template = ShareTemplate.GLASS, ratio = ShareRatio.FEED)
+    }
+    val thumbs = remember(cardData, photo, thumbOptions) {
+        ShareTemplate.entries.associateWith { t ->
+            ShareCardRenderer.render(cardData, thumbOptions.copy(template = t), photo, scale = 0.14f)
+        }
+    }
 
     Column(modifier = Modifier.fillMaxWidth().testTag("share_card_section")) {
         Column(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp)) {
@@ -215,8 +228,8 @@ private fun ShareCardSection(
             )
             Spacer(Modifier.height(14.dp))
 
-            // 비율 + 템플릿
-            TossCard(corner = 22.dp, padding = 18.dp) {
+            // 비율 + 템플릿 + 색감
+            TossCard(corner = 22.dp, padding = 18.dp, modifier = Modifier.testTag("share_style_card")) {
                 SectionLabel(res.getString(R.string.share_ratio))
                 Spacer(Modifier.height(8.dp))
                 SegmentedControl(
@@ -230,22 +243,81 @@ private fun ShareCardSection(
                 )
                 Spacer(Modifier.height(16.dp))
                 SectionLabel(res.getString(R.string.share_template))
-                Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Spacer(Modifier.height(10.dp))
+                // 템플릿 카드 — 실제 렌더링 썸네일을 가로로 훑어보고 탭 한 번으로 전환
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("template_row"),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     ShareTemplate.entries.forEach { t ->
-                        val label = when (t) {
-                            ShareTemplate.GLASS -> res.getString(R.string.template_glass)
-                            ShareTemplate.POLAROID -> res.getString(R.string.template_polaroid)
-                            ShareTemplate.BADGE -> res.getString(R.string.template_badge)
+                        val selected = options.template == t
+                        val name = res.getString(t.nameRes)
+                        Column(
+                            modifier = Modifier
+                                .width(94.dp)
+                                .testTag("template_${t.key}")
+                                .clickable { onSettingsChange(settings.copy(shareTemplate = t.key)) },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Box {
+                                Image(
+                                    bitmap = thumbs.getValue(t).asImageBitmap(),
+                                    contentDescription = name,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(4f / 5f)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(TossColors.Chip)
+                                        .border(
+                                            width = if (selected) 2.5.dp else 1.dp,
+                                            color = if (selected) TossColors.Blue else TossColors.Line,
+                                            shape = RoundedCornerShape(14.dp),
+                                        ),
+                                )
+                                if (t.isNew) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.TopStart)
+                                            .padding(6.dp)
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(TossColors.Blue)
+                                            .padding(horizontal = 5.dp, vertical = 2.dp),
+                                    ) {
+                                        Text(
+                                            text = res.getString(R.string.template_new),
+                                            color = Color.White,
+                                            fontSize = 9.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                        )
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = name,
+                                color = if (selected) TossColors.Blue else TossColors.Sub,
+                                fontSize = 10.5.sp,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                lineHeight = 13.sp,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.testTag("template_name_${t.key}"),
+                            )
                         }
-                        PillChip(
-                            text = label,
-                            selected = options.template == t,
-                            onClick = { onSettingsChange(settings.copy(shareTemplate = t.key)) },
-                            modifier = Modifier.testTag("template_${t.key}"),
-                        )
                     }
                 }
+                Spacer(Modifier.height(16.dp))
+                SectionLabel(res.getString(R.string.share_tone))
+                Spacer(Modifier.height(8.dp))
+                SegmentedControl(
+                    options = ShareTone.entries.map { it.key to res.getString(it.labelRes) },
+                    selectedKey = options.tone.key,
+                    onSelect = { onSettingsChange(settings.copy(shareTone = ShareTone.from(it).key)) },
+                    tagPrefix = "tone",
+                )
             }
             Spacer(Modifier.height(12.dp))
 

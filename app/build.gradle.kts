@@ -36,8 +36,8 @@ android {
         applicationId = "com.jootaanim.myworkout"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.0.6"
+        versionCode = 8
+        versionName = "1.0.7"
         // Google AdMob 앱 ID (초간단운동달력, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
@@ -88,7 +88,7 @@ android {
             isIncludeAndroidResources = true
             all { test ->
                 test.jvmArgs("-Xmx1024m")
-                test.maxHeapSize = "2g"
+                test.maxHeapSize = System.getenv("TEST_MAX_HEAP")?.takeIf { it.isNotBlank() } ?: "2g"
                 // 이 작업 환경(오프라인 Robolectric 캐시)에서만 적용되는 설정 — GitHub Actions 등 일반 환경에서는 건너뛴다.
                 val tmpDir = File("/workspace/tmp/jt")
                 if (tmpDir.isDirectory) test.systemProperty("java.io.tmpdir", tmpDir.absolutePath)
