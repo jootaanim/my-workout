@@ -260,6 +260,10 @@ class GoalCalculatorTest {
         assertEquals(1, p.items[2].done)
         assertNull(p.items[2].percent)
 
+        // '운동별 목표' 카드에 보여 줄 목록은 목표가 설정된 종목만 (걷기는 제외)
+        assertEquals(listOf("running", "pilates"), p.goalItems.map { it.type.id })
+        assertTrue(p.goalItems.all { it.hasGoal })
+
         // 합계는 목표가 설정된 종목만 (running 3 + pilates 3 = 6 / 4 + 3 = 7)
         assertEquals(6, p.totalDone)
         assertEquals(7, p.totalGoal)

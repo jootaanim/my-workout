@@ -75,7 +75,7 @@ class ShareSamplePhotoTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.9")
+                File("/workspace/downloads/workout-calendar-store-v1.0.10")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots-robolectric-render"),
             )

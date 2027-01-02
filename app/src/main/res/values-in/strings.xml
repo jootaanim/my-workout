@@ -148,7 +148,7 @@
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="app_version">Versi</string>
     <string name="local_only_notice">Semua tetap di perangkat ini dan tidak pernah dikirim ke server</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">Iklan di bagian bawah ditayangkan oleh Google AdMob dan ID iklan Anda dapat digunakan untuk personalisasi iklan.</string>
     <string name="alarm_notif_channel_name">Pengingat olahraga</string>
     <string name="alarm_notif_channel_desc">Pengingat untuk mencatat olahraga</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">Tentukan berapa kali kamu ingin berolahraga di periode ini, lalu progres akan muncul di sini.</string>
     <string name="goal_by_type_title">Target per olahraga</string>
     <string name="goal_set_button">Atur target</string>
-    <string name="goal_none_label">Belum ada target</string>
     <string name="goal_achieved_badge">Tercapai ✓</string>
     <string name="goal_remaining_format">Sisa %1$d</string>
     <string name="goal_setting_title">Target per olahraga</string>
     <string name="goal_setting_desc">Target %1$s · Tentukan berapa kali per olahraga (0–999)</string>
+    <string name="sheet_edit_types">Ubah</string>
+    <string name="sheet_add_type_chip">+ Tambah</string>
+    <string name="goal_by_type_empty">Belum ada olahraga dengan target</string>
     <string name="btn_share_app">Bagikan aplikasi</string>
     <string name="btn_developer_apps">Lihat aplikasi lain dari pengembang</string>
     <string name="share_app_tagline">Kalender olahraga yang sederhana dan rapi</string>

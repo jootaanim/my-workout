@@ -148,7 +148,7 @@
     <string name="privacy_policy">Chính sách bảo mật</string>
     <string name="app_version">Phiên bản</string>
     <string name="local_only_notice">Mọi thứ chỉ lưu trên thiết bị này và không bao giờ gửi lên máy chủ</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">Quảng cáo ở cuối do Google AdMob hiển thị và ID quảng cáo của bạn có thể được dùng để cá nhân hóa quảng cáo.</string>
     <string name="alarm_notif_channel_name">Nhắc nhở tập luyện</string>
     <string name="alarm_notif_channel_desc">Nhắc nhở ghi lại bài tập</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">Đặt số lần bạn muốn tập trong kỳ này và tiến độ sẽ hiện ở đây.</string>
     <string name="goal_by_type_title">Mục tiêu theo môn</string>
     <string name="goal_set_button">Đặt mục tiêu</string>
-    <string name="goal_none_label">Chưa đặt mục tiêu</string>
     <string name="goal_achieved_badge">Đạt ✓</string>
     <string name="goal_remaining_format">Còn %1$d lần</string>
     <string name="goal_setting_title">Số lần mục tiêu theo môn</string>
     <string name="goal_setting_desc">Mục tiêu %1$s · Đặt số lần cho từng môn (0–999)</string>
+    <string name="sheet_edit_types">Sửa</string>
+    <string name="sheet_add_type_chip">+ Thêm</string>
+    <string name="goal_by_type_empty">Chưa có môn nào đặt mục tiêu</string>
     <string name="btn_share_app">Chia sẻ ứng dụng</string>
     <string name="btn_developer_apps">Xem ứng dụng khác của nhà phát triển</string>
     <string name="share_app_tagline">Lịch tập luyện đơn giản và gọn gàng</string>

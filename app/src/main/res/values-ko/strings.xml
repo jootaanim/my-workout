@@ -148,7 +148,7 @@
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="app_version">버전</string>
     <string name="local_only_notice">모든 기록은 기기 내부에만 저장되며 외부 서버로 전송하지 않아요</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">하단 광고는 Google AdMob이 게재하며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다.</string>
     <string name="alarm_notif_channel_name">운동 리마인더</string>
     <string name="alarm_notif_channel_desc">운동 기록을 알려 드리는 알림</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">이 기간에 운동별로 몇 회 할지 정하면 달성률을 알려 드려요.</string>
     <string name="goal_by_type_title">운동별 목표</string>
     <string name="goal_set_button">목표 설정</string>
-    <string name="goal_none_label">목표 없음</string>
     <string name="goal_achieved_badge">달성 ✓</string>
     <string name="goal_remaining_format">%1$d회 남음</string>
     <string name="goal_setting_title">운동별 목표 횟수</string>
     <string name="goal_setting_desc">%1$s 목표 · 운동마다 몇 회 할지 정해 보세요 (0~999회)</string>
+    <string name="sheet_edit_types">편집</string>
+    <string name="sheet_add_type_chip">+ 추가</string>
+    <string name="goal_by_type_empty">아직 목표를 설정한 운동이 없어요</string>
     <string name="btn_share_app">앱 공유하기</string>
     <string name="btn_developer_apps">개발자의 다른 앱 보기</string>
     <string name="share_app_tagline">간단하고 깔끔한 운동 기록 달력</string>

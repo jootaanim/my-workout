@@ -148,7 +148,7 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Tout reste sur cet appareil et rien n\'est envoyé à un serveur</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">Les publicités en bas sont diffusées par Google AdMob et votre identifiant publicitaire peut servir à la personnalisation.</string>
     <string name="alarm_notif_channel_name">Rappels de sport</string>
     <string name="alarm_notif_channel_desc">Rappels pour noter votre sport</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">Indiquez combien de fois vous voulez vous entraîner sur cette période et votre progression s\'affichera ici.</string>
     <string name="goal_by_type_title">Objectifs par sport</string>
     <string name="goal_set_button">Définir les objectifs</string>
-    <string name="goal_none_label">Aucun objectif</string>
     <string name="goal_achieved_badge">Atteint ✓</string>
     <string name="goal_remaining_format">Encore %1$d</string>
     <string name="goal_setting_title">Objectif par sport</string>
     <string name="goal_setting_desc">Objectif %1$s · Indiquez le nombre de fois par sport (0–999)</string>
+    <string name="sheet_edit_types">Modifier</string>
+    <string name="sheet_add_type_chip">+ Ajouter</string>
+    <string name="goal_by_type_empty">Aucun sport avec objectif pour le moment</string>
     <string name="btn_share_app">Partager l\'application</string>
     <string name="btn_developer_apps">Voir les autres applications du développeur</string>
     <string name="share_app_tagline">Un calendrier de sport simple et soigné</string>

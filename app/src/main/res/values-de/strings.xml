@@ -148,7 +148,7 @@
     <string name="privacy_policy">Datenschutz</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Alles bleibt auf diesem Gerät und wird nie an einen Server gesendet</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">Die Anzeigen unten werden von Google AdMob geschaltet; deine Werbe-ID kann für die Personalisierung verwendet werden.</string>
     <string name="alarm_notif_channel_name">Trainingserinnerungen</string>
     <string name="alarm_notif_channel_desc">Erinnerungen zum Eintragen des Trainings</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">Lege fest, wie oft du in diesem Zeitraum trainieren willst – dein Fortschritt erscheint hier.</string>
     <string name="goal_by_type_title">Ziele nach Trainingsart</string>
     <string name="goal_set_button">Ziele festlegen</string>
-    <string name="goal_none_label">Kein Ziel</string>
     <string name="goal_achieved_badge">Erreicht ✓</string>
     <string name="goal_remaining_format">Noch %1$d</string>
     <string name="goal_setting_title">Ziel pro Trainingsart</string>
     <string name="goal_setting_desc">%1$s-Ziel · Lege fest, wie oft pro Trainingsart (0–999)</string>
+    <string name="sheet_edit_types">Bearbeiten</string>
+    <string name="sheet_add_type_chip">+ Hinzufügen</string>
+    <string name="goal_by_type_empty">Noch keine Trainingsart mit Ziel</string>
     <string name="btn_share_app">App teilen</string>
     <string name="btn_developer_apps">Weitere Apps des Entwicklers</string>
     <string name="share_app_tagline">Ein einfacher, übersichtlicher Trainingskalender</string>

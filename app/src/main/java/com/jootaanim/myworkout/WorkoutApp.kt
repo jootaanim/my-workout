@@ -68,6 +68,8 @@ fun WorkoutApp(store: WorkoutStore) {
     var goalUnit by remember { mutableStateOf(GoalUnit.MONTH) }
     var goalAnchor by remember { mutableStateOf(WorkoutClock.today()) }
     var showGoalSettings by remember { mutableStateOf(false) }
+    // 날짜 바텀시트의 `편집`을 누를 때마다 +1 — 설정 탭이 운동 종목 관리 카드로 스크롤하게 한다.
+    var settingsFocusTypes by remember { mutableStateOf(0) }
 
     fun updateData(new: WorkoutData) {
         data = new
@@ -126,13 +128,18 @@ fun WorkoutApp(store: WorkoutStore) {
                             onDataChange = { updateData(it) },
                             onMessage = { settingsMessage = it },
                             message = settingsMessage,
+                            focusTypesToken = settingsFocusTypes,
                         )
                     }
                 }
                 // 2) AdMob 적응형 배너 슬롯 — 로드 전·실패 시 높이 0(접힘).
                 AdBannerSlot()
                 // 3) 하단 탭바 — 본문·배너 아래 전용 줄.
-                BottomBar(current = tab, onSelect = { tab = it })
+                BottomBar(current = tab, onSelect = { next ->
+                    // 탭을 직접 옮길 때는 연동 스크롤을 다시 하지 않는다.
+                    settingsFocusTypes = 0
+                    tab = next
+                })
             }
 
             // 날짜 바텀시트 (모달 오버레이)
@@ -142,6 +149,7 @@ fun WorkoutApp(store: WorkoutStore) {
                     record = data.records[d],
                     types = visibleTypes(res, data.settings),
                     usePounds = data.settings.usePounds,
+                    customTypeCount = data.settings.customTypes.size,
                     onDismiss = { sheetDate = null },
                     onSave = { rec ->
                         val updated = data.records.toMutableMap()
@@ -153,6 +161,18 @@ fun WorkoutApp(store: WorkoutStore) {
                         shareDate = date
                         tab = AppTab.SHARE
                         sheetDate = null
+                    },
+                    onCreateType = { name, emoji, colorIndex ->
+                        val id = "c_${System.currentTimeMillis()}_${data.settings.customTypes.size}"
+                        val type = WorkoutType(id = id, name = name, emoji = emoji, colorIndex = colorIndex, builtIn = false)
+                        updateData(data.copy(settings = data.settings.copy(customTypes = data.settings.customTypes + type)))
+                        id
+                    },
+                    onOpenTypeManage = {
+                        // 날짜 시트를 닫고 설정 탭의 `운동 종목 관리` 카드로 바로 이동한다.
+                        sheetDate = null
+                        settingsFocusTypes += 1
+                        tab = AppTab.SETTINGS
                     },
                 )
             }

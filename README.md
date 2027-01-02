@@ -3,7 +3,7 @@
 쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, **월/분기/연 운동별 목표 횟수와 달성률**을 챙기고, SNS 공유용 인증샷 카드와 날짜별 사진 타임랩스 영상(무음 MP4)을 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.9` (versionCode 10)
+- 버전: `1.0.10` (versionCode 11)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
 - **무료 + 하단 Google AdMob 배너 광고 전용** (인앱 결제 없음) · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
@@ -16,6 +16,7 @@
 - 월간 달력 그리드: 날짜 셀에 그날 기록한 **운동 종목 이모지 배지**(최대 2개 + `+n`), 오늘 강조
 - 하단 **월간 운동 기록 요약 카드**: `N월 운동 기록` / `N일 완료` + 종목별 파스텔 카드(이모지·이름·`N회`)
 - 날짜 탭 → 바텀시트: 운동 종목 다중 토글, 한 줄 메모, 몸무게(`kg`/`lb`)·체지방률(`%`)·근력량(`kg`/`lb`), 저장/삭제, **이 날 인증샷 만들기**
+- **날짜 바텀시트 종목 추가·편집 (v1.0.10)**: 운동 종목 칩 맨 끝 **`+ 추가`** 칩 → 그 자리에서 이름·이모지(팔레트 28종/직접 입력)·색상을 골라 새 종목을 만들어 공용 종목 목록에 저장하고 **그 날짜 기록에 자동 선택**(시트를 닫지 않아 쓰던 메모·체성분 입력값 유지). 운동 종목 제목 줄 오른쪽의 작은 **`편집`** 글자 버튼 → 날짜 시트를 닫고 `설정 > 운동 종목 관리` 카드로 **바로 스크롤 이동**
 - 기본 운동 종목 9종: 철봉🤸 · 필라테스🧘 · 러닝🏃 · 걷기🚶 · 웨이트🏋️ · 수영🏊 · 사이클🚴 · 등산🥾 · 테니스🎾
 
 ### 2) 그래프 탭
@@ -29,7 +30,7 @@
 - **기간 단위 세그먼트**: `월` | `분기` | `연` — 지금 보고 있는 달 / 분기(Q1~Q4) / 연도를 자동 계산하고, `‹` `›` 화살표와 `이번 기간` 버튼으로 이전·다음 기간을 오갑니다.
 - **목표 설정 버튼(v1.0.6)**: 목표 탭 상단(기간 이동 줄 바로 아래, 전체 요약 카드 바로 위)에 있어 스크롤하지 않고 바로 목표 설정 바텀시트를 엽니다.
 - **전체 요약 카드**: 이번 기간 전체 달성률(`%`)과 진행률 바, `총 수행 N회` · `총 목표 M회` · `달성 K개`(목표를 설정한 운동 기준 합계). 모두 달성하면 `모두 달성 ✓` 배지.
-- **운동별 목표 카드**: 앱에 등록된 운동 종류(기본 9종 + 사용자가 추가한 종목, 숨긴 종목 제외)마다 `현재 / 목표 회`, 진행률 바, 달성률 `%`, 남은 횟수(`N회 남음`) 또는 달성 시 `달성 ✓` 배지. 목표가 없는 운동은 `목표 없음`과 수행 횟수만 표시.
+- **운동별 목표 카드 (v1.0.10)**: **목표가 설정된 운동만** 보여 줍니다(`목표 없음` 종목은 목록에서 숨김). 각 행에 `현재 / 목표 회`, 진행률 바, 달성률 `%`, 남은 횟수(`N회 남음`) 또는 달성 시 `달성 ✓` 배지. 목표가 하나도 없으면 목록 대신 짧은 빈 안내(`아직 목표를 설정한 운동이 없어요`)와 `목표 설정` 버튼을 보여 주고, 누르면 바로 목표 설정 바텀시트가 열립니다(설정 시트에는 목표 없는 종목까지 전부 나와서 정할 수 있음).
 - **목표 설정 바텀시트**: 운동마다 `−` / 숫자 직접 입력 / `+` 로 목표 횟수(`0~999`)를 정해 저장. `0` 이면 목표 없음. **월·분기·연 단위별로 각각 독립 저장**되어 `월 러닝 12회` · `분기 러닝 36회` · `연 러닝 150회`처럼 따로 쓸 수 있습니다.
 - 실제 달력 기록(`DayRecord.typeIds`)을 선택 기간(`월 1일~말일`, `분기 시작일~말일`, `1월 1일~12월 31일`)으로 집계해 `몇 회 했는지`를 계산합니다(운동한 날마다 종목 하나당 1회).
 - 목표는 기기 내부 `WorkoutSettings.goals`(SharedPreferences JSON)에만 저장되며 백업/복원 파일에도 함께 담깁니다.
@@ -60,9 +61,10 @@
 ### 5) 설정 탭
 - **앱 공유하기 · 개발자의 다른 앱 보기 (v1.0.8, 설정 탭 최상단 카드)**: `앱 공유하기` — 앱 이름·간단 소개·Play 스토어 링크(`https://play.google.com/store/apps/details?id=com.jootaanim.myworkout`)를 `Intent.ACTION_SEND`(`text/plain`) 시스템 공유 시트로 공유. `개발자의 다른 앱 보기` — `Intent.ACTION_VIEW`로 개발자 페이지(`https://jootaanim.github.io/`) 열기. 두 버튼 모두 처리할 앱이 없을 때(`ActivityNotFoundException`) 안전 처리, 10개 언어 지원
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
-- **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
+- **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제 — 날짜 바텀시트의 `편집` 버튼으로 들어오면 이 카드가 바로 보이도록 자동 스크롤
+- **간결한 설정 화면 (v1.0.10, 가이드 16번)**: 제목만으로 알 수 있는 항목(`운동 알람`·`운동 종목 관리`·`단위`·`앱 공유하기`·`개발자의 다른 앱 보기`)에는 회색 설명 부제를 넣지 않습니다. 기기 내 저장·광고 고지처럼 꼭 필요한 안내만 유지합니다
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.9`), 광고 고지
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.10`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON + 타임랩스 사진은 앱 내부 `files/timelapse_photos/`)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -72,7 +74,8 @@ app/src/main/java/com/jootaanim/myworkout/
   MainActivity.kt          진입점 (ComponentActivity + Compose)
   WorkoutApp.kt            루트 UI, 5탭 하단 내비게이션(달력·그래프·목표·인증샷·설정), 바텀시트 오버레이
   CalendarScreen.kt        달력 탭
-  DateSheet.kt             날짜 바텀시트 (종목·메모·체성분)
+  DateSheet.kt             날짜 바텀시트 (종목·메모·체성분, `+ 추가` 칩·`편집` 버튼)
+  AddTypeDialog.kt         새 운동 종목 추가 바텀시트 (설정 > 운동 종목 관리 · 날짜 시트 `+ 추가` 공용)
   GraphScreen.kt           그래프 탭 (Canvas 꺾은선 그래프 + 종목 막대)
   GoalScreen.kt            목표 탭 (월/분기/연 단위·기간 이동·전체 요약·운동별 달성률) + 목표 설정 바텀시트
   GoalCalculator.kt        목표 계산 (월/분기/연 기간 경계·기간별 종목 횟수·달성률·목표 저장)
@@ -102,7 +105,8 @@ app/src/main/res/
 app/src/test/java/com/jootaanim/myworkout/
   WorkoutCalculatorTest    집계·스트릭·그래프 통계·다음 알람 시각(요일 필터)·달력 그리드·단위
   GoalCalculatorTest       목표 기간 경계(월·분기·연)·기간별 집계·달성률(0 목표·100% 상한)·단위별 저장·요약 합계
-  GoalUiTest               목표 탭 5번째 탭·월/분기/연 화면·기간 이동·목표 설정 버튼 상단 배치(스크롤 없이 첫 화면)·목표 설정(±·직접 입력·0 삭제·999 상한)·커스텀 종목·재시작 유지
+  GoalUiTest               목표 탭 5번째 탭·월/분기/연 화면·기간 이동·목표 설정 버튼 상단 배치(스크롤 없이 첫 화면)·목표 설정(±·직접 입력·0 삭제·999 상한)·커스텀 종목·재시작 유지·v1.0.10 운동별 목표 목표 설정 종목만 표시·빈 카드 버튼
+  TypeAddEditRule16Test    v1.0.10 날짜 시트 `+ 추가` 칩 위치·인라인 종목 추가(저장·자동 선택·입력값 유지·취소)·`편집` 버튼 → 설정 운동 종목 관리 자동 스크롤·가이드 16번 설정 부제 제거
   BackupCodecTest          JSON 백업/복원 라운드트립·형식 검증·SharedPreferences
   ReminderTest             알람 예약/취소·알림 표시·권한·재부팅 재예약
   ShareCardRenderTest      Bitmap 렌더(전체 템플릿 × 2 비율), 토글·워터마크·사진, 카드 문구, 공유 Intent
@@ -142,7 +146,7 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keysto
 ```
 
 - 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
-- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.9/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `04c_share_templates.png` · `04d_share_card_golden.png` · `04e_share_card_cinematic_mono.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06c2_timelapse_range.png` · `06d_timelapse_list.png` · `06e_timelapse_ratio_overlay.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280), 그리고 `samples/` 에 신규 템플릿 합성 샘플 PNG 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.10/` 에 `01_calendar.png` · `02_date_sheet.png` · `02b_date_sheet_add_type.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `04c_share_templates.png` · `04d_share_card_golden.png` · `04e_share_card_cinematic_mono.png` · `05_settings.png` · `05b_settings_types_from_edit.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06c2_timelapse_range.png` · `06d_timelapse_list.png` · `06e_timelapse_ratio_overlay.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `07c_goal_by_type_empty.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280), 그리고 `samples/` 에 신규 템플릿 합성 샘플 PNG 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
 
 ## 개인정보
 

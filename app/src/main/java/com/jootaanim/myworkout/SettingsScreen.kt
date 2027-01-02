@@ -7,7 +7,6 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,19 +36,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
-
-private val EMOJI_CHOICES = listOf(
-    "💪", "🏃", "🚶", "🚴", "🏊", "🧘", "🤸", "🏋️", "🥾", "🎾",
-    "⚽", "🏀", "🏐", "🏓", "🏸", "⛳", "🥊", "🕺", "🧗", "⛷️",
-    "🤾", "🏇", "🤿", "🩰", "💃", "🚣", "🤼", "🏹",
-)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -57,12 +54,27 @@ fun SettingsScreen(
     onDataChange: (WorkoutData) -> Unit,
     onMessage: (String?) -> Unit,
     message: String?,
+    focusTypesToken: Int = 0,
 ) {
     val context = LocalContext.current
     val res = context.resources
     val settings = data.settings
     var showAddType by remember { mutableStateOf(false) }
     var showResetConfirm by remember { mutableStateOf(false) }
+
+    // 날짜 바텀시트의 `편집`으로 들어오면 운동 종목 관리 카드가 바로 보이도록 그 위치로 스크롤한다.
+    val scrollState = rememberScrollState()
+    val density = LocalDensity.current
+    var cardsColumnTop by remember { mutableStateOf<Int?>(null) }
+    var typesCardTop by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(focusTypesToken, cardsColumnTop, typesCardTop) {
+        val col = cardsColumnTop
+        val card = typesCardTop
+        if (focusTypesToken > 0 && col != null && card != null) {
+            val margin = with(density) { 12.dp.roundToPx() }
+            scrollState.scrollTo((col + card - margin).coerceAtLeast(0))
+        }
+    }
 
     // Android 13+ 알림 권한 요청 (스위치를 켤 때)
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { _ -> }
@@ -103,7 +115,7 @@ fun SettingsScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("settings_screen"),
+        modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).testTag("settings_screen"),
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 22.dp)) {
             Text(
@@ -117,7 +129,12 @@ fun SettingsScreen(
         }
 
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .onGloballyPositioned { coords ->
+                    if (cardsColumnTop == null) cardsColumnTop = coords.positionInParent().y.toInt()
+                }
+                .padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // ── 앱 공유 · 개발자의 다른 앱 보기 (설정 탭 최상단) ──
@@ -148,11 +165,13 @@ fun SettingsScreen(
             // ── 운동 알람 ──
             TossCard(corner = 26.dp, padding = 20.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                        Text(text = res.getString(R.string.alarm_title), color = TossColors.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.height(3.dp))
-                        Text(text = res.getString(R.string.alarm_desc), color = TossColors.Sub, fontSize = 12.sp)
-                    }
+                    Text(
+                        text = res.getString(R.string.alarm_title),
+                        color = TossColors.Text,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f).padding(end = 12.dp),
+                    )
                     TossSwitch(
                         checked = settings.alarmEnabled,
                         onCheckedChange = { on ->
@@ -272,10 +291,14 @@ fun SettingsScreen(
             }
 
             // ── 운동 종목 관리 ──
-            TossCard(corner = 26.dp, padding = 20.dp) {
+            TossCard(
+                modifier = Modifier.onGloballyPositioned { coords ->
+                    if (typesCardTop == null) typesCardTop = coords.positionInParent().y.toInt()
+                },
+                corner = 26.dp,
+                padding = 20.dp,
+            ) {
                 CardTitle(res.getString(R.string.types_manage_title))
-                Spacer(Modifier.height(4.dp))
-                Text(text = res.getString(R.string.types_manage_desc), color = TossColors.Sub, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 visibleTypes(res, settings).forEach { type ->
                     val palette = paletteFor(type.colorIndex)
@@ -329,8 +352,6 @@ fun SettingsScreen(
             // ── 단위 ──
             TossCard(corner = 26.dp, padding = 20.dp) {
                 CardTitle(res.getString(R.string.unit_title))
-                Spacer(Modifier.height(4.dp))
-                Text(text = res.getString(R.string.unit_desc), color = TossColors.Sub, fontSize = 12.sp)
                 Spacer(Modifier.height(12.dp))
                 SegmentedControl(
                     options = listOf("kg" to "kg", "lb" to "lb"),
@@ -511,127 +532,5 @@ private fun StepButton(label: String, tag: String, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(text = label, color = TossColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun AddTypeOverlay(
-    existingCount: Int,
-    onDismiss: () -> Unit,
-    onAdd: (name: String, emoji: String, colorIndex: Int) -> Unit,
-) {
-    val res = LocalContext.current.resources
-    var name by remember { mutableStateOf("") }
-    var selectedEmoji by remember { mutableStateOf("💪") }
-    var emojiInput by remember { mutableStateOf("") }
-    var colorIndex by remember { mutableStateOf(existingCount % COLOR_PALETTE_SIZE) }
-    var error by remember { mutableStateOf<String?>(null) }
-
-    Box(modifier = Modifier.fillMaxSize().testTag("add_type_dialog")) {
-        Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)).clickable { onDismiss() })
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(TossColors.Card)
-                .consumeTaps()
-                .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 24.dp),
-        ) {
-            Text(text = res.getString(R.string.add_type_title), color = TossColors.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(14.dp))
-            SectionLabel(res.getString(R.string.add_type_name))
-            Spacer(Modifier.height(6.dp))
-            TossTextField(
-                value = name,
-                onValueChange = {
-                    name = it
-                    if (error != null && it.isNotBlank()) error = null
-                },
-                hint = res.getString(R.string.add_type_name_hint),
-                modifier = Modifier.fillMaxWidth(),
-                testTag = "add_type_name",
-            )
-            Spacer(Modifier.height(14.dp))
-            SectionLabel(res.getString(R.string.add_type_emoji))
-            Spacer(Modifier.height(8.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                EMOJI_CHOICES.forEachIndexed { index, emoji ->
-                    val chosen = emojiInput.isBlank() && selectedEmoji == emoji
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (chosen) TossColors.BlueSoft else TossColors.Chip)
-                            .then(if (chosen) Modifier.border(1.5.dp, TossColors.Blue, RoundedCornerShape(12.dp)) else Modifier)
-                            .testTag("emoji_option_$index")
-                            .clickable {
-                                selectedEmoji = emoji
-                                emojiInput = ""
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(text = emoji, fontSize = 19.sp)
-                    }
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            TossTextField(
-                value = emojiInput,
-                onValueChange = { if (it.length <= 8) emojiInput = it },
-                hint = res.getString(R.string.add_type_emoji_hint),
-                modifier = Modifier.fillMaxWidth(),
-                testTag = "add_type_emoji_input",
-            )
-            Spacer(Modifier.height(14.dp))
-            SectionLabel(res.getString(R.string.add_type_color))
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (i in 0 until COLOR_PALETTE_SIZE) {
-                    val palette = paletteFor(i)
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(palette.bg)
-                            .then(if (i == colorIndex) Modifier.border(2.5.dp, palette.accent, CircleShape) else Modifier)
-                            .testTag("color_chip_$i")
-                            .clickable { colorIndex = i },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (i == colorIndex) Text(text = "✓", color = palette.accent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-            error?.let {
-                Spacer(Modifier.height(10.dp))
-                Text(text = it, color = TossColors.Red, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.testTag("add_type_error"))
-            }
-            Spacer(Modifier.height(18.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TossButton(
-                    text = res.getString(R.string.btn_cancel),
-                    onClick = onDismiss,
-                    style = ButtonStyle.SECONDARY,
-                    modifier = Modifier.weight(1f).testTag("btn_add_type_cancel"),
-                )
-                TossButton(
-                    text = res.getString(R.string.btn_add),
-                    onClick = {
-                        val trimmed = name.trim()
-                        if (trimmed.isEmpty()) {
-                            error = res.getString(R.string.type_name_required)
-                        } else {
-                            val emoji = emojiInput.trim().ifEmpty { selectedEmoji }
-                            onAdd(trimmed, emoji, colorIndex)
-                        }
-                    },
-                    style = ButtonStyle.PRIMARY,
-                    modifier = Modifier.weight(1f).testTag("btn_add_type_confirm"),
-                )
-            }
-        }
     }
 }

@@ -43,6 +43,9 @@ data class GoalProgress(
     val fraction: Float get() = if (totalGoal > 0) (totalDone.toFloat() / totalGoal.toFloat()).coerceIn(0f, 1f) else 0f
     val hasGoals: Boolean get() = goalCount > 0
     val allAchieved: Boolean get() = goalCount > 0 && achievedCount == goalCount
+
+    /** 목표가 설정된 종목만 — 목표 탭의 '운동별 목표' 카드에 보여 줄 목록(`목표 없음` 종목은 숨긴다). */
+    val goalItems: List<GoalItem> get() = items.filter { it.hasGoal }
 }
 
 /**

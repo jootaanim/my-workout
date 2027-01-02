@@ -1,10 +1,12 @@
 package com.jootaanim.myworkout
 
 import android.content.Context
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -108,16 +110,20 @@ class GoalUiTest {
         assertShown("goal_unit_quarter")
         assertShown("goal_unit_year")
         compose.onNodeWithTag("goal_period_label").assertTextContains("2026 · 12월")
-        // 목표가 없으면 달성률 대신 "—", 안내 문구, 종목별 "목표 없음"
+        // 목표가 없으면 달성률 대신 "—", 안내 문구, 운동별 목표 카드에는 빈 안내와 목표 설정 버튼만 (목표 없음 종목은 숨김)
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("—")
         assertShown("goal_empty_body")
         compose.onNodeWithTag("goal_total_done").assertTextContains("0회")
         compose.onNodeWithTag("goal_total_goal").assertTextContains("0회")
         assertShown("goal_achieved")
-        compose.onNodeWithTag("goal_none_running").assertTextContains("목표 없음")
-        assertShown("goal_row_running")
-        assertShown("goal_row_pilates")
-        assertShown("goal_row_weights")
+        assertShown("goal_by_type_empty")
+        compose.onNodeWithTag("goal_by_type_empty").assertTextContains("아직 목표를 설정한 운동이 없어요")
+        assertShown("btn_goal_set_empty")
+        compose.onNodeWithTag("btn_goal_set_empty").assertTextContains("목표 설정")
+        assertTrue("목표 없는 종목 행은 보이지 않는다", compose.onAllNodesWithTag("goal_row_running").fetchSemanticsNodes().isEmpty())
+        assertTrue("목표 없는 종목 행은 보이지 않는다", compose.onAllNodesWithTag("goal_row_pilates").fetchSemanticsNodes().isEmpty())
+        assertTrue("목표 없는 종목 행은 보이지 않는다", compose.onAllNodesWithTag("goal_row_weights").fetchSemanticsNodes().isEmpty())
+        assertTrue("목표 없음 문구는 나오지 않는다", compose.onAllNodesWithText("목표 없음").fetchSemanticsNodes().isEmpty())
         assertShown("btn_goal_set")
     }
 
@@ -167,9 +173,11 @@ class GoalUiTest {
         compose.onNodeWithTag("goal_badge_walking").assertTextContains("달성 ✓")
         compose.onNodeWithTag("goal_percent_walking").assertTextContains("100%")
         assertTrue(compose.onAllNodesWithTag("goal_remaining_walking").fetchSemanticsNodes().isEmpty())
-        // 목표 없는 종목은 수행 횟수만
-        compose.onNodeWithTag("goal_count_weights").assertTextContains("0회")
-        compose.onNodeWithTag("goal_none_weights").assertTextContains("목표 없음")
+        // 목표 없는 종목(웨이트)은 '운동별 목표' 목록에서 숨긴다
+        assertTrue(compose.onAllNodesWithTag("goal_row_weights").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag("goal_row_swimming").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag("goal_by_type_empty").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithText("목표 없음").fetchSemanticsNodes().isEmpty())
 
         // 전체 요약: 목표 설정 종목만 합산 (3+1+3=7 / 12+5+3=20 = 35%, 1개 달성)
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("35%")
@@ -191,8 +199,10 @@ class GoalUiTest {
         compose.onNodeWithTag("goal_count_running").assertTextContains("4 / 8회")
         compose.onNodeWithTag("goal_percent_running").assertTextContains("50%")
         compose.onNodeWithTag("goal_count_pilates").assertTextContains("2 / 4회")
-        // 분기에 목표가 없는 걷기는 "목표 없음"이 아니라 수행 횟수만 표시
-        compose.onNodeWithTag("goal_none_walking").assertTextContains("목표 없음")
+        // 분기에 목표가 없는 걷기는 목록에서 숨긴다
+        assertTrue(compose.onAllNodesWithTag("goal_row_walking").fetchSemanticsNodes().isEmpty())
+        assertShown("goal_row_running")
+        compose.onNodeWithTag("goal_count_running").assertTextContains("4 / 8회")
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("50%")
         compose.onNodeWithTag("goal_overall_counts").assertTextContains("6 / 12회")
 
@@ -284,10 +294,11 @@ class GoalUiTest {
         // 3+1=4 / 3+8=11 → 36%
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("36%")
 
-        // 분기 화면에선 아직 목표 없음
+        // 분기 화면에선 아직 목표 없음 → 종목 행 없이 빈 안내
         click("goal_unit_quarter")
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("—")
-        compose.onNodeWithTag("goal_none_running").assertTextContains("목표 없음")
+        assertShown("goal_by_type_empty")
+        assertTrue(compose.onAllNodesWithTag("goal_row_running").fetchSemanticsNodes().isEmpty())
         // 분기 러닝 36회를 따로 저장 → 월 목표는 그대로
         click("btn_goal_set")
         compose.onNodeWithTag("goal_input_running").performTextReplacement("36")
@@ -342,8 +353,9 @@ class GoalUiTest {
         assertTrue(!saved.containsKey("running"))
         assertEquals(999, saved["pilates"])
         assertEquals(123, saved["walking"])
-        compose.onNodeWithTag("goal_none_running").assertTextContains("목표 없음")
-        compose.onNodeWithTag("goal_count_running").assertTextContains("3회")
+        assertTrue("목표를 지운 러닝은 목록에서 빠진다", compose.onAllNodesWithTag("goal_row_running").fetchSemanticsNodes().isEmpty())
+        assertShown("goal_row_pilates")
+        assertShown("goal_row_walking")
         // 남은 목표: 필라테스 1/999, 걷기 3/123 → 4/1122 = 0.36% → 0%
         compose.onNodeWithTag("goal_overall_counts").assertTextContains("4 / 1122회")
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("0%")
@@ -357,6 +369,9 @@ class GoalUiTest {
         assertTrue(WorkoutStore(ctx).load().settings.goals.isEmpty())
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("—")
         assertShown("goal_empty_body")
+        assertShown("goal_by_type_empty")
+        assertShown("btn_goal_set_empty")
+        assertTrue(compose.onAllNodesWithTag("goal_row_pilates").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
@@ -372,17 +387,66 @@ class GoalUiTest {
             )
         )
         click("tab_goal")
-        assertShown("goal_row_c_1")
-        compose.onNodeWithTag("goal_none_c_1").assertTextContains("목표 없음")
+        assertShown("goal_by_type_empty")
+        assertTrue("목표 없는 커스텀 종목은 숨김", compose.onAllNodesWithTag("goal_row_c_1").fetchSemanticsNodes().isEmpty())
         click("btn_goal_set")
         assertShown("goal_setting_row_c_1")
         compose.onNodeWithTag("goal_input_c_1").performTextReplacement("4")
         compose.waitForIdle()
         click("goal_setting_save")
         assertEquals(mapOf("c_1" to 4), WorkoutStore(ctx).load().settings.goals[GoalUnit.MONTH])
+        assertShown("goal_row_c_1")
         compose.onNodeWithTag("goal_count_c_1").assertTextContains("2 / 4회")
         compose.onNodeWithTag("goal_percent_c_1").assertTextContains("50%")
         compose.onNodeWithTag("goal_remaining_c_1").assertTextContains("2회 남음")
         compose.onNodeWithTag("goal_overall_percent").assertTextContains("50%")
+    }
+
+    @Test
+    fun goalTab_byTypeCard_showsOnlyWorkoutsWithGoals_andEmptyCardButtonOpensSetting() {
+        // 목표가 없을 땐 빈 안내 + 목표 설정 버튼뿐, 버튼을 누르면 목표 설정 바텀시트가 열린다
+        seed(WorkoutData(records = sampleRecords()))
+        click("tab_goal")
+        assertShown("goal_by_type_empty")
+        assertShown("btn_goal_set_empty")
+        compose.onNodeWithTag("goal_by_type_empty").assertTextContains("아직 목표를 설정한 운동이 없어요")
+        compose.onAllNodesWithText("목표 없음").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_pullup").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_running").assertCountEquals(0)
+        click("btn_goal_set_empty")
+        assertShown("goal_setting_dialog")
+        // 목표 설정 시트에는 목표가 없는 종목까지 전부 나와서 목표를 정할 수 있다
+        assertShown("goal_setting_row_weights")
+        assertShown("goal_setting_row_swimming")
+        click("goal_setting_cancel")
+
+        // 월 목표: 러닝 12 · 필라테스 5 · 걷기 3 → 이 세 종목만 행이 보인다
+        seed(WorkoutData(records = sampleRecords(), settings = sampleSettings()))
+        click("tab_goal")
+        compose.onAllNodesWithTag("goal_by_type_empty").assertCountEquals(0)
+        assertShown("btn_goal_set")
+        assertShown("goal_row_running")
+        assertShown("goal_row_pilates")
+        assertShown("goal_row_walking")
+        compose.onAllNodesWithTag("goal_row_pullup").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_weights").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_swimming").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_cycling").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_hiking").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_row_tennis").assertCountEquals(0)
+        compose.onAllNodesWithText("목표 없음").assertCountEquals(0)
+        // 목표 없는 종목은 '목표 없음' 행조차 없다
+        compose.onAllNodesWithTag("goal_none_running").assertCountEquals(0)
+        compose.onAllNodesWithTag("goal_none_weights").assertCountEquals(0)
+
+        // 분기(러닝·필라테스)·연(러닝·수영)도 각각 목표가 있는 종목만
+        click("goal_unit_quarter")
+        assertShown("goal_row_running")
+        assertShown("goal_row_pilates")
+        compose.onAllNodesWithTag("goal_row_walking").assertCountEquals(0)
+        click("goal_unit_year")
+        assertShown("goal_row_running")
+        assertShown("goal_row_swimming")
+        compose.onAllNodesWithTag("goal_row_pilates").assertCountEquals(0)
     }
 }

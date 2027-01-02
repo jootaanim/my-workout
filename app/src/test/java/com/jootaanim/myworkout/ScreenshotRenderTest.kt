@@ -29,7 +29,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.9/ (v1.0.9 샘플 사진 템플릿 썸네일 포함 전체 화면)
+ * 저장 위치: downloads/workout-calendar-store-v1.0.10/ (v1.0.10 목표 필터·종목 추가·편집·규칙 16 반영 전체 화면)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -47,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.9")
+                File("/workspace/downloads/workout-calendar-store-v1.0.10")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),
@@ -201,11 +201,18 @@ class ScreenshotRenderTest {
         compose.onNodeWithTag("cal_month_label").fetchSemanticsNode()
         capture("01_calendar.png")
 
-        // 02 날짜 바텀시트 (오늘 27일 — 운동 2개 + 메모 + 체성분)
+        // 02 날짜 바텀시트 (오늘 27일 — 운동 2개 + 메모 + 체성분 + `+ 추가` 칩·`편집` 버튼)
         compose.onNodeWithTag("day_2026-12-27").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("date_sheet").fetchSemanticsNode()
         capture("02_date_sheet.png")
+        // 02b `+ 추가` 칩 → 인라인 새 운동 종목 다이얼로그
+        compose.onNodeWithTag("chip_add_type").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("add_type_dialog").fetchSemanticsNode()
+        capture("02b_date_sheet_add_type.png")
+        compose.onNodeWithTag("btn_add_type_cancel").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("btn_close_sheet").performClick()
         compose.waitForIdle()
 
@@ -267,6 +274,32 @@ class ScreenshotRenderTest {
         compose.waitForIdle()
         compose.onNodeWithTag("settings_screen").fetchSemanticsNode()
         capture("05_settings.png")
+
+        // 05b 날짜 시트의 `편집` → 설정 > 운동 종목 관리 카드로 바로 스크롤
+        compose.onNodeWithTag("tab_calendar").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("day_2026-12-27").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("btn_sheet_edit_types").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("type_row_pullup").fetchSemanticsNode()
+        capture("05b_settings_types_from_edit.png")
+    }
+
+    @Test
+    fun renderGoalByTypeFilterEmptyState() {
+        // 목표가 하나도 없을 때의 `운동별 목표` 카드 — 목표 없는 종목은 숨고 빈 안내 + 목표 설정 버튼
+        val prev = WorkoutStore(ctx).load()
+        WorkoutStore(ctx).save(prev.copy(settings = prev.settings.copy(goals = emptyMap())))
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithTag("tab_goal").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("btn_goal_set_empty").performScrollTo()
+        compose.waitForIdle()
+        compose.onNodeWithTag("goal_by_type_empty").fetchSemanticsNode()
+        compose.onNodeWithTag("btn_goal_set_empty").fetchSemanticsNode()
+        capture("07c_goal_by_type_empty.png")
     }
 
     @Test

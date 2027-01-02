@@ -45,9 +45,12 @@ fun DateSheetOverlay(
     record: DayRecord?,
     types: List<WorkoutType>,
     usePounds: Boolean,
+    customTypeCount: Int = 0,
     onDismiss: () -> Unit,
     onSave: (DayRecord?) -> Unit,
     onMakeShare: (LocalDate) -> Unit,
+    onCreateType: (name: String, emoji: String, colorIndex: Int) -> String,
+    onOpenTypeManage: () -> Unit,
 ) {
     val context = LocalContext.current
     val res = context.resources
@@ -63,6 +66,8 @@ fun DateSheetOverlay(
     var muscleText by remember(date, record) {
         mutableStateOf(record?.muscleKg?.let { Units.format(Units.toDisplay(it, usePounds)) } ?: "")
     }
+    // '+ 추가' 칩으로 여는 새 운동 종목 다이얼로그 — 시트는 그대로 두어 메모·체성분 입력값을 잃지 않는다.
+    var showAddType by remember(date) { mutableStateOf(false) }
 
     fun numericFilter(input: String): String =
         if (input.isEmpty() || input.matches(Regex("^\\d{0,3}(\\.\\d{0,2})?$"))) input else ""
@@ -110,8 +115,25 @@ fun DateSheetOverlay(
             }
             Spacer(Modifier.height(18.dp))
 
-            SectionLabel(res.getString(R.string.sheet_workout_types))
-            Spacer(Modifier.height(8.dp))
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                SectionLabel(res.getString(R.string.sheet_workout_types), modifier = Modifier.weight(1f))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .testTag("btn_sheet_edit_types")
+                        .clickable { onOpenTypeManage() }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = res.getString(R.string.sheet_edit_types),
+                        color = TossColors.Blue,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+            Spacer(Modifier.height(6.dp))
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -139,6 +161,23 @@ fun DateSheetOverlay(
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         )
                     }
+                }
+                // 운동 종목 맨 끝 — 바로 새 종목을 만들어 오늘 기록에 선택해 준다.
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(TossColors.BlueSoft)
+                        .testTag("chip_add_type")
+                        .clickable { showAddType = true }
+                        .padding(horizontal = 11.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = res.getString(R.string.sheet_add_type_chip),
+                        color = TossColors.Blue,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
             }
 
@@ -217,6 +256,19 @@ fun DateSheetOverlay(
                     modifier = Modifier.weight(1f).testTag("btn_save"),
                 )
             }
+        }
+
+        // 새 운동 종목 추가 — 날짜 바텀시트 위에 뜨고, 추가하면 이 날짜에 자동 선택된다.
+        if (showAddType) {
+            AddTypeOverlay(
+                existingCount = customTypeCount,
+                onDismiss = { showAddType = false },
+                onAdd = { name, emoji, colorIndex ->
+                    val newId = onCreateType(name, emoji, colorIndex)
+                    selected = selected + newId
+                    showAddType = false
+                },
+            )
         }
     }
 }

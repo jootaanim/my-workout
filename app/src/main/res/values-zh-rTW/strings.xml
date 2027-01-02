@@ -148,7 +148,7 @@
     <string name="privacy_policy">隱私權政策</string>
     <string name="app_version">版本</string>
     <string name="local_only_notice">所有紀錄只儲存在裝置內，不會傳送到伺服器</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">底部廣告由 Google AdMob 刊登，廣告個人化可能會使用廣告 ID。</string>
     <string name="alarm_notif_channel_name">運動提醒</string>
     <string name="alarm_notif_channel_desc">提醒記錄運動的通知</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">設定這段期間各運動項目想做的次數，就會顯示達成率。</string>
     <string name="goal_by_type_title">各運動項目目標</string>
     <string name="goal_set_button">設定目標</string>
-    <string name="goal_none_label">未設定目標</string>
     <string name="goal_achieved_badge">達成 ✓</string>
     <string name="goal_remaining_format">還差%1$d次</string>
     <string name="goal_setting_title">各運動項目目標次數</string>
     <string name="goal_setting_desc">%1$s目標・設定各運動項目想做的次數（0~999次）</string>
+    <string name="sheet_edit_types">編輯</string>
+    <string name="sheet_add_type_chip">+ 新增</string>
+    <string name="goal_by_type_empty">還沒有設定目標的運動項目</string>
     <string name="btn_share_app">分享應用程式</string>
     <string name="btn_developer_apps">查看開發者的其他應用程式</string>
     <string name="share_app_tagline">簡單清爽的運動紀錄日曆</string>

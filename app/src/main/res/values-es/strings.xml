@@ -148,7 +148,7 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="app_version">Versión</string>
     <string name="local_only_notice">Todo se queda en este dispositivo y nunca se envía a un servidor</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">Los anuncios de la parte inferior los muestra Google AdMob y tu ID de publicidad puede usarse para personalizarlos.</string>
     <string name="alarm_notif_channel_name">Recordatorios de ejercicio</string>
     <string name="alarm_notif_channel_desc">Avisos para registrar tu entrenamiento</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">Define cuántas veces quieres entrenar en este periodo y verás tu progreso aquí.</string>
     <string name="goal_by_type_title">Metas por ejercicio</string>
     <string name="goal_set_button">Fijar metas</string>
-    <string name="goal_none_label">Sin meta</string>
     <string name="goal_achieved_badge">Logrado ✓</string>
     <string name="goal_remaining_format">Faltan %1$d</string>
     <string name="goal_setting_title">Meta por ejercicio</string>
     <string name="goal_setting_desc">Meta de %1$s · Define cuántas veces por ejercicio (0–999)</string>
+    <string name="sheet_edit_types">Editar</string>
+    <string name="sheet_add_type_chip">+ Añadir</string>
+    <string name="goal_by_type_empty">Aún no hay ejercicios con meta</string>
     <string name="btn_share_app">Compartir app</string>
     <string name="btn_developer_apps">Ver otras apps del desarrollador</string>
     <string name="share_app_tagline">Un calendario de ejercicio simple y limpio</string>

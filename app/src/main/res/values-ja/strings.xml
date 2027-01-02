@@ -148,7 +148,7 @@
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="app_version">バージョン</string>
     <string name="local_only_notice">すべての記録は端末内にのみ保存され、外部サーバーには送信されません</string>
-    <string name="app_version_label">v1.0.9</string>
+    <string name="app_version_label">v1.0.10</string>
     <string name="admob_notice">画面下部の広告はGoogle AdMobが配信し、広告のパーソナライズに広告IDが使用される場合があります。</string>
     <string name="alarm_notif_channel_name">運動リマインダー</string>
     <string name="alarm_notif_channel_desc">運動記録をお知らせする通知</string>
@@ -212,11 +212,13 @@
     <string name="goal_empty_body">この期間に種目ごとに何回するか決めると、達成率がここに表示されます。</string>
     <string name="goal_by_type_title">種目別の目標</string>
     <string name="goal_set_button">目標を設定</string>
-    <string name="goal_none_label">目標なし</string>
     <string name="goal_achieved_badge">達成 ✓</string>
     <string name="goal_remaining_format">あと%1$d回</string>
     <string name="goal_setting_title">種目別の目標回数</string>
     <string name="goal_setting_desc">%1$sの目標・種目ごとに何回するか決めましょう（0〜999回）</string>
+    <string name="sheet_edit_types">編集</string>
+    <string name="sheet_add_type_chip">+ 追加</string>
+    <string name="goal_by_type_empty">まだ目標を設定した種目がありません</string>
     <string name="btn_share_app">アプリを共有</string>
     <string name="btn_developer_apps">開発者の他のアプリを見る</string>
     <string name="share_app_tagline">シンプルで見やすい運動記録カレンダー</string>

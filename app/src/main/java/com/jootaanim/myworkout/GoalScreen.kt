@@ -210,16 +210,35 @@ fun GoalScreen(
         }
         Spacer(Modifier.height(12.dp))
 
-        // ── 운동별 목표 카드 ──
+        // ── 운동별 목표 카드 — 목표를 설정한 종목만 보여 준다 ──
         TossCard(modifier = Modifier.padding(horizontal = 14.dp), corner = 26.dp, padding = 20.dp) {
             CardTitle(res.getString(R.string.goal_by_type_title))
             Spacer(Modifier.height(14.dp))
-            progress.items.forEachIndexed { index, item ->
-                GoalTypeRow(item)
-                if (index < progress.items.lastIndex) {
-                    Spacer(Modifier.height(12.dp))
-                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(TossColors.Line))
-                    Spacer(Modifier.height(12.dp))
+            val goalItems = progress.goalItems
+            if (goalItems.isEmpty()) {
+                Text(
+                    text = res.getString(R.string.goal_by_type_empty),
+                    color = TossColors.Sub,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    lineHeight = 20.sp,
+                    modifier = Modifier.fillMaxWidth().testTag("goal_by_type_empty"),
+                )
+                Spacer(Modifier.height(14.dp))
+                TossButton(
+                    text = res.getString(R.string.goal_set_button),
+                    onClick = onEditGoals,
+                    style = ButtonStyle.OUTLINE,
+                    modifier = Modifier.fillMaxWidth().testTag("btn_goal_set_empty"),
+                )
+            } else {
+                goalItems.forEachIndexed { index, item ->
+                    GoalTypeRow(item)
+                    if (index < goalItems.lastIndex) {
+                        Spacer(Modifier.height(12.dp))
+                        Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(TossColors.Line))
+                        Spacer(Modifier.height(12.dp))
+                    }
                 }
             }
         }
@@ -301,73 +320,54 @@ private fun GoalTypeRow(item: GoalItem) {
                 modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.width(8.dp))
-            if (item.hasGoal) {
-                Text(
-                    text = res.getString(R.string.goal_progress_format, item.done, item.goal),
-                    color = if (item.achieved) TossColors.Green else TossColors.Text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("goal_count_${type.id}"),
-                )
-            } else {
-                Text(
-                    text = res.getString(R.string.count_times, item.done),
-                    color = TossColors.Sub,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("goal_count_${type.id}"),
-                )
-            }
+            Text(
+                text = res.getString(R.string.goal_progress_format, item.done, item.goal),
+                color = if (item.achieved) TossColors.Green else TossColors.Text,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.testTag("goal_count_${type.id}"),
+            )
         }
         Spacer(Modifier.height(8.dp))
-        if (item.hasGoal) {
-            GoalBar(
-                fraction = item.fraction,
-                color = if (item.achieved) TossColors.Green else palette.accent,
-                height = 8.dp,
-                modifier = Modifier.fillMaxWidth().testTag("goal_bar_${type.id}"),
-            )
-            Spacer(Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (item.achieved) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(TossColors.GreenSoft)
-                            .padding(horizontal = 8.dp, vertical = 3.dp),
-                    ) {
-                        Text(
-                            text = res.getString(R.string.goal_achieved_badge),
-                            color = TossColors.Green,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.testTag("goal_badge_${type.id}"),
-                        )
-                    }
-                } else {
+        GoalBar(
+            fraction = item.fraction,
+            color = if (item.achieved) TossColors.Green else palette.accent,
+            height = 8.dp,
+            modifier = Modifier.fillMaxWidth().testTag("goal_bar_${type.id}"),
+        )
+        Spacer(Modifier.height(6.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (item.achieved) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(TossColors.GreenSoft)
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                ) {
                     Text(
-                        text = res.getString(R.string.goal_remaining_format, item.remaining),
-                        color = TossColors.Sub,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.testTag("goal_remaining_${type.id}"),
+                        text = res.getString(R.string.goal_achieved_badge),
+                        color = TossColors.Green,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.testTag("goal_badge_${type.id}"),
                     )
                 }
-                Spacer(Modifier.weight(1f))
+            } else {
                 Text(
-                    text = "${item.percent ?: 0}%",
+                    text = res.getString(R.string.goal_remaining_format, item.remaining),
                     color = TossColors.Sub,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.testTag("goal_percent_${type.id}"),
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.testTag("goal_remaining_${type.id}"),
                 )
             }
-        } else {
+            Spacer(Modifier.weight(1f))
             Text(
-                text = res.getString(R.string.goal_none_label),
-                color = TossColors.Muted,
+                text = "${item.percent ?: 0}%",
+                color = TossColors.Sub,
                 fontSize = 12.sp,
-                modifier = Modifier.testTag("goal_none_${type.id}"),
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.testTag("goal_percent_${type.id}"),
             )
         }
     }

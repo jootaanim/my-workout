@@ -107,9 +107,40 @@ class LocaleSwitchTest {
             assertTrue("연 이름 [$tag]", res.getString(R.string.goal_period_year_format, 2026).contains("2026"))
             assertTrue("설정 설명 [$tag]", res.getString(R.string.goal_setting_desc, expectedMonths[tag]).contains(expectedMonths[tag]!!))
             assertTrue("달성 배지 [$tag]", res.getString(R.string.goal_achieved_badge).isNotBlank())
-            assertTrue("목표 없음 [$tag]", res.getString(R.string.goal_none_label).isNotBlank())
+            assertTrue("빈 목록 안내 [$tag]", res.getString(R.string.goal_by_type_empty).isNotBlank())
             assertTrue("빈 안내 [$tag]", res.getString(R.string.goal_empty_body).isNotBlank())
         }
+    }
+
+    @Test
+    fun dateSheetTypeAddStrings_areLocalizedForAllTenLanguages() {
+        val english = ctxFor("en").resources
+        assertEquals("Edit", english.getString(R.string.sheet_edit_types))
+        assertEquals("+ Add", english.getString(R.string.sheet_add_type_chip))
+        assertEquals("편집", ctxFor("ko").resources.getString(R.string.sheet_edit_types))
+        assertEquals("+ 추가", ctxFor("ko").resources.getString(R.string.sheet_add_type_chip))
+        assertEquals("編集", ctxFor("ja").resources.getString(R.string.sheet_edit_types))
+        assertEquals("+ 追加", ctxFor("ja").resources.getString(R.string.sheet_add_type_chip))
+        for (tag in listOf("en", "ko", "ja", "zh-TW", "es", "pt-BR", "de", "fr", "id", "vi")) {
+            val res = ctxFor(tag).resources
+            listOf(R.string.sheet_edit_types, R.string.sheet_add_type_chip, R.string.goal_by_type_empty).forEach { id ->
+                val value = res.getString(id)
+                assertTrue("빈 문자열 ${res.getResourceEntryName(id)} [$tag]", value.isNotBlank())
+                assertTrue("금지어 없음 [$tag]", !value.contains("토스") && !value.contains("Toss") && !value.contains("피클") && !value.contains("Pickle"))
+                if (tag != "en") {
+                    assertTrue(
+                        "번역 확인 ${res.getResourceEntryName(id)} [$tag]: $value",
+                        value != english.getString(id),
+                    )
+                }
+            }
+            assertTrue("+ 기호 유지 [$tag]", res.getString(R.string.sheet_add_type_chip).contains("+"))
+        }
+        // 더 이상 보여 주지 않는 '목표 없음' 문구는 리소스에서도 제거됐다
+        assertTrue(
+            "goal_none_label 제거",
+            R.string::class.java.declaredFields.none { it.name == "goal_none_label" },
+        )
     }
 
     @Test
