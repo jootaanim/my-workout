@@ -29,7 +29,7 @@ import java.time.LocalDate
 
 /**
  * Robolectric API 35 · 1080×1920(xhdpi 360×640dp) 환경에서 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * 저장 위치: downloads/workout-calendar-store-v1.0.7/ (v1.0.7 감성·시네마틱 템플릿 포함 전체 화면)
+ * 저장 위치: downloads/workout-calendar-store-v1.0.9/ (v1.0.9 샘플 사진 템플릿 썸네일 포함 전체 화면)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -47,7 +47,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/workout-calendar-store-v1.0.7")
+                File("/workspace/downloads/workout-calendar-store-v1.0.9")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 // CI 등 /workspace 가 없는 환경에서는 빌드 폴더에 저장한다
                 File("build/screenshots-robolectric-render"),

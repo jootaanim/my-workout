@@ -148,7 +148,7 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Tout reste sur cet appareil et rien n\'est envoyé à un serveur</string>
-    <string name="app_version_label">v1.0.8</string>
+    <string name="app_version_label">v1.0.9</string>
     <string name="admob_notice">Les publicités en bas sont diffusées par Google AdMob et votre identifiant publicitaire peut servir à la personnalisation.</string>
     <string name="alarm_notif_channel_name">Rappels de sport</string>
     <string name="alarm_notif_channel_desc">Rappels pour noter votre sport</string>

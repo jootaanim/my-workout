@@ -148,7 +148,7 @@
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="app_version">バージョン</string>
     <string name="local_only_notice">すべての記録は端末内にのみ保存され、外部サーバーには送信されません</string>
-    <string name="app_version_label">v1.0.8</string>
+    <string name="app_version_label">v1.0.9</string>
     <string name="admob_notice">画面下部の広告はGoogle AdMobが配信し、広告のパーソナライズに広告IDが使用される場合があります。</string>
     <string name="alarm_notif_channel_name">運動リマインダー</string>
     <string name="alarm_notif_channel_desc">運動記録をお知らせする通知</string>

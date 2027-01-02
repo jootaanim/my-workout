@@ -135,6 +135,23 @@ object ShareExport {
         }
     }
 
+    /**
+     * 템플릿 미리보기용 번들 샘플 사진(실내에서 덤벨을 들고 서서 운동하는 여성 사진).
+     * 사용자가 아직 자기 사진을 고르지 않았을 때 템플릿 썸네일 10종 모두에 넣어 보여 준다.
+     * res/drawable-nodpi 에 가볍게 리사이즈한 JPEG(600×751, 약 58KB)로 들어 있다.
+     */
+    fun loadSamplePhoto(context: Context): Bitmap? {
+        return try {
+            BitmapFactory.decodeResource(
+                context.resources,
+                R.drawable.share_sample_photo,
+                BitmapFactory.Options().apply { inScaled = false },
+            )
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     /** Photo Picker 결과 URI → Bitmap (긴 변 maxSide 이하로 샘플링). */
     fun loadBitmapFromUri(context: Context, uri: Uri, maxSide: Int = 2048): Bitmap? {
         return try {

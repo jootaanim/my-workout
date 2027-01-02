@@ -26,7 +26,37 @@ data class ShareCardOptions(
     val showStats: Boolean = true,
     val showBody: Boolean = false,
     val tone: ShareTone = ShareTone.ORIGINAL,
+    // 사진 세로 크롭 기준 — 0.5f 는 가운데(기본), 0f 는 맨 위 정렬. 템플릿 썸네일 샘플 사진처럼
+    // 얼굴이 위쪽에 있는 인물 사진은 0.2f 정도로 위를 살려 잘라 얼굴이 잘리지 않게 한다.
+    val photoFocusY: Float = 0.5f,
 )
+
+/**
+ * 사진을 대상 영역 비율([destRatio] = 너비/높이)에 꽉 채우는(cover) 원본 크롭 영역.
+ * 가로는 가운데, 세로는 [focusY](0 = 맨 위, 0.5 = 가운데, 1 = 맨 아래) 기준으로 잘라낸다.
+ * 얼굴이 위쪽에 있는 인물 사진을 스위스 그리드·에디토리얼처럼 가로로 넓은 사진 영역에 넣을 때
+ * 기본 가운데 크롭으로는 이마·머리가 잘리므로 [focusY]를 낮춰 얼굴을 살린다.
+ */
+internal fun coverCropRect(pw: Float, ph: Float, destRatio: Float, focusY: Float = 0.5f): android.graphics.Rect {
+    val srcW: Float
+    val srcH: Float
+    if (pw / ph > destRatio) {
+        srcH = ph
+        srcW = ph * destRatio
+    } else {
+        srcW = pw
+        srcH = pw / destRatio
+    }
+    val maxTop = (ph - srcH).coerceAtLeast(0f)
+    val srcTop = maxTop * focusY.coerceIn(0f, 1f)
+    val srcBottom = (srcTop + srcH).coerceAtMost(ph)
+    return android.graphics.Rect(
+        Math.floor(((pw - srcW) / 2f).toDouble()).toInt(),
+        Math.floor(srcTop.toDouble()).toInt(),
+        Math.ceil(((pw + srcW) / 2f).toDouble()).toInt(),
+        Math.ceil(srcBottom.toDouble()).toInt(),
+    )
+}
 
 /**
  * 인증샷 이미지 렌더러 — Android Canvas 로 1080×1350(피드) / 1080×1920(스토리) 비트맵을 그린다.
@@ -393,25 +423,10 @@ object ShareCardRenderer {
 
     private fun drawCoverPhoto(
         canvas: Canvas, photo: Bitmap, left: Float, top: Float, width: Float, height: Float,
-        radius: Float = 0f, filter: ColorFilter? = null,
+        radius: Float = 0f, filter: ColorFilter? = null, focusY: Float = 0.5f,
     ) {
-        val pw = photo.width.toFloat()
-        val ph = photo.height.toFloat()
-        val destRatio = width / height
-        val srcW: Float
-        val srcH: Float
-        if (pw / ph > destRatio) {
-            srcH = ph
-            srcW = ph * destRatio
-        } else {
-            srcW = pw
-            srcH = pw / destRatio
-        }
-        val src = android.graphics.Rect(
-            Math.floor(((pw - srcW) / 2f).toDouble()).toInt(),
-            Math.floor(((ph - srcH) / 2f).toDouble()).toInt(),
-            Math.ceil(((pw + srcW) / 2f).toDouble()).toInt(),
-            Math.ceil(((ph + srcH) / 2f).toDouble()).toInt(),
+        val src = coverCropRect(
+            photo.width.toFloat(), photo.height.toFloat(), width / height, focusY,
         )
         val dst = RectF(left, top, left + width, top + height)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { colorFilter = filter }
@@ -424,9 +439,12 @@ object ShareCardRenderer {
         canvas.restore()
     }
 
-    private fun drawBackgroundFor(canvas: Canvas, width: Int, height: Int, u: Float, photo: Bitmap?, tone: ShareTone = ShareTone.ORIGINAL) {
+    private fun drawBackgroundFor(
+        canvas: Canvas, width: Int, height: Int, u: Float, photo: Bitmap?, tone: ShareTone = ShareTone.ORIGINAL,
+        focusY: Float = 0.5f,
+    ) {
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, width.toFloat(), height.toFloat(), filter = effectFilter(tone))
+            drawCoverPhoto(canvas, photo, 0f, 0f, width.toFloat(), height.toFloat(), filter = effectFilter(tone), focusY = focusY)
         } else {
             drawGradientBackground(canvas, width, height, u, tone)
         }
@@ -497,7 +515,7 @@ object ShareCardRenderer {
 
     private fun drawGlass(canvas: Canvas, w: Int, h: Int, u: Float, data: ShareCardData, options: ShareCardOptions, photo: Bitmap?) {
         val hasPhoto = photo != null
-        drawBackgroundFor(canvas, w, h, u, photo, options.tone)
+        drawBackgroundFor(canvas, w, h, u, photo, options.tone, options.photoFocusY)
 
         // 사진 위 가독성을 위한 하단 스크림
         if (hasPhoto) {
@@ -586,7 +604,7 @@ object ShareCardRenderer {
         val photoTop = frameTop + framePad
         val photoRect = RectF(photoLeft, photoTop, photoLeft + photoSide, photoTop + photoSide)
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, photoLeft, photoTop, photoSide, photoSide, radius = 10f * u, filter = effectFilter(options.tone))
+            drawCoverPhoto(canvas, photo, photoLeft, photoTop, photoSide, photoSide, radius = 10f * u, filter = effectFilter(options.tone), focusY = options.photoFocusY)
         } else {
             val grad = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = LinearGradient(
@@ -621,7 +639,7 @@ object ShareCardRenderer {
 
     private fun drawBadge(canvas: Canvas, w: Int, h: Int, u: Float, data: ShareCardData, options: ShareCardOptions, photo: Bitmap?) {
         val hasPhoto = photo != null
-        drawBackgroundFor(canvas, w, h, u, photo, options.tone)
+        drawBackgroundFor(canvas, w, h, u, photo, options.tone, options.photoFocusY)
 
         // 상단 토스 블루 뱃지 (날짜)
         val pillText = if (options.showDate && data.dateLabel.isNotBlank()) data.dateLabel else data.watermark
@@ -669,7 +687,7 @@ object ShareCardRenderer {
         val hf = h.toFloat()
         val hasPhoto = photo != null
         if (hasPhoto) {
-            drawCoverPhoto(canvas, photo!!, 0f, 0f, wf, hf, filter = effectFilter(options.tone, cinematicGrade()))
+            drawCoverPhoto(canvas, photo!!, 0f, 0f, wf, hf, filter = effectFilter(options.tone, cinematicGrade()), focusY = options.photoFocusY)
         } else {
             val filter = effectFilter(options.tone)
             verticalGradient(canvas, 0f, 0f, wf, hf, intArrayOf(0xFF0A111A.toInt(), 0xFF1B2A3A.toInt(), 0xFF0D141C.toInt()), floatArrayOf(0f, 0.55f, 1f), filter)
@@ -778,7 +796,7 @@ object ShareCardRenderer {
         val wf = w.toFloat()
         val hf = h.toFloat()
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, filmGrade()))
+            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, filmGrade()), focusY = options.photoFocusY)
         } else {
             verticalGradient(
                 canvas, 0f, 0f, wf, hf,
@@ -969,7 +987,7 @@ object ShareCardRenderer {
 
         // ── 상단 사진 ──
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, wf, photoH, filter = effectFilter(options.tone, editorialGrade()))
+            drawCoverPhoto(canvas, photo, 0f, 0f, wf, photoH, filter = effectFilter(options.tone, editorialGrade()), focusY = options.photoFocusY)
         } else {
             verticalGradient(canvas, 0f, 0f, wf, photoH, intArrayOf(0xFF6F6353.toInt(), 0xFFB9A78F.toInt(), 0xFFD9CBB6.toInt()), floatArrayOf(0f, 0.6f, 1f), effectFilter(options.tone))
         }
@@ -1075,7 +1093,7 @@ object ShareCardRenderer {
         val wf = w.toFloat()
         val hf = h.toFloat()
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, frostGrade()))
+            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, frostGrade()), focusY = options.photoFocusY)
         } else {
             verticalGradient(canvas, 0f, 0f, wf, hf, intArrayOf(0xFF1E2A44.toInt(), 0xFF3B4E80.toInt(), 0xFF6D7FB5.toInt()), null, effectFilter(options.tone))
         }
@@ -1213,7 +1231,7 @@ object ShareCardRenderer {
         val margin = 44f * u
         val photoH = hf * 0.56f
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, wf, photoH, filter = effectFilter(options.tone, warmGrade(0.94f, 1.0f, 1.0f, 1.0f, 0f)))
+            drawCoverPhoto(canvas, photo, 0f, 0f, wf, photoH, filter = effectFilter(options.tone, warmGrade(0.94f, 1.0f, 1.0f, 1.0f, 0f)), focusY = options.photoFocusY)
         } else {
             verticalGradient(canvas, 0f, 0f, wf, photoH, intArrayOf(0xFF202830.toInt(), 0xFF4E5D6C.toInt(), 0xFF9AA7B2.toInt()), null, effectFilter(options.tone))
         }
@@ -1352,7 +1370,7 @@ object ShareCardRenderer {
         val wf = w.toFloat()
         val hf = h.toFloat()
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, moodGrade()))
+            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, moodGrade()), focusY = options.photoFocusY)
         } else {
             verticalGradient(
                 canvas, 0f, 0f, wf, hf,
@@ -1454,7 +1472,7 @@ object ShareCardRenderer {
         val wf = w.toFloat()
         val hf = h.toFloat()
         if (photo != null) {
-            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, goldenGrade()))
+            drawCoverPhoto(canvas, photo, 0f, 0f, wf, hf, filter = effectFilter(options.tone, goldenGrade()), focusY = options.photoFocusY)
         } else {
             verticalGradient(
                 canvas, 0f, 0f, wf, hf,

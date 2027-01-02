@@ -27,11 +27,22 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 
 /** Robolectric 같은 테스트 환경인지 — 테스트에서는 광고 SDK를 초기화하지 않는다. */
 internal fun isAdTestEnvironment(): Boolean =
     Build.FINGERPRINT.contains("robolectric", ignoreCase = true) ||
         Build.MODEL.contains("robolectric", ignoreCase = true)
+
+/**
+ * 가이드 13번 — 18세 이상 성인 광고 제외.
+ * 전역 RequestConfiguration 의 최대 콘텐츠 등급을 전체이용가(G)로 고정해 성인·도박·주류·선정적 광고가
+ * 요청되지 않게 한다. MobileAds.initialize(...) 호출 **직전에** 반드시 적용한다.
+ */
+internal fun gRatedRequestConfiguration(): RequestConfiguration =
+    RequestConfiguration.Builder()
+        .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+        .build()
 
 /** 테스트 전용 훅 — 배너가 로드된 상태를 흉내 내 레이아웃(비겹침)을 검증한다. 실제 앱에서는 항상 false. */
 internal object AdBannerTestOverride {
@@ -62,6 +73,8 @@ fun AdBannerSlot(modifier: Modifier = Modifier) {
         val skip = isAdTestEnvironment() || AdBannerTestOverride.forceLoaded
         if (!skip) {
             try {
+                // 가이드 13번 — MobileAds.initialize 직전에 성인 광고 제외(G 등급 전용) 전역 설정을 먼저 적용한다.
+                MobileAds.setRequestConfiguration(gRatedRequestConfiguration())
                 MobileAds.initialize(context.applicationContext) {}
                 val widthDp = context.resources.configuration.screenWidthDp
                 val view = AdView(context).apply {

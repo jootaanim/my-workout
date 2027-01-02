@@ -148,7 +148,7 @@
     <string name="privacy_policy">Chính sách bảo mật</string>
     <string name="app_version">Phiên bản</string>
     <string name="local_only_notice">Mọi thứ chỉ lưu trên thiết bị này và không bao giờ gửi lên máy chủ</string>
-    <string name="app_version_label">v1.0.8</string>
+    <string name="app_version_label">v1.0.9</string>
     <string name="admob_notice">Quảng cáo ở cuối do Google AdMob hiển thị và ID quảng cáo của bạn có thể được dùng để cá nhân hóa quảng cáo.</string>
     <string name="alarm_notif_channel_name">Nhắc nhở tập luyện</string>
     <string name="alarm_notif_channel_desc">Nhắc nhở ghi lại bài tập</string>

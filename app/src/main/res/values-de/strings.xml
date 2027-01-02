@@ -148,7 +148,7 @@
     <string name="privacy_policy">Datenschutz</string>
     <string name="app_version">Version</string>
     <string name="local_only_notice">Alles bleibt auf diesem Gerät und wird nie an einen Server gesendet</string>
-    <string name="app_version_label">v1.0.8</string>
+    <string name="app_version_label">v1.0.9</string>
     <string name="admob_notice">Die Anzeigen unten werden von Google AdMob geschaltet; deine Werbe-ID kann für die Personalisierung verwendet werden.</string>
     <string name="alarm_notif_channel_name">Trainingserinnerungen</string>
     <string name="alarm_notif_channel_desc">Erinnerungen zum Eintragen des Trainings</string>

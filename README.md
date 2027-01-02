@@ -3,7 +3,7 @@
 쉽고 깔끔한 **운동 기록 달력** 안드로이드 앱입니다. 날짜를 눌러 운동 종목·한 줄 메모·체성분(몸무게·체지방률·근력량)을 기록하고, 그래프로 변화를 확인하고, **월/분기/연 운동별 목표 횟수와 달성률**을 챙기고, SNS 공유용 인증샷 카드와 날짜별 사진 타임랩스 영상(무음 MP4)을 만들어 갤러리에 저장하거나 공유할 수 있습니다.
 
 - 패키지명: `com.jootaanim.myworkout`
-- 버전: `1.0.8` (versionCode 9)
+- 버전: `1.0.9` (versionCode 10)
 - minSdk 26 / targetSdk 36 · Kotlin 2.1.21 · Jetpack Compose (BOM 2025.06.00) · Material 3
 - **무료 + 하단 Google AdMob 배너 광고 전용** (인앱 결제 없음) · 계정 없음 · 모든 기록은 기기 내부에만 저장 (광고 게재용 `INTERNET`·`ACCESS_NETWORK_STATE`·`AD_ID` 권한만 사용)
 - 10개 언어 지원: 한국어, 영어(기본), 일본어, 중국어 번체, 스페인어, 포르투갈어(브라질), 독일어, 프랑스어, 인도네시아어, 베트남어 (+ 그 외 언어는 영어 폴백)
@@ -42,6 +42,7 @@
 - 비율: 피드 `4:5 (1080×1350)` / 스토리 `9:16 (1080×1920)`
 - **템플릿 10종 (v1.0.7)**: 기본 3종 **글래스 오버레이** / **폴라로이드 프레임** / **미니멀 뱃지** + 감성·시네마틱·디자이너급 7종 **시네마틱 레터박스** · **아날로그 필름** · **에디토리얼 매거진** · **프로스트 글래스** · **스위스 그리드** · **소프트 무드 페이드** · **골든 아워**
 - **템플릿 선택 UI (v1.0.7)**: 실제 렌더링한 **가로 스크롤 썸네일 카드**(신규 7종은 `NEW` 배지)를 한눈에 비교하고 탭 한 번으로 전환 · 마지막 선택은 `WorkoutSettings.shareTemplate`(SharedPreferences)에 저장되어 다음 인증샷에도 유지
+- **템플릿 썸네일 샘플 사진 (v1.0.9)**: 사용자가 아직 자기 사진을 고르지 않았으면 **템플릿 10종 썸네일 모두**에 번들 샘플 사진(`res/drawable-nodpi/share_sample_photo.jpg` — 실내에서 덤벨을 들고 서서 운동하는 여성, 600×751 JPEG 약 58KB)을 넣어 보여 줍니다. 인물 사진의 얼굴이 가로로 넓은 사진 영역(스위스 그리드·에디토리얼)에서도 잘리지 않도록 썸네일은 세로 크롭을 위로 당겨(`photoFocusY = 0.2`) 그립니다. 사진을 고르면 그 사진을 기존과 같은 가운데 크롭(0.5)으로 사용합니다(큰 미리보기는 사진을 고르기 전까지 기존처럼 파란 그라디언트 카드).
 - **색감(톤) 토글 (v1.0.7)**: `원본` / `시네마틱` / `흑백` — 사진·배경(사진 없는 카드 포함)에 ColorMatrix 색보정 적용, `WorkoutSettings.shareTone`에 저장
 - 템플릿별 고유 연출: 시네마틱 레터박스(2.39:1 풍 상하 검은 바·필름 그레인·비네팅·트래킹 자막·좌하단 씬/요일 마커) · 아날로그 필름(따뜻한 필름 톤·라이트 릭·프레임 라인·앰버 도트 날짜 스탬프 `'26 12 27`) · 에디토리얼 매거진(세리프 마스트헤드·`ISSUE`·우측 세로 인덱스 바·헤어라인·3열 스탯 그리드) · 프로스트 글래스(반투명 유리 카드·얇은 화이트 보더·큰 숫자 타이포·운동 칩) · 스위스 그리드(십자·그리드 가이드라인·크롭 마크·고대비 숫자 지표·포인트 컬러) · 소프트 무드 페이드(상하 딥차콜/슬레이트 그라데이션·중앙 정렬 타이포·디바이더) · 골든 아워(햇살 플레어·웜 골드 색보정·좌하단 세리프 타이포)
 - 표시 정보 토글: 날짜 · 운동 종목 · 메모 · 이번 달 운동일·연속 스트릭 · 체성분(기본 **OFF**)
@@ -61,7 +62,7 @@
 - **운동 알람**: ON/OFF, 시각(기본 `07:00`), 요일 선택(월~일), 알림 제목·문구 변경, `AlarmManager` + `POST_NOTIFICATIONS`(Android 13+ 런타임 요청) + `RECEIVE_BOOT_COMPLETED`, 채널 `workout_reminder`
 - **운동 종목 관리**: 기본 종목 숨김/커스텀 종목 추가(이름 + 이모지 팔레트/직접 입력 + 색상), 삭제
 - **단위**: `kg` / `lb`
-- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.8`), 광고 고지
+- **오프라인 백업/복원(JSON)**, **전체 기록 초기화**, 개인정보처리방침 링크, 버전 표시(`v1.0.9`), 광고 고지
 - 모든 데이터는 기기 내부(`SharedPreferences` JSON + 타임랩스 사진은 앱 내부 `files/timelapse_photos/`)에만 저장 — 외부 서버 전송 0건
 
 ## 프로젝트 구조
@@ -92,7 +93,7 @@ app/src/main/java/com/jootaanim/myworkout/
   WorkoutCalculator.kt     월간 집계·스트릭·기간 필터·지표 통계·다음 알람 시각
   WorkoutReminder.kt       알람 예약/수신/부팅 재예약, 알림 채널
   AppLocale.kt             로케일별 날짜·요일 포맷 (리소스 패턴)
-  AdBanner.kt              하단 Google AdMob 배너 슬롯 (Compose AndroidView + 생명주기 처리)
+  AdBanner.kt              하단 Google AdMob 배너 슬롯 (Compose AndroidView + 생명주기 처리, initialize 직전 G 등급 전용 RequestConfiguration 적용)
   Theme.kt / Ui.kt         파란 팔레트·공용 컴포넌트
 app/src/main/res/
   values*/strings.xml      10개 언어 문자열 (en 기본 + ko·ja·zh-TW·es·pt-BR·de·fr·in·vi)
@@ -107,6 +108,8 @@ app/src/test/java/com/jootaanim/myworkout/
   ShareCardRenderTest      Bitmap 렌더(전체 템플릿 × 2 비율), 토글·워터마크·사진, 카드 문구, 공유 Intent
   ShareTemplateDesignTest  v1.0.7 신규 7종 템플릿 렌더 품질·서로 구분·토글/워터마크·색감(원본/시네마틱/흑백)·빈 데이터/긴 운동명 안전 렌더·선택/톤 영속 저장·샘플 합성 이미지 저장
   ShareTemplateUiTest      템플릿 가로 썸네일 카드 10종·NEW 배지·신규 템플릿 선택/저장/재시작 유지·색감 토글
+  ShareSamplePhotoTest     v1.0.9 템플릿 썸네일 샘플 사진(가벼운 JPEG 번들·10종 렌더·얼굴 크롭 유지·사용자 사진 선택 시 전환)
+  AdContentRatingRule13Test 가이드 13번 — MAX_AD_CONTENT_RATING_G 설정이 MobileAds.initialize 직전에 적용되는지 검증
   TimelapseLayoutTest      타임랩스 기간·전환 속도 한 줄 레이아웃(ko/en/de, 360dp·412dp) 검증
   TimelapseTest            타임랩스 사진 보관소·기간 필터·프레임/오버레이 렌더·인코딩 계획/루프·저장/공유·설정
   TimelapseUiTest          타임랩스 서브 탭 UI 흐름(빈 상태·사진 선택/삭제·날짜 이동·옵션 저장·슬라이더)
@@ -139,13 +142,14 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/workout-calendar-keystore/keysto
 ```
 
 - 서명 키: `downloads/workout-calendar-keystore/workout-calendar-upload.jks` (alias `workout-calendar-upload`, SHA-256 `F0:DF:F1:E7:45:92:3C:2B:3F:6F:DB:EE:F9:4E:74:48:76:64:F0:E3:76:EB:D5:9E:70:87:56:42:7C:0C:2F:7E`) — **저장소에 커밋하지 않습니다.** (`*.jks`, `keystore.properties` 는 `.gitignore` 제외)
-- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.7/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `04c_share_templates.png` · `04d_share_card_golden.png` · `04e_share_card_cinematic_mono.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06c2_timelapse_range.png` · `06d_timelapse_list.png` · `06e_timelapse_ratio_overlay.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280), 그리고 `samples/` 에 신규 템플릿 합성 샘플 PNG 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
+- 스크린샷 렌더: `ScreenshotRenderTest` 가 `downloads/workout-calendar-store-v1.0.9/` 에 `01_calendar.png` · `02_date_sheet.png` · `03_graph.png` · `04_share_card.png` · `04b_share_card_polaroid.png` · `04c_share_templates.png` · `04d_share_card_golden.png` · `04e_share_card_cinematic_mono.png` · `05_settings.png` · `06_timelapse_top.png` · `06b_timelapse_preview.png` · `06c_timelapse_options.png` · `06c2_timelapse_range.png` · `06d_timelapse_list.png` · `06e_timelapse_ratio_overlay.png` · `07_goal_month.png` · `07b_goal_month_list.png` · `08_goal_quarter.png` · `09_goal_year.png` · `10_goal_setting.png` (1080×1920) 와 `timelapse_frame.png` (720×720) · `timelapse_frame_story.png` (720×1280), 그리고 `samples/` 에 신규 템플릿 합성 샘플 PNG 를 저장합니다. (`SCREENSHOT_OUT_DIR` 환경변수로 위치 변경 가능, `/workspace/downloads` 가 없는 CI 에서는 `app/build/screenshots-robolectric-render/` 에 저장)
 
 ## 개인정보
 
 - 개발자 수집하는 개인정보 없음 · 계정 없음 · 분석 SDK 없음 · 인앱 결제 없음 · 하단 배너 광고는 **Google AdMob**이 게재(광고 ID·대략적 위치·앱 상호작용·진단 정보 처리 가능)
 - 권한: `POST_NOTIFICATIONS`(Android 13+), `RECEIVE_BOOT_COMPLETED`, `WRITE_EXTERNAL_STORAGE`(Android 9 이하만, 인증샷·타임랩스 영상 갤러리 저장용), `INTERNET` · `ACCESS_NETWORK_STATE` · `com.google.android.gms.permission.AD_ID`(AdMob 배너). 카메라·마이크·사진 보관함 권한은 요청하지 않습니다(사진 선택은 Photo Picker, “지금 찍기”는 시스템 카메라 앱 호출)
 - AdMob 앱 ID `ca-app-pub-4656291081553950~5848528249` · 배너 단위 `banner_main` `ca-app-pub-4656291081553950/5656956551` (디버그 빌드는 Google 공식 테스트 ID)
+- **성인 광고 제외 (v1.0.9, 가이드 13번)**: `MobileAds.initialize(...)` 직전에 전역 `RequestConfiguration`으로 `setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)`를 적용해 18세 이상·성인·도박·주류·선정적 광고가 요청되지 않게 합니다(`gRatedRequestConfiguration()`).
 - 자세한 내용: https://jootaanim.github.io/my-workout/privacy-policy.html
 
 ## 라이선스

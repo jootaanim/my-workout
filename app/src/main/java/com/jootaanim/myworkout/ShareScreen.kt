@@ -51,6 +51,26 @@ enum class ShareSubTab(val key: String) {
     TIMELAPSE("timelapse"),
 }
 
+/**
+ * 인증샷 → 템플릿 가로 썸네일 설정.
+ * 사용자가 아직 자기 사진을 고르지 않았으면 번들 샘플 사진(실내 덤벨 운동 여성)을 넣어
+ * 템플릿 10종을 모두 보여 주고, 사용자가 사진을 고르면 그 사진으로 바꾼다.
+ */
+internal object ShareSampleThumb {
+    /** 샘플 사진처럼 얼굴이 위쪽에 있는 인물 사진의 세로 크롭 기준 (0 = 맨 위, 0.5 = 가운데). */
+    const val SAMPLE_FOCUS_Y = 0.2f
+    /** 썸네일 렌더 배율 — 1080×1350 기준 0.22 → 238×297px (94dp 카드에서도 얼굴이 또렷). */
+    const val THUMB_SCALE = 0.22f
+
+    fun photoFor(userPhoto: Bitmap?, samplePhoto: Bitmap?): Bitmap? = userPhoto ?: samplePhoto
+
+    fun optionsFor(base: ShareCardOptions, usingSample: Boolean): ShareCardOptions = base.copy(
+        template = ShareTemplate.GLASS,
+        ratio = ShareRatio.FEED,
+        photoFocusY = if (usingSample) SAMPLE_FOCUS_Y else 0.5f,
+    )
+}
+
 @Composable
 fun ShareScreen(
     data: WorkoutData,
@@ -149,12 +169,16 @@ private fun ShareCardSection(
         ShareCardRenderer.render(cardData, options, photo, scale = 0.75f)
     }
     // 가로 스크롤 템플릿 미리보기 썸네일 — 템플릿 선택만 바뀔 때는 다시 그리지 않는다.
-    val thumbOptions = remember(options.ratio, options.tone, options.showDate, options.showTypes, options.showMemo, options.showStats, options.showBody) {
-        options.copy(template = ShareTemplate.GLASS, ratio = ShareRatio.FEED)
+    // 사용자가 사진을 아직 고르지 않았으면 번들 샘플 사진으로 10종을 모두 보여 준다.
+    val samplePhoto = remember(context) { ShareExport.loadSamplePhoto(context) }
+    val usingSample = photo == null
+    val thumbPhoto = ShareSampleThumb.photoFor(photo, samplePhoto)
+    val thumbOptions = remember(options.ratio, options.tone, options.showDate, options.showTypes, options.showMemo, options.showStats, options.showBody, usingSample) {
+        ShareSampleThumb.optionsFor(options, usingSample)
     }
-    val thumbs = remember(cardData, photo, thumbOptions) {
+    val thumbs = remember(cardData, thumbPhoto, thumbOptions) {
         ShareTemplate.entries.associateWith { t ->
-            ShareCardRenderer.render(cardData, thumbOptions.copy(template = t), photo, scale = 0.14f)
+            ShareCardRenderer.render(cardData, thumbOptions.copy(template = t), thumbPhoto, scale = ShareSampleThumb.THUMB_SCALE)
         }
     }
 

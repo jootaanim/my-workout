@@ -148,7 +148,7 @@
     <string name="privacy_policy">隱私權政策</string>
     <string name="app_version">版本</string>
     <string name="local_only_notice">所有紀錄只儲存在裝置內，不會傳送到伺服器</string>
-    <string name="app_version_label">v1.0.8</string>
+    <string name="app_version_label">v1.0.9</string>
     <string name="admob_notice">底部廣告由 Google AdMob 刊登，廣告個人化可能會使用廣告 ID。</string>
     <string name="alarm_notif_channel_name">運動提醒</string>
     <string name="alarm_notif_channel_desc">提醒記錄運動的通知</string>
